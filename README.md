@@ -4,7 +4,7 @@ Jetons, icônes et composants React du produit Giva, documentés dans Storybook.
 
 - **Source de vérité** : Figma « Design Syteme Giva » (`gOrPOysyDyVDvPoKQkBiox`). On ne code que des composants validés (✅) dans Figma.
 - **Pile** : React 18, TypeScript, Tailwind 3, class-variance-authority (la même que giva-front).
-- **Storybook en ligne** : Cloudflare, accès protégé par e-mail.
+- **Storybook en ligne** : https://giva-design-system.christof-lambrechts.workers.dev (Cloudflare, accès protégé par e-mail).
 
 ## Commandes
 
