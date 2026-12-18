@@ -241,6 +241,7 @@ const ecarts = [
   '- 18/12 · Corrigé dans Figma : fond blanc des cadres d\'import retiré dans essence, remorque, chasse, parc-attraction, identite-recto, monnaie, autre.',
   '- 18/12 · Insurer icon : `decorative/decorative-2` absent de l\'export des variables ; trait en dur (#3D4754) dans « nothing » ; pas de jeton de taille. Contract thumbnail : hauteur 62 sans jeton. Divider type Logo : hauteurs du logo (16, 18, 20) sans jeton.',
   '- 18/12 · Address chip Invalid en sombre : adresse peu lisible (rouge sur rouge foncé).',
+  '- 18/12 · Gradient/Journey en sombre : l\'arrêt bas (`brand/primary/100`) reste clair en Dark (vu sur la colonne de connexion).',
   '',
 ].join('\n');
 const outputs = [

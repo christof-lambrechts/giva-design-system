@@ -30,3 +30,4 @@ export * from './components/molecules/Breadcrumb';
 export * from './components/molecules/Attachment';
 export * from './components/molecules/AddressChip';
 export * from './components/molecules/ThreadNotice';
+export * from './components/organisms/Auth';

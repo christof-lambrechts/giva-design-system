@@ -35,6 +35,7 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.7.0] Attachment · 17531:384
 - [En cours v0.7.0] Address chip · 17615:1919
 - [En cours v0.7.0] Thread notice · 17531:386
+- [En cours v0.8.0] Connexion (Auth : AuthPanel, CodeInput, PasswordStrength) · **pas dans Figma**, repris de Koovea, à dessiner
 
 ## Ensuite (ordre proposé)
 - Atomes restants : Empty illustration (style en attente de validation), Divider type Logo (hauteurs sans jeton)

@@ -1,5 +1,9 @@
 # Journal des versions
 
+## v0.8.0 · 18/12/2026
+
+- **Connexion (Auth)**, repris du DS Koovea aux variables Giva : `AuthPanel` (colonne de marque sur le dégradé de la marque), `CodeInput` (code à 6 chiffres : validation animée, secousse si le code est faux, renvoi du code), `PasswordStrength`. Écran de connexion complet en démonstration. **Pas encore dans Figma** : à dessiner pour valider.
+
 ## v0.7.0 · 18/12/2026
 
 Premières molécules, **en cours** (non validées dans Figma).
