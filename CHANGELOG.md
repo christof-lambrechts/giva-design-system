@@ -1,5 +1,14 @@
 # Journal des versions
 
+## v0.9.0 · 18/12/2026
+
+Le premier écran complet de l'espace client, **en cours** (non validé dans Figma).
+
+- **Side menu** rétractable : Ghost ou Filled, se réduit en rail d'icônes de 72, libellés en infobulle.
+- **Space switcher** (flottant, Perso ou Pro, version avatar seul pour le menu réduit).
+- **Contract card compact** : à compléter ou complété, sélectionnée, survol (ombre, montée de 2) et focus.
+- **App layout** et **AppSurface** : gabarit Light (fond teinté, blocs blancs, gouttière de 16), détail en troisième colonne qui réduit le menu. Démonstration « Mes contrats ». Pas de gabarit desktop dans Figma : à dessiner.
+
 ## v0.8.0 · 18/12/2026
 
 - **Connexion (Auth)**, repris du DS Koovea aux variables Giva : `AuthPanel` (colonne de marque sur le dégradé de la marque), `CodeInput` (code à 6 chiffres : validation animée, secousse si le code est faux, renvoi du code), `PasswordStrength`. Écran de connexion complet en démonstration. **Pas encore dans Figma** : à dessiner pour valider.

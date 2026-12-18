@@ -36,9 +36,13 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.7.0] Address chip · 17615:1919
 - [En cours v0.7.0] Thread notice · 17531:386
 - [En cours v0.8.0] Connexion (Auth : AuthPanel, CodeInput, PasswordStrength) · **pas dans Figma**, repris de Koovea, à dessiner
+- [En cours v0.9.0] Side menu · 116:92 (Desktop et Collapsed, Ghost et Filled ; Mobile non repris)
+- [En cours v0.9.0] Space switcher · 16469:599 (Floating Md seulement)
+- [En cours v0.9.0] Contract card compact · 394:598
+- [En cours v0.9.0] App layout et AppSurface · **pas de gabarit desktop dans Figma**, à dessiner
 
 ## Ensuite (ordre proposé)
 - Atomes restants : Empty illustration (style en attente de validation), Divider type Logo (hauteurs sans jeton)
 - Molécules (ordre proposé) : Callout, Card, List row, Option, Option group, Option card, Segmented control, Tab, Recipient field, Message bubble, Thread card, Situation card, Input group, Detail list, puis les autres
-- Organismes : Side menu, Space switcher, Tab bar, Top bar, Drawer, Dialog, Milestone list, Help card, Action card, Contract card, Header / Brand, Journey action bar
+- Organismes : Contract card (avec Upload zone), Bottom nav, Tab bar, Top bar, Drawer, Dialog, Milestone list, Help card, Action card, Contract card, Header / Brand, Journey action bar
 - Gabarits : Journey screen template, Mobile screen

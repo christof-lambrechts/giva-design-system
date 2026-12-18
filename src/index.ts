@@ -31,3 +31,7 @@ export * from './components/molecules/Attachment';
 export * from './components/molecules/AddressChip';
 export * from './components/molecules/ThreadNotice';
 export * from './components/organisms/Auth';
+export * from './components/molecules/SpaceSwitcher';
+export * from './components/organisms/SideMenu';
+export * from './components/organisms/ContractCardCompact';
+export * from './components/templates/AppLayout';
