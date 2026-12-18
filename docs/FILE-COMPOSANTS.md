@@ -27,9 +27,12 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.5.0] Brand loader · 371:6491
 - [En cours v0.5.0] Illustration · 16705:5213 · 59 dessins exportés · écarts sombre et fonds blancs
 - [En cours v0.5.0] Logo · 244:2511
+- [En cours v0.6.0] Insurer icon · 195:1054
+- [En cours v0.6.0] Partner logo · 17483:31015
+- [En cours v0.6.0] Contract thumbnail · 16837:18486
 
 ## Ensuite (ordre proposé)
-- Atomes restants : Insurer icon (logos d'assureurs en images), Partner logo, Contract thumbnail, Empty illustration (style en attente de validation), Divider type Logo
+- Atomes restants : Empty illustration (style en attente de validation), Divider type Logo (hauteurs sans jeton)
 - Molécules : Callout, Card, List row, Option card, Segmented control, Tab, Breadcrumb, Attachment, Address chip, Message bubble, Switch field
 - Organismes : Side menu, Space switcher, Tab bar, Top bar, Drawer, Dialog, Milestone list, Help card, Action card, Contract card, Header / Brand, Journey action bar
 - Gabarits : Journey screen template, Mobile screen

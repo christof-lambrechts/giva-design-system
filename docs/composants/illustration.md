@@ -36,4 +36,4 @@ Dessinées en 64. Dans un Avatar, la taille vient de l'Avatar.
 Décorative par défaut ; `label` la fait annoncer comme image.
 
 ## Ce qui reste ouvert
-**Écarts Figma** : `illustration/ink` n'a pas de valeur claire en mode sombre (trait noir sur fond sombre) ; cinq dessins ont un fond blanc plein (autre, essence, identite-recto, monnaie, remorque) ; `habitation` n'est pas liée aux jetons (noir et #F8F5EF en dur). Poids : le registre pèse 840 Ko, un chargement à la demande sera à prévoir à l'intégration.
+**Écarts Figma** : `illustration/ink` n'a pas de valeur claire en mode sombre (trait noir sur fond sombre) ; `habitation` n'est pas liée aux jetons (noir et #F8F5EF en dur). Poids : le registre pèse 840 Ko, un chargement à la demande sera à prévoir à l'intégration.

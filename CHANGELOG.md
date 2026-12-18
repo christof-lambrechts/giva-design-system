@@ -1,5 +1,13 @@
 # Journal des versions
 
+## v0.6.0 · 18/12/2026
+
+Derniers atomes, toujours **en cours** (non validés dans Figma).
+
+- **Illustrations** : fond blanc retiré sur 7 dessins (essence, remorque, chasse, parc-attraction, identite-recto, monnaie, autre), corrigé dans Figma puis réexporté.
+- **Insurer icon** : pastille d'identité (Allianz, AXA, MMA, Swiss Life, document, dossier, personne, entreprise, Giva, inconnu), avec ou sans filet.
+- **Partner logo** (marque blanche) et **Contract thumbnail**.
+
 ## v0.5.0 · 18/12/2026
 
 Fin des atomes simples et premiers visuels, toujours **en cours** (non validés dans Figma).

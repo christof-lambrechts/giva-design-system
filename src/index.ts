@@ -22,3 +22,6 @@ export * from './components/atoms/Logo';
 export * from './components/atoms/DateInput';
 export * from './components/atoms/ScrollArea';
 export * from './components/atoms/BrandLoader';
+export * from './components/atoms/InsurerIcon';
+export * from './components/atoms/PartnerLogo';
+export * from './components/atoms/ContractThumbnail';

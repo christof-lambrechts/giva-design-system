@@ -43,5 +43,29 @@ export const LOGO_VIEWBOX = ${JSON.stringify(box)};
 export const LOGO = ${JSON.stringify(inner(logo).replace(/\s(fill|stroke)="(?!none)[^"]*"/g, ' $1="currentColor"'))};
 `
 );
+// Pastilles d'identité (set « Insurer icon », 195:1054) : logos d'assureurs en PNG (figma/insurers/<type>.png, export × 3),
+// pictogrammes génériques en SVG aux variables du DS.
+const insDir = new URL('../figma/insurers/', import.meta.url);
+const COLORS = { '#F7F7F7': 'var(--surface-subtle)', '#111111': 'var(--text-body)', '#3D4754': 'var(--text-body)', '#5271FF': 'var(--decorative-decorative-2, var(--color-blue-500))', '#E6E8F0': 'var(--border-subtle)' };
+const images = {};
+const glyphs = {};
+for (const f of readdirSync(insDir).sort()) {
+  const name = f.replace(/\.(png|svg)$/, '');
+  if (f.endsWith('.png')) images[name] = `data:image/png;base64,${readFileSync(new URL(f, insDir)).toString('base64')}`;
+  else glyphs[name] = inner(readFileSync(new URL(f, insDir), 'utf8')).replace(/\s(fill|stroke)="([^"]*)"/g, (m, attr, c) => (COLORS[c] ? ` ${attr}="${COLORS[c]}"` : m));
+}
+const insTarget = new URL('../src/components/atoms/InsurerIcon/', import.meta.url);
+mkdirSync(insTarget, { recursive: true });
+writeFileSync(
+  new URL('insurers.generated.ts', insTarget),
+  `// Fichier généré par scripts/build-illustrations.mjs depuis Figma (set « Insurer icon », 195:1054). Ne pas modifier à la main.
+export const INSURER_IMAGES = ${JSON.stringify(images, null, 1)} as const;
+export const INSURER_GLYPHS = ${JSON.stringify(glyphs, null, 1)} as const;
+
+export type InsurerIconType = keyof typeof INSURER_IMAGES | keyof typeof INSURER_GLYPHS;
+export const INSURER_ICON_TYPES = [...Object.keys(INSURER_IMAGES), ...Object.keys(INSURER_GLYPHS)] as InsurerIconType[];
+`
+);
+console.log(`insurers.generated.ts : ${Object.keys(images).length} logos, ${Object.keys(glyphs).length} pictogrammes`);
 console.log(`illustrations.generated.ts : ${names.length} illustrations ; logo.generated.ts`);
 for (const [k, v] of Object.entries(autres)) console.log(`  couleur hors jeton dans ${k} : ${[...v].join(', ')}`);
