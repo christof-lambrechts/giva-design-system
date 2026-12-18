@@ -69,7 +69,7 @@ export function Avatar({ type, size = 'md', tone = 'blue', shape = 'circle', ini
       {t === 'photo' && src && <img src={src} alt="" className="h-full w-full object-cover" />}
       {t === 'initials' && <span className={cx(INITIALS[size], 'text-text-link')}>{(initials ?? '').slice(0, 2).toUpperCase()}</span>}
       {t === 'icon' && <Icon name={icon} className="text-text-link" style={inner('glyphe')} />}
-      {t === 'illustration' && <span className="inline-flex items-center justify-center [&>*]:h-full [&>*]:w-full" style={inner('illustration')}>{children}</span>}
+      {t === 'illustration' && <span className="inline-flex items-center justify-center [&>*]:!h-full [&>*]:!w-full" style={inner('illustration')}>{children}</span>}
     </span>
   );
 }

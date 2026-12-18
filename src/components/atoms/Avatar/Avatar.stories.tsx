@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EnCours, Grid, Page, Section, figmaDoc } from '../../../stories/helpers';
-import { Icon } from '../Icon';
+import { Illustration } from '../Illustration';
 import { Avatar } from './Avatar';
 
 const SIZES = ['xxs', 'xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'xxxl'] as const;
@@ -33,7 +33,7 @@ export const Etats: Story = {
         />
       </Section>
       <Section title="Tons (icône et illustration)">
-        <Grid rows={(['blue', 'beige', 'neutral', 'white'] as const).map((t) => [t, <><Avatar tone={t} /><Avatar tone={t} shape="rounded" icon="home-02" /><Avatar tone={t} type="illustration"><Icon name="giva-star" style={{ color: 'var(--text-link)' }} /></Avatar></>])} />
+        <Grid rows={(['blue', 'beige', 'neutral', 'white'] as const).map((t) => [t, <><Avatar tone={t} /><Avatar tone={t} shape="rounded" icon="home-02" /><Avatar tone={t} type="illustration"><Illustration type="voiture" /></Avatar></>])} />
       </Section>
     </Page>
   )

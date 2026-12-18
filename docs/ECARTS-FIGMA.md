@@ -25,3 +25,5 @@ Fichier généré par scripts/build-tokens.mjs. Chaque ligne est à corriger dan
 - 18/12 · Spinner Inverse : piste et arc de la même couleur (`text/on-inverse`), l'anneau est plein.
 - 18/12 · Progress / Dial en sombre : les points éteints (`surface/accent-blue`) se confondent avec la piste (`surface/soft-blue`).
 - 18/12 · Progress / Bar : la description parle de cinq tons, le set en a trois (Primary, Black, White).
+- 18/12 · Date input : cases de 25 de haut (hauteur non liée à `size/control/height`), codées à la hauteur des contrôles.
+- 18/12 · Illustration : `illustration/ink` sans valeur claire en Dark ; fond blanc plein dans autre, essence, identite-recto, monnaie, remorque ; `habitation` non liée aux jetons (noir et #F8F5EF en dur).

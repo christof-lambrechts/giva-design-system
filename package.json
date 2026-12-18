@@ -1,6 +1,6 @@
 {
   "name": "@giva/design-system",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "description": "Design system Giva : jetons, icônes et composants React (Tailwind 3), documentés dans Storybook. Source : Figma « Design Syteme Giva ».",
@@ -25,7 +25,8 @@
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
     "icons": "node scripts/build-icons.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "illustrations": "node scripts/build-illustrations.mjs"
   },
   "peerDependencies": {
     "react": "^18.3.0",

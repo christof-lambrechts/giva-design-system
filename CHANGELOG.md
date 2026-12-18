@@ -1,5 +1,16 @@
 # Journal des versions
 
+## v0.5.0 · 18/12/2026
+
+Fin des atomes simples et premiers visuels, toujours **en cours** (non validés dans Figma).
+
+- **Illustration** : les 59 illustrations de marque, exportées de Figma (`npm run illustrations`), aux couleurs `illustration/ink` et `illustration/paper`. Catalogue dans Storybook. Elles se posent dans l'**Avatar**.
+- **Logo** Giva (symbole et mot), exporté de Figma, 3 hauteurs.
+- **Date input** : date en trois cases, passage automatique à la case suivante, `isValidDate`.
+- **ScrollArea** (Figma « Scrollbar ») : zone qui défile avec la barre discrète du DS.
+- **Brand loader** : symbole Giva qui se remplit, en boucle ou selon `value`.
+- Écarts Figma ajoutés : hauteur du Date input, illustrations en sombre et fonds blancs.
+
 ## v0.4.0 · 18/12/2026
 
 Deuxième lot d'atomes, toujours **en cours** (non validés dans Figma, bandeau sur chaque page).

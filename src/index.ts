@@ -17,3 +17,8 @@ export * from './components/atoms/Divider';
 export * from './components/atoms/Spinner';
 export * from './components/atoms/ChoiceChip';
 export * from './components/atoms/Progress';
+export * from './components/atoms/Illustration';
+export * from './components/atoms/Logo';
+export * from './components/atoms/DateInput';
+export * from './components/atoms/ScrollArea';
+export * from './components/atoms/BrandLoader';
