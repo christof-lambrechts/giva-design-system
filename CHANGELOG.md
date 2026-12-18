@@ -1,5 +1,17 @@
 # Journal des versions
 
+## v0.4.0 · 18/12/2026
+
+Deuxième lot d'atomes, toujours **en cours** (non validés dans Figma, bandeau sur chaque page).
+
+- **Avatar** : photo, illustration, initiales, icône ; 8 tailles (24 à 96), 4 tons, rond ou carré arrondi.
+- **Divider** : trait seul, avec libellé (« OU »), vertical à la hauteur des contrôles.
+- **Spinner** : 3 tailles, 3 tons, annoncé « Chargement », ralenti si l'utilisateur limite les animations.
+- **Choice chip** : pastille de choix court (un nombre, « 5 + »).
+- **Progress** : `ProgressBar` (0 à 100), `ProgressSegmented` (3 à 5 segments), `ProgressDial` (demi-cercle à six points, couleurs « complet » à six).
+- Adresse du Storybook en ligne ajoutée au README et à la page Pour les développeurs.
+- Trois écarts Figma de plus dans `docs/ECARTS-FIGMA.md` (Spinner Inverse, Dial en sombre, description de la barre).
+
 ## v0.3.0 · 18/12/2026
 
 Premier lot d'atomes, codés **en cours** : aucun n'est encore validé (✅) dans Figma, chaque page l'affiche en bandeau. Le rendu peut encore changer à la validation.

@@ -15,9 +15,16 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.3.0] Textarea · 16971:979
 - [En cours v0.3.0] Switch · 160:147
 - [En cours v0.3.0] Choice · 82:26
+- [En cours v0.4.0] Avatar · 61:454 · illustrations à venir
+- [En cours v0.4.0] Divider · 296:27 · type Logo à venir
+- [En cours v0.4.0] Spinner · 299:30 · écart ton Inverse
+- [En cours v0.4.0] Choice chip · 16273:21
+- [En cours v0.4.0] Progress / Bar · 82:51
+- [En cours v0.4.0] Progress / Segmented · 282:111
+- [En cours v0.4.0] Progress / Dial · 16445:221 · écart en sombre
 
 ## Ensuite (ordre proposé)
-- Atomes : Avatar, Divider, Spinner, Progress (Dial, Bar, Segmented), Choice chip, Date input, Insurer icon, Logo, Brand loader
+- Atomes restants : Date input, Scrollbar, Brand loader, puis les visuels à exporter de Figma (Logo, Partner logo, Insurer icon, Illustration, Empty illustration, Contract thumbnail)
 - Molécules : Callout, Card, List row, Option card, Segmented control, Tab, Breadcrumb, Attachment, Address chip, Message bubble, Switch field
 - Organismes : Side menu, Space switcher, Tab bar, Top bar, Drawer, Dialog, Milestone list, Help card, Action card, Contract card, Header / Brand, Journey action bar
 - Gabarits : Journey screen template, Mobile screen

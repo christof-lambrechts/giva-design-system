@@ -12,3 +12,8 @@ export * from './components/atoms/Input';
 export * from './components/atoms/Textarea';
 export * from './components/atoms/Switch';
 export * from './components/atoms/Choice';
+export * from './components/atoms/Avatar';
+export * from './components/atoms/Divider';
+export * from './components/atoms/Spinner';
+export * from './components/atoms/ChoiceChip';
+export * from './components/atoms/Progress';
