@@ -1638,7 +1638,11 @@
 }
 
 /* 0. Marque · Zilo (marque blanche) : poser data-brand="zilo" sur l'écran ou un bloc. */
-[data-brand='zilo'] {
+[data-brand='zilo'],
+[data-brand='zilo'] [data-theme],
+[data-brand='zilo'] [data-shape],
+[data-brand='zilo'] [data-icon-tone],
+[data-brand='zilo'] [data-typography] {
   --brand-primary-25: #f5fbfb;
   --brand-primary-50: #eaf7f7;
   --brand-primary-100: #d5efef;
@@ -1658,7 +1662,11 @@
 }
 
 /* 4. Forme · Anguleux : data-shape="angular". */
-[data-shape='angular'] {
+[data-shape='angular'],
+[data-shape='angular'] [data-theme],
+[data-shape='angular'] [data-brand],
+[data-shape='angular'] [data-icon-tone],
+[data-shape='angular'] [data-typography] {
   --shape-xs: 0px;
   --shape-sm: 0px;
   --shape-md: 0px;
@@ -1675,7 +1683,11 @@
 }
 
 /* 5. Icône · ton · Lien : data-icon-tone="link". */
-[data-icon-tone='link'] {
+[data-icon-tone='link'],
+[data-icon-tone='link'] [data-theme],
+[data-icon-tone='link'] [data-brand],
+[data-icon-tone='link'] [data-shape],
+[data-icon-tone='link'] [data-typography] {
   --icon-active: var(--text-link);
 }
 
@@ -1683,7 +1695,8 @@
 [data-theme='dark'],
 [data-theme='dark'] [data-brand],
 [data-theme='dark'] [data-shape],
-[data-theme='dark'] [data-icon-tone] {
+[data-theme='dark'] [data-icon-tone],
+[data-theme='dark'] [data-typography] {
   color-scheme: dark;
   --surface-page: var(--color-blue-950);
   --surface-raised: var(--color-blue-950);

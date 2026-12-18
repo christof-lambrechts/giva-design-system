@@ -1,0 +1,28 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import { EcranDeConnexion } from '../components/organisms/Auth/Auth.stories';
+import { MesContrats } from '../components/templates/AppLayout/AppLayout.stories';
+import { EspaceClientMobile } from './EspaceClientMobile';
+
+const meta: Meta = {
+  title: 'Prototypes/Espace client',
+  parameters: {
+    layout: 'fullscreen',
+    docs: { description: { component: "Écrans complets et cliquables, montés uniquement avec les composants du DS, pour les tester en situation réelle. Données fictives. Les réglages de la barre du haut (thème, marque Giva ou Zilo, forme) s'appliquent à tout l'écran." } }
+  }
+};
+export default meta;
+type Story = StoryObj;
+
+export const Connexion: Story = { name: '1 · Connexion', render: EcranDeConnexion.render };
+export const MesContratsDesktop: Story = { name: '2 · Mes contrats (ordinateur)', render: MesContrats.render };
+export const MesContratsMobile: Story = {
+  name: '3 · Mes contrats et dépôt (mobile)',
+  render: () => (
+    <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
+      <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
+        <EspaceClientMobile />
+      </div>
+    </div>
+  )
+};

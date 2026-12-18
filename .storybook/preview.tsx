@@ -53,7 +53,7 @@ const preview: Preview = {
     layout: 'centered',
     options: {
       storySort: {
-        order: ['Introduction', 'Pour les développeurs', 'Correspondance Figma ↔ code', 'Journal des versions', 'Fondations', ['Couleurs', 'Marque blanche', 'Typographie', 'Espacements et tailles', 'Rayons', 'Ombres et dégradés', 'Mouvement'], 'Atomes', 'Molecules', 'Organismes', 'Gabarits']
+        order: ['Introduction', 'Pour les développeurs', 'Correspondance Figma ↔ code', 'Journal des versions', 'Fondations', ['Couleurs', 'Marque blanche', 'Typographie', 'Espacements et tailles', 'Rayons', 'Ombres et dégradés', 'Mouvement'], 'Atomes', 'Molecules', 'Organismes', 'Gabarits', 'Prototypes']
       }
     }
   },

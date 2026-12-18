@@ -125,6 +125,10 @@ const textStyles = lines('figma/styles-text.txt').map(([name, family, style, siz
   return { name, cls: typeClass(name), css: `.${typeClass(name)} { ${parts.join('; ')}; }` };
 });
 
+// Un mode posé sur un parent vaut aussi pour ses descendants qui portent un autre mode (les alias y sont redéclarés) :
+// sans cela, un bloc data-typography ou data-brand placé dans un écran sombre ou Zilo reviendrait aux valeurs par défaut.
+const MODES = ['theme', 'brand', 'shape', 'icon-tone', 'typography'];
+const nested = (sel, own) => [sel, ...MODES.filter((m) => m !== own).map((m) => `${sel} [data-${m}]`)].join(',\n');
 const modeSel = ":root,\n[data-theme],\n[data-brand],\n[data-shape],\n[data-icon-tone],\n[data-typography]";
 const css = `/* Fichier généré par scripts/build-tokens.mjs depuis l'export Figma (figma/*). Ne pas modifier à la main. */
 /* Source : Figma « Design Syteme Giva » (gOrPOysyDyVDvPoKQkBiox). */
@@ -141,13 +145,13 @@ ${block('  :root', mobile).replace(/^ {2}(--)/gm, '    $1').replace(/\n}\n$/, '\
 /* 3. Typographie · Mobile forcée sur un bloc (cadre de téléphone de Storybook, aperçu mobile dans une page large). */
 ${block("[data-typography='mobile']", mobile)}
 /* 0. Marque · Zilo (marque blanche) : poser data-brand="zilo" sur l'écran ou un bloc. */
-${block("[data-brand='zilo']", zilo)}
+${block(nested("[data-brand='zilo']", 'brand'), zilo)}
 /* 4. Forme · Anguleux : data-shape="angular". */
-${block("[data-shape='angular']", angular)}
+${block(nested("[data-shape='angular']", 'shape'), angular)}
 /* 5. Icône · ton · Lien : data-icon-tone="link". */
-${block("[data-icon-tone='link']", linkTone)}
+${block(nested("[data-icon-tone='link']", 'icon-tone'), linkTone)}
 /* 2. Sémantique · Dark : data-theme="dark" (seules les valeurs qui changent). */
-${block("[data-theme='dark'],\n[data-theme='dark'] [data-brand],\n[data-theme='dark'] [data-shape],\n[data-theme='dark'] [data-icon-tone]", dark, '  color-scheme: dark;\n')}
+${block(nested("[data-theme='dark']", 'theme'), dark, '  color-scheme: dark;\n')}
 /* Ombres (styles d'effet Figma) et dégradés (styles de remplissage). */
 ${block(':root', [...shadows, ...gradients])}
 /* Styles de texte (classes prêtes à l'emploi) */

@@ -40,9 +40,20 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.9.0] Space switcher · 16469:599 (Floating Md seulement)
 - [En cours v0.9.0] Contract card compact · 394:598
 - [En cours v0.9.0] App layout et AppSurface · **pas de gabarit desktop dans Figma**, à dessiner
+- [En cours v0.10.0] Upload zone · 216:3321
+- [En cours v0.10.0] Contract card · 229:80
+- [En cours v0.10.0] Bottom nav · 17351:332
+- [En cours v0.10.0] Mobile screen · 17373:1120
+
+## Prototypes (Storybook, rubrique « Prototypes »)
+Objectif de Christof (18/12) : tester les composants sur des maquettes réelles. Écrans cliquables, données fictives.
+- 1 · Connexion
+- 2 · Mes contrats (ordinateur) : menu rétractable, détail en 3e colonne
+- 3 · Mes contrats et dépôt d'un contrat (mobile)
+- À venir : Accueil (Savings hero, Action banner, Milestone list), Ma situation (Situation card, Drawer), saisie de contrat (Journey), parcours Zilo
 
 ## Ensuite (ordre proposé)
 - Atomes restants : Empty illustration (style en attente de validation), Divider type Logo (hauteurs sans jeton)
 - Molécules (ordre proposé) : Callout, Card, List row, Option, Option group, Option card, Segmented control, Tab, Recipient field, Message bubble, Thread card, Situation card, Input group, Detail list, puis les autres
-- Organismes : Contract card (avec Upload zone), Bottom nav, Tab bar, Top bar, Drawer, Dialog, Milestone list, Help card, Action card, Contract card, Header / Brand, Journey action bar
+- Organismes : Tab bar, Top bar, Drawer, Dialog, Milestone list, Help card, Action card, Contract card, Header / Brand, Journey action bar
 - Gabarits : Journey screen template, Mobile screen

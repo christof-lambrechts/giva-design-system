@@ -11,13 +11,15 @@ export interface SpaceSwitcherProps extends ButtonHTMLAttributes<HTMLButtonEleme
   space?: 'personal' | 'business';
   /** Réduit à l'avatar seul (menu réduit). */
   compact?: boolean;
+  /** Figma `Size` : md (menu) ou sm (en-tête mobile). Défaut : md. */
+  size?: 'sm' | 'md';
 }
 
 /**
  * Sélecteur d'espace (personnel ou professionnel), style Floating Md : bloc blanc flottant.
  * Figma : page « 🧭 Molécules / Space switcher », set 16469:599.
  */
-export const SpaceSwitcher = forwardRef<HTMLButtonElement, SpaceSwitcherProps>(function SpaceSwitcher({ name, space = 'personal', compact = false, className, ...rest }, ref) {
+export const SpaceSwitcher = forwardRef<HTMLButtonElement, SpaceSwitcherProps>(function SpaceSwitcher({ name, space = 'personal', compact = false, size = 'md', className, ...rest }, ref) {
   const pro = space === 'business';
   const label = `Espace ${pro ? 'professionnel' : 'personnel'} de ${name}. Changer d'espace`;
   return (
@@ -28,10 +30,10 @@ export const SpaceSwitcher = forwardRef<HTMLButtonElement, SpaceSwitcherProps>(f
       title={compact ? label : undefined}
       className={cx(
         'inline-flex cursor-pointer items-center gap-[var(--space-12)] rounded-[var(--radius-card)] border-0 bg-surface-raised shadow-ds-sm outline-none transition-shadow duration-[var(--motion-duration-fast)] hover:shadow-ds-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)]',
-        compact ? 'justify-center' : 'w-full',
+        compact ? 'justify-center' : size === 'md' ? 'w-full' : '',
         className
       )}
-      style={{ padding: 'var(--space-space-switcher-md-pad-y) var(--space-space-switcher-md-pad-x)' }}
+      style={{ padding: `var(--space-space-switcher-${size}-pad-y) var(--space-space-switcher-${size}-pad-x)` }}
       {...rest}
     >
       <span className={cx('inline-flex shrink-0 items-center justify-center', pro ? 'bg-surface-inverse text-[color:var(--surface-accent-peach)]' : 'bg-action-primary-bg text-[color:var(--text-on-accent)]')} style={{ width: 'var(--size-avatar-dim-xs)', height: 'var(--size-avatar-dim-xs)', borderRadius: 'var(--radius-avatar-rounded-md)' }}>

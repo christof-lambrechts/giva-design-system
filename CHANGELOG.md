@@ -1,5 +1,12 @@
 # Journal des versions
 
+## v0.10.0 · 18/12/2026
+
+- **Prototypes** (nouvelle rubrique du Storybook) : des écrans complets et cliquables, montés uniquement avec les composants du DS, pour les tester en situation : 1 · Connexion, 2 · Mes contrats (ordinateur), 3 · Mes contrats et dépôt d'un contrat (mobile).
+- **Upload zone** (repos, survol, téléversement, déposé, erreur), **Contract card** (dépôt ou mandat ; complété), **Bottom nav** (Filled, Ghost), **Mobile screen** (gabarit mobile). En cours, non validés dans Figma.
+- Space switcher : taille `sm` pour l'en-tête mobile.
+- **Correctif des jetons** : un bloc qui porte un mode (typographie mobile, marque, forme) placé dans un écran sombre ou Zilo revenait aux couleurs par défaut. Les modes du parent s'appliquent maintenant aux blocs imbriqués (le cadre de téléphone du Storybook en profitait aussi).
+
 ## v0.9.0 · 18/12/2026
 
 Le premier écran complet de l'espace client, **en cours** (non validé dans Figma).
