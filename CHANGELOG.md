@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.2.0 · 18/12/2026
+
+- **Icônes** : les 80 icônes de Figma (page « 🎨 Atomes / Icons », Hugeicons Rounded), exportées directement depuis Figma : au trait, `duotone/*` (entrée active du menu), `solid/*` (en-tête teinté de la Thread card), plus Google (multicolore) et le logo Giva.
+- Composant **`Icon`** (`name`, `size` 16 · 20 · 24 sur les jetons de taille, `label` pour les lecteurs d'écran, sinon décorative) ; couleur héritée du texte (`currentColor`).
+- Page **Atomes / Icon** : catalogue cherchable, tailles et couleurs. Régénération : `npm run icons`.
+
 ## v0.1.0 · 18/12/2026
 
 - **Premier Storybook** : fondations générées depuis Figma (« Design Syteme Giva »).
@@ -10,4 +16,4 @@
   - **Pages** : Couleurs, Marque blanche, Typographie, Espacements et tailles, Rayons, Ombres et dégradés, Mouvement ; Pour les développeurs ; correspondance des propriétés Figma ↔ code.
 - Barre d'outils : thème, marque, forme, support Web / Mobile (cadre de téléphone de 390).
 - 11 jetons Figma dont le nom donne la même variable CSS qu'un autre : listés dans `docs/ECARTS-FIGMA.md`, à corriger dans Figma.
-- Pas encore de composant : aucun n'est validé (✅) dans Figma au 18/12. Icônes à venir (export Figma).
+- Pas encore de composant : aucun n'est validé (✅) dans Figma au 18/12.
