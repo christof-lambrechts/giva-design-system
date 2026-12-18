@@ -1,5 +1,16 @@
 # Journal des versions
 
+## v0.3.0 · 18/12/2026
+
+Premier lot d'atomes, codés **en cours** : aucun n'est encore validé (✅) dans Figma, chaque page l'affiche en bandeau. Le rendu peut encore changer à la validation.
+
+- **Button** et **Icon button** : 8 types, 4 tailles, pastille d'icône (`iconChip`), icônes de tête et de fin, pleine largeur.
+- **Badge** (10 statuts × Outline / Soft / Solid, 5 tailles), **Tag** (5 tons, sélection, suppression), **Marker** (libellé ou icône ronde, remplace la marque « obligatoire »).
+- **Input** (Text, Date) et **Select**, **Textarea** (aide et compteur), **Switch** (Primary / Success), **Choice** (case, radio, coche ronde).
+- Noms de propriétés Figma (`type="primary"`, `size="md"`) ; anciens noms de `@giva/ui` acceptés avec un avertissement en développement (`variant="brand"`, `width="full"`, `dot`, `tone="peach"`, `Checkbox shape="round"`…). Tableau complet : page Correspondance.
+- Une fiche développeur par composant dans `docs/composants/`.
+- Deux écarts relevés sur capture, notés dans `docs/ECARTS-FIGMA.md` : Tag Neutral sélectionné illisible en sombre ; Zilo ne change pas le bleu en sombre.
+
 ## v0.2.0 · 18/12/2026
 
 - **Icônes** : les 80 icônes de Figma (page « 🎨 Atomes / Icons », Hugeicons Rounded), exportées directement depuis Figma : au trait, `duotone/*` (entrée active du menu), `solid/*` (en-tête teinté de la Thread card), plus Google (multicolore) et le logo Giva.

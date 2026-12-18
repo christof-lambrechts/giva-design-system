@@ -28,3 +28,22 @@ export const figmaDoc = (o: { page: string; set: string; valide?: boolean; texte
     '',
     `**Figma** : page « ${o.page} ${o.valide ? '✅' : '❌'} », set \`${o.set}\`. ${o.valide ? 'Validé : définitif.' : '**En cours** : pas encore validé dans Figma, peut encore changer.'}`
   ].join('\n');
+
+/** Grille de démonstration : une ligne par valeur, libellé à gauche. */
+export const Grid = ({ rows }: { rows: Array<[string, ReactNode]> }) => (
+  <div style={{ display: 'grid', gap: '16px 24px', gridTemplateColumns: '120px 1fr', alignItems: 'center' }}>
+    {rows.map(([k, v]) => (
+      <div key={k} style={{ display: 'contents' }}>
+        <span style={mono}>{k}</span>
+        <div style={{ ...row, gap: 12 }}>{v}</div>
+      </div>
+    ))}
+  </div>
+);
+
+/** Bandeau « en cours » tant que le composant n'est pas ✅ dans Figma. */
+export const EnCours = ({ page, set }: { page: string; set: string }) => (
+  <p className="type-body-14-regular" style={{ background: 'var(--feedback-warning-bg)', borderRadius: 12, color: 'var(--feedback-warning-text)', margin: '0 0 24px', padding: '12px 16px' }}>
+    <strong>En cours</strong> : « {page} » n'est pas encore validé (❌) dans Figma (set {set}). Le rendu peut encore changer.
+  </p>
+);
