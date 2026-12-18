@@ -1,0 +1,7 @@
+// Mise en ligne sur Cloudflare (Workers, fichiers statiques) : publie le Storybook construit.
+// Accès protégé par Cloudflare Access (e-mail), réglé dans le tableau de bord Cloudflare.
+{
+  "name": "giva-design-system",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./storybook-static" }
+}

@@ -1,0 +1,26 @@
+Heading/H1|Phudu|Bold|font/size/h1|font/line-height/h1|font/tracking/h1|ORIGINAL|NONE
+Heading/H2|Phudu|Bold|font/size/h2|font/line-height/h2|font/tracking/h2|ORIGINAL|NONE
+Heading/H3|Phudu|Bold|font/size/h3|font/line-height/h3|font/tracking/h3|ORIGINAL|NONE
+Heading/H4|Phudu|Bold|font/size/h4|font/line-height/h4|font/tracking/h4|ORIGINAL|NONE
+Heading/H5|Phudu|Bold|font/size/h5|font/line-height/h5|font/tracking/h5|ORIGINAL|NONE
+Heading/H6|Phudu|Bold|font/size/h6|font/line-height/h6|font/tracking/body|ORIGINAL|NONE
+Title/Question|Geist|SemiBold|font/size/question|font/line-height/question|font/tracking/question|ORIGINAL|NONE
+Body/18/Regular|Geist|Regular|font/size/body-lg|font/line-height/body-lg|font/tracking/body|ORIGINAL|NONE
+Body/18/Medium|Geist|Medium|font/size/body-lg|font/line-height/body-lg|font/tracking/body|ORIGINAL|NONE
+Body/18/Semibold|Geist|SemiBold|font/size/body-lg|font/line-height/body-lg|font/tracking/body|ORIGINAL|NONE
+Body/16/Regular|Geist|Regular|font/size/body-md|font/line-height/body-md|font/tracking/body|ORIGINAL|NONE
+Body/16/Medium|Geist|Medium|font/size/body-md|font/line-height/body-md|font/tracking/body|ORIGINAL|NONE
+Body/16/Semibold|Geist|SemiBold|font/size/body-md|font/line-height/body-md|font/tracking/body|ORIGINAL|NONE
+Body/14/Regular|Geist|Regular|font/size/body-sm|font/line-height/body-sm|font/tracking/body|ORIGINAL|NONE
+Body/14/Medium|Geist|Medium|font/size/body-sm|font/line-height/body-sm|font/tracking/body|ORIGINAL|NONE
+Body/14/Semibold|Geist|SemiBold|font/size/body-sm|font/line-height/body-sm|font/tracking/body|ORIGINAL|NONE
+Body/12/Regular|Geist|Regular|font/size/body-xs|font/line-height/body-xs|font/tracking/body|ORIGINAL|NONE
+Body/12/Medium|Geist|Medium|font/size/body-xs|font/line-height/body-xs|font/tracking/body|ORIGINAL|NONE
+Body/12/Semibold|Geist|SemiBold|font/size/body-xs|font/line-height/body-xs|font/tracking/body|ORIGINAL|NONE
+Body/11/Semibold|Geist|SemiBold|font/size/body-2xs|font/line-height/body-2xs|font/tracking/body|ORIGINAL|NONE
+Body/10/Semibold|Geist|SemiBold|font/size/body-3xs|font/line-height/body-3xs|font/tracking/body|ORIGINAL|NONE
+Body/Caption/Regular|Geist|Regular|font/size/caption|font/line-height/caption|font/tracking/body|ORIGINAL|NONE
+Body/Caption/Medium|Geist|Medium|font/size/caption|font/line-height/caption|font/tracking/body|ORIGINAL|NONE
+Body/Caption/Semibold|Geist|SemiBold|font/size/caption|font/line-height/caption|font/tracking/body|ORIGINAL|NONE
+Other/Tag|Geist Mono|Bold|font/size/tag|font/line-height/tag|font/tracking/body|UPPER|NONE
+Other/Tag Xs|Geist Mono|Bold|font/size/tag-xs|font/line-height/tag-xs|font/tracking/body|UPPER|NONE

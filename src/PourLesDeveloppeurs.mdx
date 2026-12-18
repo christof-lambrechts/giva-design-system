@@ -1,0 +1,79 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Pour les développeurs" id="pour-les-developpeurs" />
+
+# Pour les développeurs
+
+Le paquet `@giva/design-system` reprend la pile de giva-front (React 18, TypeScript, Tailwind 3, class-variance-authority). Il s'installe depuis GitHub, **à une version précise**, jamais en suivant `main`.
+
+## 1. Installer
+
+Dans le paquet qui l'emploie (par exemple `packages/config` ou `apps/app-init`) :
+
+```bash
+npm install github:christof-lambrechts/giva-design-system#v0.1.0
+```
+
+Le dépôt est privé : la machine et la CI qui installent doivent avoir accès en lecture au dépôt (clé de déploiement ou jeton en lecture seule, rangé dans les secrets de la CI).
+
+## 2. Brancher les jetons
+
+```ts
+// main.tsx (une seule fois)
+import '@giva/design-system/tokens.css';
+```
+
+```js
+// tailwind.config.js
+import givaPreset from '@giva/design-system/tailwind.preset';
+
+export default {
+  presets: [givaPreset],
+  content: ['./src/**/*.{ts,tsx}', './node_modules/@giva/design-system/src/**/*.{ts,tsx}'],
+};
+```
+
+Les noms sont **les mêmes que dans giva-front** : `--surface-page`, `bg-surface-subtle`, `text-text-secondary`, `type-h4`, `type-body-16-regular`. Le passage se fait sans renommer les classes des écrans.
+
+## 3. Ce qui change par rapport à `packages/config/tailwindcss/design-system/`
+
+- Les jetons de giva-front datent de la synchro du **13/10/2026**. Ceux du paquet suivent Figma à jour : marque blanche (`brand/*`), style Light (`surface/app`), mouvement (`motion/*`), et les jetons des composants faits depuis.
+- **Primitives** : le paquet garde les noms de Figma (`--color-blue-500`), giva-front les avait traduits (`bleu-60`). Un écran n'emploie jamais une primitive : sans effet sur les écrans qui suivent la règle.
+- **Écarts déjà relevés** entre giva-front et Figma (l'équipe a parfois corrigé dans le code après Figma), par exemple `action/secondary/bg-hover` : gris en code depuis le 30/11, lavande dans Figma. Ils sont tranchés dans Figma avant d'être codés, puis notés au journal des versions.
+
+## 4. Les modes
+
+| Mode | Attribut | Où le poser |
+| --- | --- | --- |
+| Sombre | `data-theme="dark"` | `<html>` |
+| Marque Zilo | `data-brand="zilo"` | `<html>` ou le conteneur du parcours partenaire |
+| Anguleux | `data-shape="angular"` | `<html>` |
+| Typographie Mobile | automatique sous 768 px, ou `data-typography="mobile"` | un bloc |
+
+Un mode peut se poser sur un bloc au milieu d'une page : les alias se recalculent dans ce bloc.
+
+## 5. Les composants
+
+Ils arrivent par lots, dès qu'ils sont validés dans Figma. Pour chacun :
+
+- les **noms de propriétés sont ceux de Figma** (`type="primary"`, `size="md"`) ;
+- les **anciens noms de `@giva/ui`** (`variant="brand"`, `size="brandMd"`) restent **acceptés** et affichent un avertissement en développement : on remplace l'import sans rien casser, puis on renomme à son rythme ;
+- la page du composant donne la correspondance, un exemple, et le texte à donner à Claude Code pour l'intégrer.
+
+## 6. Mettre à jour
+
+Chaque version a sa section dans le **Journal des versions**, ce qui change l'apparence en premier. Monter de version : changer `#v0.1.0` en `#v0.2.0`, relancer l'installation, vérifier les écrans. Une branche dédiée et une demande de fusion vers `dev`, comme pour tout changement.
+
+## Texte à donner à Claude Code (giva-front)
+
+```text
+Intègre @giva/design-system dans giva-front, sans rien changer à l'apparence.
+1. Branche depuis origin/dev, nommée selon la convention de l'équipe.
+2. Installe github:christof-lambrechts/giva-design-system#v0.1.0 dans packages/config.
+3. Remplace la génération des variables de packages/config/tailwindcss/design-system/ par
+   l'import de @giva/design-system/tokens.css et le preset @giva/design-system/tailwind.preset.
+4. Compare, avant et après, les variables CSS et les classes Tailwind effectivement employées
+   par app-init, app-commerce et app-agent : signale toute classe qui disparaît ou toute valeur
+   qui change, sans corriger d'office.
+5. Lance les tests et les tests de bout en bout d'app-init, puis ouvre une demande de fusion vers dev.
+```

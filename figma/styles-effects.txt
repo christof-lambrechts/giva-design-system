@@ -1,0 +1,5 @@
+Shadow/XS|0 1 2 0 #060f370f
+Shadow/SM|0 4 12 0 #060f3714
+Shadow/MD|0 8 24 0 #060f371a
+Shadow/LG|0 16 20 0 #060f371f
+Shadow/XL|0 24 48 0 #060f3729

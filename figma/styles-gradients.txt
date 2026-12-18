@@ -1,0 +1,6 @@
+Gradient/Soft|90deg|@color/peach/200 0%,@color/blue/200 48%,@color/blue/400 100%
+Gradient/Journey|180deg|@surface/journey/gradient-start 0%,@surface/journey/gradient-end 100%
+Gradient/CRM menu|180deg|@surface/crm-menu/gradient-start 0%,@surface/crm-menu/gradient-mid 48%,@surface/crm-menu/gradient-end 100%
+Gradient/Jaune|135deg|@color/orange/100 0%,@color/orange/200 100%
+Gradient/Bleu|135deg|@color/blue/200 0%,@color/blue/400 100%
+Gradient/Clair|180deg|@color/blue/50 0%,@color/orange/100 100%

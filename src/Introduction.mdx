@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Design system Giva
+
+Ce Storybook montre en code le design system de Giva. **Figma fait foi** (« Design Syteme Giva ») : un composant n'est codé ici qu'une fois validé dans Figma (✅). Tant qu'il ne l'est pas, sa page le signale.
+
+## Ce qu'on y trouve
+
+- **Fondations** : couleurs, marque blanche (Giva, Zilo), typographie, espacements, rayons, ombres et dégradés, mouvement. Tout est généré depuis les variables Figma, aucune valeur n'est écrite à la main.
+- **Atomes, molécules, organismes, gabarits** : les composants, au fur et à mesure de leur validation.
+- **Pour les développeurs** : installer le paquet et l'intégrer dans giva-front.
+- **Correspondance Figma ↔ code** : le nom de chaque propriété dans Figma, dans le code actuel et dans ce paquet.
+
+## La barre d'outils
+
+En haut de l'aperçu, quatre réglages reprennent les modes de Figma :
+
+| Réglage | Valeurs | En code |
+| --- | --- | --- |
+| Thème | Clair · Sombre | `data-theme="dark"` |
+| Marque | Giva · Zilo | `data-brand="zilo"` |
+| Forme | Rond · Anguleux | `data-shape="angular"` |
+| Support | Web · Mobile | typographie Mobile sous 768 px, ou `data-typography="mobile"` |
+
+Version en cours : voir le **Journal des versions**.
