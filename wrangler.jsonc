@@ -3,5 +3,9 @@
 {
   "name": "giva-design-system",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./storybook-static" }
+  "assets": { "directory": "./storybook-static" },
+  // Adresse giva-design-system.<compte>.workers.dev gardée active à chaque déploiement,
+  // et une adresse d'aperçu par branche.
+  "workers_dev": true,
+  "preview_urls": true
 }
