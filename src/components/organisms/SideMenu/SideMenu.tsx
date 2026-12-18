@@ -25,8 +25,6 @@ export interface SideMenuProps {
   /** Identifiant de l'entrée active. */
   activeId?: string;
   onSelect?: (id: string) => void;
-  /** Figma `Style` : filled (entrée active en bloc blanc, libellé bleu) ou ghost (bloc gris léger, libellé noir). Défaut : ghost. */
-  variant?: 'ghost' | 'filled';
   /** Figma `Size = Collapsed` : rail d'icônes de 72. Contrôlé si fourni. */
   collapsed?: boolean;
   defaultCollapsed?: boolean;
@@ -45,19 +43,19 @@ export interface SideMenuProps {
 
 /**
  * Menu latéral de l'espace client, posé sur le fond de l'écran (sans fond ni filet). Se réduit en rail d'icônes.
- * Figma : page « 🧭 Organismes / Side menu », set 116:92 (Size Desktop et Collapsed, Style Filled et Ghost ; entrées : Tab Lg).
+ * Figma : page « 🧭 Organismes / Side menu », set 116:92 (Size Desktop et Collapsed, Style Ghost, la version neutre ; entrées : Tab Lg).
+ * Le Style Filled de Figma (libellé bleu) n'est pas codé pour le moment. Marge identique à gauche et à droite (écart avec Figma, où la marge droite vaut 0).
  * Le menu Mobile de Figma (plein écran) n'est pas repris ici : en mobile, la navigation passe par la Bottom nav.
  */
-export function SideMenu({ items, activeId, onSelect, variant = 'ghost', collapsed, defaultCollapsed = false, onCollapsedChange, showCollapse = true, showBrand = true, showLogout = true, onLogout, header, className }: SideMenuProps) {
+export function SideMenu({ items, activeId, onSelect, collapsed, defaultCollapsed = false, onCollapsedChange, showCollapse = true, showBrand = true, showLogout = true, onLogout, header, className }: SideMenuProps) {
   const [inner, setInner] = useState(defaultCollapsed);
   const isCollapsed = collapsed ?? inner;
   const toggle = () => { if (collapsed === undefined) setInner(!isCollapsed); onCollapsedChange?.(!isCollapsed); };
-  const filled = variant === 'filled';
   return (
     <nav
       aria-label="Menu principal"
       className={cx('box-border flex h-full shrink-0 flex-col font-[family-name:var(--font-family-body)] transition-[width] duration-[var(--motion-duration-fast)] ease-[var(--motion-easing-standard)] motion-reduce:transition-none', isCollapsed && 'items-stretch', className)}
-      style={{ width: isCollapsed ? 'var(--size-menu-width-collapsed)' : 'var(--size-menu-width-lg)', padding: 'var(--space-menu-pad-y) var(--space-menu-pad-right) var(--space-menu-pad-y) var(--space-menu-pad-left)', gap: 'var(--space-menu-lg-section)' }}
+      style={{ width: isCollapsed ? 'calc(var(--size-menu-item-lg) + 2 * var(--space-menu-pad-left))' : 'calc(var(--size-menu-width-lg) + var(--space-menu-pad-left))', padding: 'var(--space-menu-pad-y) var(--space-menu-pad-left)', gap: 'var(--space-menu-lg-section)' }}
     >
       {header && <div className="flex">{typeof header === 'function' ? header(isCollapsed) : header}</div>}
       <ul className="m-0 flex min-h-0 flex-1 list-none flex-col p-0" style={{ gap: 'var(--space-menu-lg-gap)' }}>
@@ -78,17 +76,12 @@ export function SideMenu({ items, activeId, onSelect, variant = 'ghost', collaps
                   it.disabled
                     ? 'cursor-not-allowed bg-transparent text-text-disabled'
                     : active
-                      ? filled
-                        ? 'type-body-16-semibold bg-[color:var(--surface-tab-tinted-active)] text-[color:var(--text-link)]'
-                        : 'type-body-16-semibold bg-[color:var(--surface-tab-ghost-active)] text-text-body'
-                      : filled
-                        ? 'bg-transparent text-text-body hover:bg-[color:var(--surface-subtle-hover)] hover:text-text-heading'
-                        : 'bg-transparent text-text-body hover:bg-[color:var(--surface-tab-ghost-hover)] hover:text-text-heading',
-                  !active && (filled ? 'type-body-16-semibold' : 'type-body-16-regular')
+                      ? 'type-body-16-semibold bg-[color:var(--surface-tab-ghost-active)] text-text-body'
+                      : 'type-body-16-regular bg-transparent text-text-body hover:bg-[color:var(--surface-tab-ghost-hover)] hover:text-text-heading'
                 )}
                 style={{ height: 'var(--size-menu-item-lg)', gap: 'var(--space-menu-lg-item-gap)' }}
               >
-                <Icon name={active ? it.activeIcon ?? it.icon : it.icon} style={{ width: 'var(--size-tab-icon-lg)', height: 'var(--size-tab-icon-lg)', color: it.disabled ? undefined : active ? 'var(--icon-active)' : undefined }} />
+                <Icon name={active ? it.activeIcon ?? it.icon : it.icon} style={{ width: 'var(--size-tab-icon-lg)', height: 'var(--size-tab-icon-lg)' }} />
                 {!isCollapsed && <span className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{it.label}</span>}
                 {!isCollapsed && it.counter != null && <Badge size="xs" status="neutral" appearance="soft" showDot={false}>{it.counter}</Badge>}
               </Tag>

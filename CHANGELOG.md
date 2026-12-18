@@ -1,5 +1,13 @@
 # Journal des versions
 
+## v0.10.1 · 18/12/2026
+
+Ce qui change l'apparence
+- Space switcher (md) : même marge sur les quatre côtés, hauteur 56, bloc carré quand le menu est réduit ; étiquette et chevron calés à droite ; chevron de la couleur du prénom.
+- Side menu : une seule version, la neutre ; l'icône de l'entrée active prend la couleur du libellé ; même marge à gauche et à droite, en déplié comme en réduit. La propriété `variant` est retirée.
+- App layout : la gouttière entre le menu et le contenu est portée par le menu.
+- Icon button : l'icône rétrécit tant que le bouton est enfoncé.
+
 ## v0.10.0 · 18/12/2026
 
 - **Prototypes** (nouvelle rubrique du Storybook) : des écrans complets et cliquables, montés uniquement avec les composants du DS, pour les tester en situation : 1 · Connexion, 2 · Mes contrats (ordinateur), 3 · Mes contrats et dépôt d'un contrat (mobile).

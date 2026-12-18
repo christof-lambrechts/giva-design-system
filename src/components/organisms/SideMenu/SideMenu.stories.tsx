@@ -16,11 +16,11 @@ const meta: Meta<typeof SideMenu> = { title: 'Organismes/Side menu', component: 
 export default meta;
 type Story = StoryObj;
 
-const Demo = ({ variant, defaultCollapsed = false }: { variant: 'ghost' | 'filled'; defaultCollapsed?: boolean }) => {
+const Demo = ({ defaultCollapsed = false }: { defaultCollapsed?: boolean }) => {
   const [id, setId] = useState('accueil');
   return (
     <div style={{ background: 'var(--surface-app)', borderRadius: 16, display: 'flex', height: 560 }}>
-      <SideMenu items={MENU} activeId={id} onSelect={setId} variant={variant} defaultCollapsed={defaultCollapsed} header={(c) => <SpaceSwitcher name="Claire" compact={c} />} />
+      <SideMenu items={MENU} activeId={id} onSelect={setId} defaultCollapsed={defaultCollapsed} header={(c) => <SpaceSwitcher name="Claire" compact={c} />} />
     </div>
   );
 };
@@ -33,10 +33,8 @@ export const Etats: Story = {
       <EnCours page="🧭 Organismes / Side menu" set="116:92" />
       <Section title="Ghost (défaut) et Filled, dépliés et réduits" hint="Cliquez sur une entrée, puis sur le chevron.">
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
-          <Demo variant="ghost" />
-          <Demo variant="ghost" defaultCollapsed />
-          <Demo variant="filled" />
-          <Demo variant="filled" defaultCollapsed />
+          <Demo />
+          <Demo defaultCollapsed />
         </div>
       </Section>
       <Section title="Space switcher">

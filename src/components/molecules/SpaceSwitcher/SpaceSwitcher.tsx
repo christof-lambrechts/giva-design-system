@@ -17,6 +17,7 @@ export interface SpaceSwitcherProps extends ButtonHTMLAttributes<HTMLButtonEleme
 
 /**
  * Sélecteur d'espace (personnel ou professionnel), style Floating Md : bloc blanc flottant.
+ * En md, la marge est la même sur les quatre côtés (12 autour de l'avatar, hauteur 56 comme une entrée du menu) : écart avec Figma (52 de haut).
  * Figma : page « 🧭 Molécules / Space switcher », set 16469:599.
  */
 export const SpaceSwitcher = forwardRef<HTMLButtonElement, SpaceSwitcherProps>(function SpaceSwitcher({ name, space = 'personal', compact = false, size = 'md', className, ...rest }, ref) {
@@ -33,7 +34,7 @@ export const SpaceSwitcher = forwardRef<HTMLButtonElement, SpaceSwitcherProps>(f
         compact ? 'justify-center' : size === 'md' ? 'w-full' : '',
         className
       )}
-      style={{ padding: `var(--space-space-switcher-${size}-pad-y) var(--space-space-switcher-${size}-pad-x)` }}
+      style={{ padding: size === 'md' ? 'var(--space-space-switcher-md-pad-x)' : 'var(--space-space-switcher-sm-pad-y) var(--space-space-switcher-sm-pad-x)' }}
       {...rest}
     >
       <span className={cx('inline-flex shrink-0 items-center justify-center', pro ? 'bg-surface-inverse text-[color:var(--surface-accent-peach)]' : 'bg-action-primary-bg text-[color:var(--text-on-accent)]')} style={{ width: 'var(--size-avatar-dim-xs)', height: 'var(--size-avatar-dim-xs)', borderRadius: 'var(--radius-avatar-rounded-md)' }}>
@@ -42,10 +43,10 @@ export const SpaceSwitcher = forwardRef<HTMLButtonElement, SpaceSwitcherProps>(f
       {!compact && (
         <>
           <span className="flex min-w-0 flex-1 items-center" style={{ gap: 'var(--space-space-switcher-md-text-gap)' }}>
-            <span className="type-h5 overflow-hidden text-ellipsis whitespace-nowrap text-text-heading">{name}</span>
+            <span className="type-h5 min-w-0 flex-1 overflow-hidden text-left text-ellipsis whitespace-nowrap text-text-heading">{name}</span>
             <Marker size="xxs" tone={pro ? 'neutral' : 'blue'} showDot={false}>{pro ? 'Pro' : 'Perso'}</Marker>
           </span>
-          <Icon name="chevron-down" size={16} style={{ color: pro ? 'var(--text-secondary)' : 'var(--text-body)' }} />
+          <Icon name="chevron-down" size={16} className="shrink-0 text-text-heading" />
         </>
       )}
     </button>

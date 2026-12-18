@@ -10,6 +10,7 @@ export type IconButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 export const iconButtonVariants = cva(
   'inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control)] ' +
     'transition-colors duration-[var(--motion-duration-fast)] ease-[var(--motion-easing-standard)] ' +
+    '[&>svg]:transition-transform [&>svg]:duration-[var(--motion-duration-fast)] [&>svg]:ease-[var(--motion-easing-standard)] [&:enabled:active>svg]:[transform:scale(0.82)] motion-reduce:[&>svg]:transition-none ' +
     'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)] disabled:cursor-not-allowed',
   {
     variants: {

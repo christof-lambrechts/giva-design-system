@@ -51,3 +51,7 @@ Xs (32) est réservé au desktop dense. Secondary garde son contour border/subtl
 
 ## Ce qui reste ouvert
 Pas de type Black ni White (le Button les a).
+
+## Mise à jour v0.10.1
+
+- Micro-interaction : tant que le bouton est enfoncé, l'icône rétrécit (échelle 0,82, durée `motion/duration/fast`), coupée si l'utilisateur a demandé moins d'animations. Pas encore de jeton d'échelle dans Figma.

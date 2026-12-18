@@ -24,7 +24,7 @@ export function AppLayout({ menu, children, aside, asideWidth = 360, className, 
   return (
     <div className={cx('box-border flex h-full min-h-0 w-full bg-surface-app font-[family-name:var(--font-family-body)]', className)} style={style}>
       {menu}
-      <div className="flex min-w-0 flex-1" style={{ padding: 'var(--space-app-gutter)', gap: 'var(--space-app-gutter)' }}>
+      <div className="flex min-w-0 flex-1" style={{ padding: 'var(--space-app-gutter) var(--space-app-gutter) var(--space-app-gutter) 0', gap: 'var(--space-app-gutter)' }}>
         <main className="flex min-w-0 flex-1 flex-col" style={{ gap: 'var(--space-app-gutter)' }}>{children}</main>
         {aside && <aside className="flex shrink-0 flex-col transition-[width] duration-[var(--motion-duration-fast)] ease-[var(--motion-easing-standard)] motion-reduce:transition-none" style={{ width: asideWidth, gap: 'var(--space-app-gutter)' }}>{aside}</aside>}
       </div>
