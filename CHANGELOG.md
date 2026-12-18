@@ -1,5 +1,14 @@
 # Journal des versions
 
+## v0.7.0 · 18/12/2026
+
+Premières molécules, **en cours** (non validées dans Figma).
+
+- **Switch field** : interrupteur avec libellé et description.
+- **Breadcrumb** : fil d'Ariane de 2 à 4 niveaux.
+- **Attachment** (télécharger ou retirer), **Address chip**, **Thread notice** : briques du fil de communication du CRM.
+- Storybook : le niveau s'appelle « Molecules » dans le menu (sans accent, sinon les liens vers les pages cassent).
+
 ## v0.6.0 · 18/12/2026
 
 Derniers atomes, toujours **en cours** (non validés dans Figma).

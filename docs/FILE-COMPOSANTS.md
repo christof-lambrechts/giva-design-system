@@ -30,9 +30,14 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.6.0] Insurer icon · 195:1054
 - [En cours v0.6.0] Partner logo · 17483:31015
 - [En cours v0.6.0] Contract thumbnail · 16837:18486
+- [En cours v0.7.0] Switch field · 17483:31278
+- [En cours v0.7.0] Breadcrumb · 17611:385
+- [En cours v0.7.0] Attachment · 17531:384
+- [En cours v0.7.0] Address chip · 17615:1919
+- [En cours v0.7.0] Thread notice · 17531:386
 
 ## Ensuite (ordre proposé)
 - Atomes restants : Empty illustration (style en attente de validation), Divider type Logo (hauteurs sans jeton)
-- Molécules : Callout, Card, List row, Option card, Segmented control, Tab, Breadcrumb, Attachment, Address chip, Message bubble, Switch field
+- Molécules (ordre proposé) : Callout, Card, List row, Option, Option group, Option card, Segmented control, Tab, Recipient field, Message bubble, Thread card, Situation card, Input group, Detail list, puis les autres
 - Organismes : Side menu, Space switcher, Tab bar, Top bar, Drawer, Dialog, Milestone list, Help card, Action card, Contract card, Header / Brand, Journey action bar
 - Gabarits : Journey screen template, Mobile screen
