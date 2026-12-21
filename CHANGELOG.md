@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.11.1 · 21/12/2026
+
+Ce qui change l'apparence
+- Progress / Dial (et donc Savings hero) : l'avancée de la jauge est animée, le bout de l'arc est arrondi, les points s'allument en douceur, et une gerbe de confettis part quand la jauge passe à 6. Propriété `celebrate` (true par défaut). Tout est coupé si l'utilisateur a demandé moins d'animations.
+
 ## v0.11.0 · 21/12/2026
 
 Nouveaux composants (en cours, Figma ❌)

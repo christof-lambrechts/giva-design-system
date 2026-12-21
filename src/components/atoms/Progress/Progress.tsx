@@ -1,4 +1,4 @@
-import { useId, type CSSProperties, type HTMLAttributes } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type HTMLAttributes } from 'react';
 
 import { cx } from '../../../lib/cx';
 
@@ -88,12 +88,56 @@ export interface ProgressDialProps extends HTMLAttributes<HTMLDivElement> {
   weight?: 'regular' | 'bold';
   /** Texte lu par les lecteurs d'écran (« 2 contrats renseignés sur 6 »). */
   label: string;
+  /** Lance des confettis quand la jauge passe à 6 (pas à l'affichage initial). Défaut : true. */
+  celebrate?: boolean;
+}
+
+const DIAL_EASE = 'calc(var(--motion-duration-fast) * 4) var(--motion-easing-standard)';
+const CONFETTI = ['var(--gauge-complete-end)', 'var(--gauge-segment-on)', 'var(--surface-accent-peach)', 'var(--feedback-success-accent)', 'var(--text-on-accent)'];
+const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Gerbe de confettis partant du centre de la jauge. Purement décorative, coupée si l'utilisateur a demandé moins d'animations. */
+function Confetti({ burst }: { burst: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!burst || !ref.current || reduced()) return;
+    const box = ref.current;
+    const w = box.offsetWidth;
+    Array.from(box.children).forEach((el, i) => {
+      const a = Math.PI * (0.08 + 0.84 * Math.random());
+      const d = w * (0.45 + 0.6 * Math.random());
+      const x = Math.cos(a) * d * (i % 2 ? 1 : -1) * 0.9;
+      const y = -Math.sin(a) * d;
+      const r = (Math.random() - 0.5) * 900;
+      (el as HTMLElement).animate(
+        [
+          { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 0 },
+          { transform: `translate(calc(-50% + ${x * 0.7}px), calc(-50% + ${y}px)) rotate(${r * 0.6}deg) scale(1)`, opacity: 1, offset: 0.35 },
+          { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y * 0.2 + w * 0.25}px)) rotate(${r}deg) scale(0.9)`, opacity: 0 }
+        ],
+        { duration: 1400 + Math.random() * 600, delay: Math.random() * 120, easing: 'cubic-bezier(0.2, 0.6, 0.3, 1)', fill: 'both' }
+      );
+    });
+  }, [burst]);
+  return (
+    <span ref={ref} aria-hidden className="pointer-events-none absolute inset-0">
+      {Array.from({ length: 36 }, (_, i) => (
+        <span key={i} className="absolute left-1/2 top-full opacity-0" style={{ width: 'var(--space-8)', height: i % 3 ? 'var(--space-8)' : 'var(--space-4)', borderRadius: i % 4 === 0 ? 'var(--radius-pill)' : 'var(--space-2)', background: CONFETTI[i % CONFETTI.length] }} />
+      ))}
+    </span>
+  );
 }
 
 /** Jauge en demi-cercle à six points, un par contrat. Figma : page « 📊 Atomes / Progress / Dial », set 16445:221. */
-export function ProgressDial({ filled, size = 'md', weight = 'regular', label, className, style, ...rest }: ProgressDialProps) {
+export function ProgressDial({ filled, size = 'md', weight = 'regular', label, celebrate = true, className, style, ...rest }: ProgressDialProps) {
   const id = useId();
   const f = clamp(Math.round(filled), 0, DIAL_TOTAL);
+  const previous = useRef(f);
+  const [burst, setBurst] = useState(0);
+  useEffect(() => {
+    if (celebrate && f === DIAL_TOTAL && previous.current < DIAL_TOTAL) setBurst((b) => b + 1);
+    previous.current = f;
+  }, [f, celebrate]);
   const inner = DIAL_INNER[weight][size];
   const rm = 50 * (1 + inner); // rayon du milieu de l'anneau, sur un demi-cercle de rayon 100
   const w = 100 * (1 - inner);
@@ -112,8 +156,9 @@ export function ProgressDial({ filled, size = 'md', weight = 'regular', label, c
             <stop offset="1" style={{ stopColor: complete ? 'var(--gauge-complete-end)' : 'var(--gauge-segment-on)' }} />
           </linearGradient>
         </defs>
-        <path d={arc(180)} fill="none" strokeWidth={w} style={{ stroke: complete ? 'var(--gauge-complete-track)' : 'var(--surface-soft-blue)' }} />
-        {f > 0 && <path d={arc(end)} fill="none" strokeWidth={w} stroke={`url(#${id})`} />}
+        <path d={arc(180)} fill="none" strokeWidth={w} style={{ stroke: complete ? 'var(--gauge-complete-track)' : 'var(--surface-soft-blue)', transition: `stroke ${DIAL_EASE}` }} />
+        {/* Un seul arc complet, découvert par son pointillé : l'avancée s'anime, le bout est arrondi (le départ arrondi est rogné par le bord bas). */}
+        <path d={arc(180)} pathLength={180} fill="none" strokeWidth={w} strokeLinecap="round" stroke={`url(#${id})`} className="motion-reduce:!transition-none" style={{ strokeDasharray: `${f > 0 ? end : 0} 400`, opacity: f > 0 ? 1 : 0, transition: `stroke-dasharray ${DIAL_EASE}, opacity var(--motion-duration-fast) var(--motion-easing-standard)` }} />
       </svg>
       {Array.from({ length: DIAL_TOTAL }, (_, i) => {
         const a = ((i + 1) * step * Math.PI) / 180;
@@ -122,10 +167,13 @@ export function ProgressDial({ filled, size = 'md', weight = 'regular', label, c
           height: dot,
           left: `${50 - (rm / 2) * Math.cos(a)}%`,
           top: `${100 - rm * Math.sin(a)}%`,
-          background: i < f ? 'var(--text-on-accent)' : 'var(--surface-accent-blue)'
+          background: i < f ? 'var(--text-on-accent)' : 'var(--surface-accent-blue)',
+          transition: `background-color ${DIAL_EASE}`,
+          transitionDelay: i < f ? 'calc(var(--motion-duration-fast) * 2)' : undefined
         };
-        return <span key={i} className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full" style={s} />;
+        return <span key={i} className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full motion-reduce:!transition-none" style={s} />;
       })}
+      {celebrate && <Confetti burst={burst} />}
     </div>
   );
 }

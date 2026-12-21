@@ -55,3 +55,9 @@ Bar et Segmented : role=progressbar avec valeur. Dial : image avec `label` (« 2
 
 ## Ce qui reste ouvert
 Dial en sombre : les points éteints se confondent avec la piste (écart Figma). La description Figma de la barre parle de cinq tons, le set en a trois.
+
+## Mise à jour v0.11.1 (Dial)
+
+- L'avancée est animée (durée : quatre fois `motion/duration/fast`), le bout de l'arc est arrondi, les points s'allument en douceur.
+- `celebrate` (true par défaut) : confettis quand la jauge passe à 6, jamais à l'affichage initial. Décoratif, coupé avec « moins d'animations ».
+- Écart : dans Figma le bout de l'arc est droit.
