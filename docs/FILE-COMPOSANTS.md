@@ -59,6 +59,9 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.14.0] Question bubble · 16787:259
 - [En cours v0.14.0] Save status · 16837:18600
 - [En cours v0.22.0] Dropdown menu · 17059:29660, Dropdown item · 17059:571, et Autocomplete (Input + Dropdown menu Search)
+- [En cours v0.25.0] Journey header · 306:4466
+- [En cours v0.25.0] Journey card · 17509:743
+- [En cours v0.25.0] Journey screen template · 322:4791 (fonds Full et Bottom non codés)
 - [En cours v0.24.0] Dialog · 17310:3431
 - [En cours v0.24.0] Sheet header · 16444:292
 - [En cours v0.24.0] Callout · 16466:1356

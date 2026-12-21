@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.25.0 · 21/12/2026 · lot C
+
+Nouveau (en cours)
+- `JourneyHeader` (Figma 306:4466), `JourneyCard` (17509:743), gabarit `JourneyScreen` (322:4791, fonds Brand gradient et uni).
+- Prototypes 12 et 13 : parcours d'un client arrivé par un partenaire (installation, dépôt, analyse, verdict, accord), sur ordinateur et mobile. Textes d'essai. La marque Zilo se choisit dans la barre d'outils.
+
 ## v0.24.0 · 21/12/2026 · lot B et fin du lot A
 
 Nouveau (en cours)

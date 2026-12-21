@@ -6,6 +6,7 @@ import { MesContrats } from '../components/templates/AppLayout/AppLayout.stories
 import { Accueil } from './Accueil';
 import { EspaceClientMobile } from './EspaceClientMobile';
 import { MaSituation } from './MaSituation';
+import { ParcoursPartenaire } from './ParcoursPartenaire';
 import { SaisieContrat } from './SaisieContrat';
 
 const meta: Meta = {
@@ -78,6 +79,19 @@ export const SaisieHabitationMobile: Story = {
     <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
       <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
         <Saisie mobile contrat="habitation" />
+      </div>
+    </div>
+  )
+};
+
+// Parcours d'un client arrivé par un partenaire. Passez la marque sur Zilo dans la barre d'outils pour voir le thème du partenaire.
+export const PartenaireDesktop: Story = { name: '12 · Parcours partenaire (ordinateur)', render: () => <div style={{ height: '100vh' }}><ParcoursPartenaire /></div> };
+export const PartenaireMobile: Story = {
+  name: '13 · Parcours partenaire (mobile)',
+  render: () => (
+    <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
+      <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
+        <ParcoursPartenaire mobile />
       </div>
     </div>
   )
