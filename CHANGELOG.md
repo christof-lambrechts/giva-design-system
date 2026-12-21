@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.23.1 · 21/12/2026
+
+Ce qui change l'apparence
+- Phone field : `variant="badge"` (essai), l'indicatif en mini pastille « +33 » dans le champ, sans filet ; « FR +33 » et le drapeau se lisent dans la liste des pays. Aussi dans Figma (`Style = Badge`).
+
 ## v0.23.0 · 21/12/2026 · lot A, deuxième partie
 
 Nouveau (en cours)

@@ -10,7 +10,7 @@ const meta: Meta<typeof InputGroup> = { title: 'Molecules/Input group', componen
 export default meta;
 type Story = StoryObj<typeof InputGroup>;
 
-const Tel = (p: { size?: 'sm' | 'md'; invalid?: boolean; disabled?: boolean; initial?: string }) => { const [v, setV] = useState(p.initial ?? ''); const [c, setC] = useState<'fr' | 'be' | 'ch' | 'lu'>('fr'); return <PhoneField label="Téléphone mobile" help="Pour vous rappeler au sujet de votre dossier." errorMessage="Il manque des chiffres." size={p.size} invalid={p.invalid} disabled={p.disabled} value={v} country={c} onValueChange={(val, pays) => { setV(val); setC(pays); }} />; };
+const Tel = (p: { size?: 'sm' | 'md'; invalid?: boolean; disabled?: boolean; initial?: string; variant?: 'divider' | 'badge' }) => { const [v, setV] = useState(p.initial ?? ''); const [c, setC] = useState<'fr' | 'be' | 'ch' | 'lu'>('fr'); return <PhoneField label="Téléphone mobile" help="Pour vous rappeler au sujet de votre dossier." errorMessage="Il manque des chiffres." variant={p.variant} size={p.size} invalid={p.invalid} disabled={p.disabled} value={v} country={c} onValueChange={(val, pays) => { setV(val); setC(pays); }} />; };
 const col = { display: 'grid', gap: 24, gridTemplateColumns: 'repeat(2, 320px)' } as const;
 export const Etats: Story = {
   name: 'États',
@@ -34,6 +34,9 @@ export const Etats: Story = {
       </Section>
       <Section title="Téléphone (Phone field) : vide, rempli, erreur, désactivé, Sm">
         <div style={{ ...col, paddingBottom: 200 }}><Tel /><Tel initial="06 12 34 56 78" /><Tel initial="06 12" invalid /><Tel initial="06 12 34 56 78" disabled /><Tel size="sm" /></div>
+      </Section>
+      <Section title="Téléphone, essai : mini pastille « +33 » sans filet, le pays dans la liste">
+        <div style={{ ...col, paddingBottom: 200 }}><Tel variant="badge" /><Tel variant="badge" initial="06 12 34 56 78" /><Tel variant="badge" initial="06 12" invalid /><Tel variant="badge" size="sm" initial="06 12 34 56 78" /></div>
       </Section>
       <Section title="Drapeaux disponibles">
         <div style={{ alignItems: 'center', display: 'flex', gap: 16 }}><Flag country="fr" labelled /><Flag country="be" labelled /><Flag country="ch" labelled /><Flag country="lu" labelled /><Flag country="fr" size={40} /></div>

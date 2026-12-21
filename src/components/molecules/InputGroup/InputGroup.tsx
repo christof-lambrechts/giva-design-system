@@ -23,6 +23,8 @@ export interface InputGroupProps extends Omit<InputHTMLAttributes<HTMLInputEleme
   suffix?: ReactNode;
   /** Élément accolé à gauche dans le même cadre, derrière un filet (indicatif du téléphone). Absent de Figma. */
   leading?: ReactNode;
+  /** Filet entre `leading` et la saisie. Défaut : true. false : l'élément (une pastille) flotte dans le champ. */
+  leadingDivider?: boolean;
   /** Figma `Show button` et `Button icon` : bouton collé à droite (effacer, afficher, signaler). */
   buttonIcon?: IconName;
   /** Nom du bouton pour les lecteurs d'écran. Obligatoire avec `buttonIcon`. */
@@ -39,7 +41,7 @@ export interface InputGroupProps extends Omit<InputHTMLAttributes<HTMLInputEleme
  * Figma : page « ✏️ Molécules / Input group », set 16871:19183 (`Type = Text` ; `Type = Select` : voir `Select`).
  */
 export const InputGroup = forwardRef<HTMLInputElement, InputGroupProps>(function InputGroup(
-  { label, showLabel = true, help, errorMessage, invalid = false, icon, prefix, suffix, leading, buttonIcon, buttonLabel, onButtonClick, popover, size = 'md', disabled = false, className, id, ...rest }, ref
+  { label, showLabel = true, help, errorMessage, invalid = false, icon, prefix, suffix, leading, leadingDivider = true, buttonIcon, buttonLabel, onButtonClick, popover, size = 'md', disabled = false, className, id, ...rest }, ref
 ) {
   const auto = useId();
   const fid = id ?? auto;
@@ -49,8 +51,8 @@ export const InputGroup = forwardRef<HTMLInputElement, InputGroupProps>(function
     <FieldFrame id={fid} size={size} label={label} showLabel={showLabel} help={help} errorMessage={errorMessage} invalid={invalid} disabled={disabled} className={className}>
       <div className="relative">
       <div className={cx('box-border flex items-stretch overflow-hidden', HEIGHT[size], RADIUS[size], boxClasses(invalid, disabled))}>
-        {leading != null && <div className="flex shrink-0 items-stretch border-0 border-r border-solid border-field-border">{leading}</div>}
-        <div className={cx('flex min-w-0 flex-1 items-center', PAD_X[size])} style={{ gap: 'var(--space-stack-xs)' }}>
+        {leading != null && <div className={cx('flex shrink-0', leadingDivider ? 'items-stretch border-0 border-r border-solid border-field-border' : 'items-center')} style={leadingDivider ? undefined : { paddingLeft: 'var(--space-stack-sm)' }}>{leading}</div>}
+        <div className={cx('flex min-w-0 flex-1 items-center', PAD_X[size])} style={{ gap: 'var(--space-stack-xs)', paddingLeft: leading != null && !leadingDivider ? 'var(--space-stack-xs)' : undefined }}>
           {icon && <Icon name={icon} className="shrink-0 text-text-secondary" style={dim} />}
           {prefix != null && <span aria-hidden className={affixe}>{prefix}</span>}
           <input ref={ref} id={fid} disabled={disabled} aria-invalid={invalid || undefined} aria-describedby={help || (invalid && errorMessage) ? `${fid}-aide` : undefined} className={cx(controlClasses, TEXT[size], 'h-full')} {...rest} />

@@ -30,6 +30,8 @@ export interface PhoneFieldProps {
   /** `complete` : tous les chiffres attendus sont saisis. */
   onValueChange: (value: string, country: FlagCountry, complete: boolean) => void;
   countries?: PhoneCountry[];
+  /** Présentation de l'indicatif. divider (défaut) : drapeau, pays et code derrière un filet. badge : une mini pastille « +33 » dans le champ, sans filet ; le pays se lit dans la liste. Essai du 21/12. */
+  variant?: 'divider' | 'badge';
   size?: 'sm' | 'md';
   disabled?: boolean;
 }
@@ -38,7 +40,7 @@ export interface PhoneFieldProps {
  * Téléphone avec indicatif : drapeau et code du pays (« FR +33 ») accolés au champ, liste des pays au clic, espaces posés tout seuls.
  * Figma : page « ✏️ Molécules / Input group », composant « Phone field » (ajouté le 21/12).
  */
-export function PhoneField({ label, showLabel = true, help, errorMessage, invalid = false, value, country = 'fr', onValueChange, countries = PHONE_COUNTRIES, size = 'md', disabled = false }: PhoneFieldProps) {
+export function PhoneField({ label, showLabel = true, help, errorMessage, invalid = false, value, country = 'fr', onValueChange, countries = PHONE_COUNTRIES, variant = 'divider', size = 'md', disabled = false }: PhoneFieldProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const racine = useRef<HTMLDivElement>(null);
@@ -51,7 +53,15 @@ export function PhoneField({ label, showLabel = true, help, errorMessage, invali
     <div ref={racine} className="relative w-full" onKeyDown={onKey} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}>
       <InputGroup ref={champ} label={label} showLabel={showLabel} help={help} errorMessage={errorMessage} invalid={invalid} size={size} disabled={disabled} type="tel" inputMode="tel" autoComplete="tel-national" placeholder={pays.placeholder}
         value={value} onChange={(e) => { const v = masquer(pays.mask, e.target.value); onValueChange(v, pays.code, complet(v, pays)); }}
-        leading={
+        leadingDivider={variant === 'divider'}
+        leading={variant === 'badge' ? (
+          <button type="button" disabled={disabled} aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? `${id}-pays` : undefined} aria-label={`Indicatif : ${FLAG_NAMES[pays.code]}, ${pays.dial}. Changer de pays`} onClick={() => setOpen((o) => !o)}
+            className="type-body-12-semibold inline-flex cursor-pointer items-center border-0 bg-surface-subtle text-text-body transition-colors duration-[var(--motion-duration-fast)] hover:bg-surface-subtle-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)] disabled:cursor-not-allowed disabled:text-text-disabled"
+            style={{ borderRadius: 'var(--radius-badge-sm)', gap: 'var(--space-4)', height: 'var(--size-tag-height-sm)', paddingInline: 'var(--space-8) var(--space-4)' }}>
+            {pays.dial}
+            <Icon name="chevron-down" className="text-text-secondary" style={{ width: 'var(--space-12)', height: 'var(--space-12)' }} />
+          </button>
+        ) : (
           <button type="button" disabled={disabled} aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? `${id}-pays` : undefined} aria-label={`Indicatif : ${FLAG_NAMES[pays.code]}, ${pays.dial}. Changer de pays`} onClick={() => setOpen((o) => !o)}
             className={cx(TEXT[size], 'inline-flex cursor-pointer items-center border-0 bg-transparent text-field-text transition-colors duration-[var(--motion-duration-fast)] hover:bg-field-bg-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--border-focus)] disabled:cursor-not-allowed disabled:text-text-disabled')}
             style={{ gap: 'var(--space-stack-xs)', paddingInline: `var(--space-field-${size}-pad-x) var(--space-stack-sm)` }}>
@@ -60,12 +70,13 @@ export function PhoneField({ label, showLabel = true, help, errorMessage, invali
             <span className="text-text-secondary">{pays.dial}</span>
             <Icon name="chevron-down" className="text-text-secondary" style={{ width: 'var(--size-control-icon-sm)', height: 'var(--size-control-icon-sm)' }} />
           </button>
+        )
         }
         popover={open ? (
         <DropdownMenu id={`${id}-pays`} label="Pays de l'indicatif" size={size} style={{ minWidth: 'var(--size-menu-width-md)' }}>
           {countries.map((p) => (
             <div key={p.code} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choisir(p); } }} className="outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--border-focus)]" style={{ borderRadius: 'var(--radius-dropdown-item)' }}>
-              <DropdownItem size={size} selected={p.code === pays.code} onSelect={() => choisir(p)} label={<span className="inline-flex items-center" style={{ gap: 'var(--space-stack-xs)' }}><Flag country={p.code} size="var(--space-20)" />{FLAG_NAMES[p.code]}</span>} subtitle={p.dial} />
+              <DropdownItem size={size} selected={p.code === pays.code} onSelect={() => choisir(p)} label={<span className="inline-flex items-center" style={{ gap: 'var(--space-stack-xs)' }}><Flag country={p.code} size="var(--space-20)" />{FLAG_NAMES[p.code]}</span>} subtitle={variant === 'badge' ? `${p.code.toUpperCase()} ${p.dial}` : p.dial} />
             </div>
           ))}
         </DropdownMenu>

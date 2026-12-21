@@ -28,3 +28,8 @@ Input group : un champ dont l'unité ou une action tient dans le même cadre («
 - `Type = Select` de Figma n'est pas repris ici (voir `Select`).
 - Drapeaux : quatre pays. À étendre à la demande.
 - La validité d'un numéro (préfixes, longueur réelle par pays) reste à l'application.
+
+## Mise à jour v0.23.1 · essai « pastille »
+
+- `PhoneField variant="badge"` : l'indicatif est une mini pastille (« +33 » et chevron, `surface/subtle`, `radius/badge/sm`, hauteur `size/tag/height/sm`, Body 12 Semibold) posée dans le champ, sans filet. Le drapeau, le pays et « FR +33 » sont dans la liste ouverte au clic. Figma : `Phone field`, `Style = Badge`.
+- `InputGroup leadingDivider` (défaut true) : à false, l'élément de tête flotte dans le champ.
