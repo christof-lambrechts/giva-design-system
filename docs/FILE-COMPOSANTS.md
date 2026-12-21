@@ -36,7 +36,7 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.7.0] Address chip · 17615:1919
 - [En cours v0.7.0] Thread notice · 17531:386
 - [En cours v0.8.0] Connexion (Auth : AuthPanel, CodeInput, PasswordStrength) · **pas dans Figma**, repris de Koovea, à dessiner
-- [En cours v0.9.0] Side menu · 116:92 (Desktop et Collapsed, Ghost et Filled ; Mobile non repris)
+- [En cours v0.9.0] Side menu · 116:92 (Desktop et Collapsed, version neutre Ghost seule depuis v0.10.1 ; Mobile non repris)
 - [En cours v0.9.0] Space switcher · 16469:599 (Floating Md seulement)
 - [En cours v0.9.0] Contract card compact · 394:598
 - [En cours v0.9.0] App layout et AppSurface · **pas de gabarit desktop dans Figma**, à dessiner
@@ -44,6 +44,8 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.10.0] Contract card · 229:80
 - [En cours v0.10.0] Bottom nav · 17351:332
 - [En cours v0.10.0] Mobile screen · 17373:1120
+- [En cours v0.11.0] Savings hero · 17488:80
+- [En cours v0.11.0] Action banner · 17488:153
 
 ## Prototypes (Storybook, rubrique « Prototypes »)
 Objectif de Christof (18/12) : tester les composants sur des maquettes réelles. Écrans cliquables, données fictives.
