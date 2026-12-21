@@ -4,7 +4,8 @@ import { Button } from '../components/atoms/Button';
 import { Divider } from '../components/atoms/Divider';
 import { IconButton } from '../components/atoms/IconButton';
 import { Illustration } from '../components/atoms/Illustration';
-import { FormattedInput, Input } from '../components/atoms/Input';
+import { ChoiceChip } from '../components/atoms/ChoiceChip';
+import { FormattedInput, Input, Select } from '../components/atoms/Input';
 import { isFormatValid, type InputFormatName } from '../lib/formats';
 import { Textarea } from '../components/atoms/Textarea';
 import { InsurerIcon } from '../components/atoms/InsurerIcon';
@@ -22,13 +23,13 @@ import { JourneyActionBar } from '../components/organisms/JourneyActionBar';
 import { QuestionBlock } from '../components/organisms/QuestionBlock';
 import { QuestionStatusDot, QuestionSummary, type QuestionSummaryGroup } from '../components/organisms/QuestionSummary';
 
-type Kind = 'text' | 'number' | 'date' | 'long' | 'yesno' | 'single' | 'multi';
+type Kind = 'text' | 'number' | 'date' | 'long' | 'yesno' | 'single' | 'multi' | 'address' | 'select' | 'stepper' | 'slider' | 'amount';
 interface Choix { id: string; label: string; description?: string }
-interface Question { id: string; groupe: string; court: string; question: string; kind: Kind; format?: InputFormatName; required?: boolean; aide: string; placeholder?: string; suffixe?: string; choix?: Choix[] }
+interface Question { id: string; groupe: string; court: string; question: string; kind: Kind; format?: InputFormatName; required?: boolean; aide?: string; aideTitre?: string; placeholder?: string; suffixe?: string; choix?: Choix[]; colonnes?: number; defaut?: string; min?: number; max?: number; pas?: number; note?: string }
 type Valeur = string | string[] | undefined;
 
 const OUI_NON: Choix[] = [{ id: 'oui', label: 'Oui' }, { id: 'non', label: 'Non' }];
-const QUESTIONS: Question[] = [
+const AUTO: Question[] = [
   { id: 'immat', groupe: 'Le véhicule', court: 'Immatriculation', question: 'Quelle est l\u2019immatriculation du véhicule ?', kind: 'text', format: 'plate', required: true, aide: 'Elle nous permet de retrouver le modèle exact et sa date de mise en circulation. Vous la trouvez sur la carte grise, case A.' },
   { id: 'usage', groupe: 'Le véhicule', court: 'Usage du véhicule', question: 'Quel usage faites-vous de votre véhicule ?', kind: 'single', required: true, aide: 'L\u2019usage fait varier le tarif : un trajet quotidien n\u2019expose pas au même risque qu\u2019un usage de loisir.', choix: [{ id: 'prive', label: 'Privé', description: 'Loisirs, sans trajet travail' }, { id: 'trajet', label: 'Privé et trajet travail', description: 'Vous allez au travail avec' }, { id: 'hors', label: 'Travail hors tournée', description: 'Rendez-vous ponctuels' }, { id: 'tournee', label: 'Travail avec tournée', description: 'Visites ou livraisons régulières' }] },
   { id: 'garage', groupe: 'Le véhicule', court: 'Garage fermé', question: 'Le véhicule est-il garé dans un garage fermé ?', kind: 'yesno', required: true, aide: 'Un véhicule garé à l\u2019abri est moins exposé au vol et aux dégradations.', choix: OUI_NON },
@@ -38,14 +39,44 @@ const QUESTIONS: Question[] = [
   { id: 'sinistre', groupe: 'Le conducteur', court: 'Sinistre récent', question: 'Avez-vous eu un sinistre ces trois dernières années ?', kind: 'yesno', required: true, aide: 'Les assureurs demandent l\u2019historique des trois dernières années. Il figure sur votre relevé d\u2019information.', choix: OUI_NON },
   { id: 'description', groupe: 'Le conducteur', court: 'Précisions', question: 'Souhaitez-vous ajouter une précision pour Giva ?', kind: 'long', placeholder: 'Décrivez en quelques mots votre situation…', aide: 'Facultatif. Tout ce qui aide Giva à comprendre votre contrat actuel.' }
 ];
-const GROUPES = [...new Set(QUESTIONS.map((q) => q.groupe))];
+// Contrat habitation : questions, types de réponse et aides relevés le 21/12 sur l'application de test (contrat multirisque habitation). Réponses et adresse fictives.
+const LOGEMENT = 'Mon logement';
+const BIENS = 'Mes biens et mes sinistres';
+const HABITATION: Question[] = [
+  { id: 'adresse', groupe: LOGEMENT, court: 'Adresse du logement', question: 'À quelle adresse se trouve le logement ?', kind: 'address', required: true, placeholder: 'Tapez le début de l\u2019adresse' },
+  { id: 'type', groupe: LOGEMENT, court: 'Type de logement', question: 'Quel type de logement assurez-vous ?', kind: 'single', required: true, choix: [{ id: 'maison', label: 'Maison' }, { id: 'appartement', label: 'Appartement' }, { id: 'mobile', label: 'Mobile Home' }] },
+  { id: 'niveaux', groupe: LOGEMENT, court: 'Plain-pied ou étages', question: 'La maison est-elle de plain-pied ou sur plusieurs niveaux ?', kind: 'single', choix: [{ id: 'plain', label: 'De plain-pied' }, { id: 'niveaux', label: 'Sur plusieurs niveaux' }] },
+  { id: 'soussol', groupe: LOGEMENT, court: 'Sous-sol', question: 'La maison a-t-elle un sous-sol ?', kind: 'yesno', required: true, choix: OUI_NON },
+  { id: 'distance', groupe: LOGEMENT, court: 'Habitation la plus proche', question: 'À quelle distance se trouve l\u2019habitation la plus proche ?', kind: 'single', required: true, choix: [{ id: 'm50', label: 'Moins de 50m' }, { id: 'm100', label: 'Entre 50 et 100m' }, { id: 'p100', label: 'Plus de 100m' }] },
+  { id: 'statut', groupe: LOGEMENT, court: 'Propriétaire ou locataire', question: 'Êtes-vous propriétaire ou locataire du logement ?', kind: 'single', required: true, choix: [{ id: 'loc', label: 'Locataire' }, { id: 'meuble', label: 'Locataire en meublé' }, { id: 'po', label: 'Propriétaire occupant' }, { id: 'gratuit', label: 'Occupant à titre gratuit' }, { id: 'pno', label: 'Propriétaire non occupant' }] },
+  { id: 'residence', groupe: LOGEMENT, court: 'Résidence principale', question: 'Est-ce votre résidence principale ou secondaire ?', kind: 'single', required: true, choix: [{ id: 'principale', label: 'Principale' }, { id: 'secondaire', label: 'Secondaire' }] },
+  { id: 'location', groupe: LOGEMENT, court: 'Location occasionnelle', question: 'Louez-vous ce logement de temps en temps, par exemple sur Airbnb ?', kind: 'yesno', choix: OUI_NON },
+  { id: 'activite', groupe: LOGEMENT, court: 'Travail dans le logement', question: 'Quelqu\u2019un travaille-t-il dans ce logement ?', kind: 'multi', required: true, aideTitre: 'Où trouver cette information ?', aide: 'En télétravail : un salarié qui travaille parfois de chez lui. À son compte : une activité exercée dans le logement, comme un bureau, un cabinet, un atelier ou de la vente.', choix: [{ id: 'aucun', label: 'Non (personne)' }, { id: 'teletravail', label: 'En télétravail' }, { id: 'compte', label: 'À son compte' }] },
+  { id: 'construction', groupe: LOGEMENT, court: 'Année de construction', question: 'Quand le logement a-t-il été construit ?', kind: 'single', required: true, aideTitre: 'Où trouver cette information ?', aide: 'La période de construction figure sur votre acte de vente ou votre bail.', choix: [{ id: 'a1945', label: 'Avant 1945' }, { id: 'a1980', label: 'De 1945 à 1980' }, { id: 'a2015', label: 'De 1980 à 2015' }, { id: 'p2015', label: 'Après 2015' }, { id: 'nsp', label: 'Je ne sais pas' }] },
+  { id: 'monument', groupe: LOGEMENT, court: 'Monument historique', question: 'Le logement est-il un monument historique ?', kind: 'yesno', choix: OUI_NON },
+  { id: 'surface', groupe: LOGEMENT, court: 'Surface totale', question: 'Quelle est la surface totale du logement ?', kind: 'number', format: 'integer', required: true, suffixe: 'm²', aideTitre: 'Où trouver cette information ?', aide: 'Elle figure sur votre bail ou votre acte de vente.' },
+  { id: 'pieces', groupe: LOGEMENT, court: 'Nombre de pièces', question: 'Combien de pièces compte le logement ?', kind: 'stepper', required: true, defaut: '1', min: 1, max: 20, suffixe: 'pièce', aideTitre: 'Où trouver cette information ?', aide: 'Comptez le séjour, les chambres et le bureau. Ne comptez pas la cuisine, la salle de bain, les toilettes ni l\u2019entrée.' },
+  { id: 'grandes', groupe: LOGEMENT, court: 'Pièces de plus de 40 m²', question: 'Combien de ces pièces font plus de 40 m² ?', kind: 'stepper', required: true, defaut: '0', min: 0, max: 20, suffixe: 'pièce', aideTitre: 'Où trouver cette information ?', aide: 'Un grand séjour, par exemple. Mettez 0 s\u2019il n\u2019y en a pas.' },
+  { id: 'equipements', groupe: 'Ses équipements', court: 'Équipements du logement', question: 'Qu\u2019y a-t-il dans votre logement ?', kind: 'multi', required: true, colonnes: 3, choix: [{ id: 'dependance', label: 'Dépendance', description: 'garage, abri, atelier' }, { id: 'cave', label: 'Cave' }, { id: 'jardin', label: 'Jardin ou terrain' }, { id: 'veranda', label: 'Véranda ou loggia' }, { id: 'piscine', label: 'Piscine' }, { id: 'alarme', label: 'Alarme' }, { id: 'cheminee', label: 'Cheminée ou poêle' }, { id: 'pac', label: 'Pompe à chaleur' }, { id: 'solaire', label: 'Panneaux solaires' }, { id: 'eolienne', label: 'Éolienne' }, { id: 'aucun', label: 'Aucun' }] },
+  { id: 'meubles', groupe: BIENS, court: 'Valeur des meubles et objets', question: 'Quelle est la valeur de vos meubles et objets ?', kind: 'slider', required: true, defaut: '5000', min: 2000, max: 100000, pas: 1000, note: 'Valeur proposée d\u2019après le nombre de pièces. Déplacez le curseur, puis continuez.', aideTitre: 'Comment l\u2019estimer ?', aide: 'Comptez ce qu\u2019il faudrait pour tout racheter à neuf : meubles, électroménager, télévision et informatique, vêtements, vaisselle, linge. Repère : environ 5 000 € par pièce pour un équipement courant. Ne comptez pas les bijoux et objets de valeur, on vous les demande juste après.' },
+  { id: 'valeur', groupe: BIENS, court: 'Bijoux et objets de valeur', question: 'Avez-vous des bijoux ou des objets de valeur ?', kind: 'yesno', required: true, aideTitre: 'Où trouver cette information ?', aide: 'Bijoux, montres, œuvres d\u2019art, objets de collection.', choix: OUI_NON },
+  { id: 'sinistres', groupe: BIENS, court: 'Sinistres sur 3 ans', question: 'Combien de sinistres avez-vous eus ces 3 dernières années ?', kind: 'single', required: true, aideTitre: 'Où trouver cette information ?', aide: 'Dégât des eaux, vol, incendie, bris de glace… Comptez ceux que vous avez déclarés à votre assureur.', choix: [{ id: '0', label: 'Aucun' }, { id: '1', label: '1' }, { id: '2', label: '2' }, { id: '3', label: '3 et plus' }] },
+  { id: 'resilie', groupe: BIENS, court: 'Résiliation par un assureur', question: 'Un assureur a-t-il résilié votre contrat habitation ces 3 dernières années ?', kind: 'yesno', required: true, choix: OUI_NON },
+  { id: 'garanties', groupe: 'Mes garanties', court: 'Garanties actuelles', question: 'Votre contrat actuel couvre-t-il l\u2019un de ces points ?', kind: 'multi', colonnes: 3, aideTitre: 'Où trouver cette information ?', aide: 'Cochez ce que votre contrat couvre. Si vous ne savez pas, laissez vide : votre conseiller vérifiera sur votre contrat.', choix: [{ id: 'vol', label: 'Vol et cambriolage' }, { id: 'piscine', label: 'Piscine' }, { id: 'jardin', label: 'Jardin et extérieurs' }, { id: 'valeur', label: 'Objets de valeur' }, { id: 'neuf', label: 'Remboursement à neuf' }, { id: 'solaire', label: 'Panneaux solaires' }, { id: 'electro', label: 'Panne d\u2019électroménager' }, { id: 'juridique', label: 'Protection juridique' }, { id: 'scolaire', label: 'Assurance scolaire' }] },
+  { id: 'assureur', groupe: 'Mon contrat actuel', court: 'Assureur actuel', question: 'Quel est votre assureur actuel ?', kind: 'select', required: true, placeholder: 'Choisissez votre assureur', aideTitre: 'Où trouver cette information ?', aide: 'Son nom figure en haut de vos conditions particulières et de votre avis d\u2019échéance.', choix: [{ id: 'allianz', label: 'Allianz' }, { id: 'axa', label: 'AXA' }, { id: 'mma', label: 'MMA' }, { id: 'pacifica', label: 'Pacifica' }, { id: 'swiss', label: 'Swiss Life' }, { id: 'autre', label: 'Un autre assureur' }] },
+  { id: 'prix', groupe: 'Mon contrat actuel', court: 'Prix du contrat', question: 'Combien payez-vous pour ce contrat ?', kind: 'amount', required: true, placeholder: 'Ex. : 450', aideTitre: 'Où trouver cette information ?', aide: 'Le montant annuel, taxes comprises, figure sur votre avis d\u2019échéance.' }
+];
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
-const rempli = (q: Question, v: Valeur) => (Array.isArray(v) ? v.length > 0 : typeof v === 'string' && (q.format ? isFormatValid(q.format, v) : v.trim() !== ''));
+const rempli = (q: Question, v: Valeur) => (Array.isArray(v) ? v.length > 0 : typeof v === 'string' && (q.kind === 'amount' ? v.split('|')[0].trim() !== '' : q.format ? isFormatValid(q.format, v) : v.trim() !== ''));
+const euros = (n: string) => `${Number(n).toLocaleString('fr-FR').replace(/\u202f/g, ' ')} €`;
 const lisible = (q: Question, v: Valeur): string => {
   if (!rempli(q, v)) return '';
   if (Array.isArray(v)) return v.map((id) => q.choix?.find((c) => c.id === id)?.label).join(', ');
   if (q.choix) return q.choix.find((c) => c.id === v)?.label ?? '';
+  if (q.kind === 'amount') { const [m, p] = (v as string).split('|'); return `${m} € par ${p === 'mois' ? 'mois' : 'an'}`; }
+  if (q.kind === 'slider') return euros(v as string);
+  if (q.kind === 'stepper') return `${v} ${q.suffixe}${Number(v) > 1 ? 's' : ''}`;
   if (q.kind === 'date') { const [d, m, y] = (v as string).split(' / ').map(Number); return `${d} ${MOIS[m - 1]} ${y}`; }
   return q.suffixe ? `${v} ${q.suffixe}` : (v as string);
 };
@@ -55,12 +86,15 @@ const lisible = (q: Question, v: Valeur): string => {
 const CONTRATS = [
   { id: 'auto', type: 'auto', bien: 'Peugeot 208', assureur: 'AXA', icone: 'axa' },
   { id: 'moto', type: 'moto', bien: 'Yamaha MT-07', assureur: 'Allianz', icone: 'allianz' },
+  { id: 'habitation', type: 'habitation', bien: '12 rue des Lilas, Montpellier', assureur: 'Swiss Life', icone: 'swiss-life' },
   { id: 'auto-2', type: 'auto', bien: 'Renault Clio', assureur: 'MMA', icone: 'mma' }
 ] as const;
 
-export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; onExit?: () => void }) {
-  const [contratId, setContratId] = useState<string>('auto');
+export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' }: { mobile?: boolean; onExit?: () => void; contratInitial?: 'auto' | 'habitation' }) {
+  const [contratId, setContratId] = useState<string>(contratInitial);
   const contrat = CONTRATS.find((c) => c.id === contratId) ?? CONTRATS[0];
+  const QUESTIONS = contrat.id === 'habitation' ? HABITATION : AUTO;
+  const GROUPES = [...new Set(QUESTIONS.map((x) => x.groupe))];
   const [reponses, setReponses] = useState<Record<string, Valeur>>({});
   const [inconnues, setInconnues] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
@@ -77,7 +111,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   const [envoi, setEnvoi] = useState(0);
   // Réponses lues dans le contrat déposé : à vérifier tant que la personne ne les a pas confirmées.
   const [aVerifier, setAVerifier] = useState<string[]>([]);
-  const deposer = () => { setDepose(true); setReponses((r) => ({ immat: 'FG-482-KL', usage: 'trajet', km: '12 000', naissance: '14 / 03 / 1990', ...r })); setAVerifier(['immat', 'usage', 'km', 'naissance'].filter((id) => reponses[id] === undefined)); enregistrer(); };
+  const deposer = () => { setDepose(true); const lu: Record<string, Valeur> = contrat.id === 'habitation' ? { adresse: '12 rue des Lilas, 34000 Montpellier', type: 'maison', surface: '92', pieces: '4', assureur: 'swiss', prix: '438|an' } : { immat: 'FG-482-KL', usage: 'trajet', km: '12 000', naissance: '14 / 03 / 1990' }; setReponses((r) => ({ ...lu, ...r })); setAVerifier(Object.keys(lu).filter((id) => reponses[id] === undefined)); enregistrer(); };
   // Changer de contrat : on repart de la première question (les réponses du contrat quitté sont enregistrées, la démonstration ne les garde pas).
   const changer = (id: string) => { setContratId(id); setReponses({}); setInconnues([]); setAVerifier([]); setDepose(false); setFini(false); setSens('forward'); setIndex(0); };
   const confirmer = (id: string) => setAVerifier((l) => l.filter((x) => x !== id));
@@ -92,7 +126,8 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   const timer = useRef<ReturnType<typeof setTimeout>>();
   const q = QUESTIONS[index];
   const v = reponses[q.id];
-  const ok = rempli(q, v);
+  // Curseur et compteur partent d'une valeur proposée : Continuer est possible sans y toucher.
+  const ok = rempli(q, v) || q.defaut !== undefined;
   const repondues = QUESTIONS.filter((x) => rempli(x, reponses[x.id])).length;
   const progress = Math.round((repondues / QUESTIONS.length) * 100);
   const dansGroupe = QUESTIONS.filter((x) => x.groupe === q.groupe);
@@ -104,7 +139,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   const enregistrer = () => { setSauvegarde('saving'); clearTimeout(timer.current); timer.current = setTimeout(() => setSauvegarde('saved'), 700); };
   const repondre = (val: Valeur) => { confirmer(q.id); setReponses((r) => ({ ...r, [q.id]: val })); setInconnues((l) => l.filter((id) => id !== q.id)); enregistrer(); };
   const aller = (i: number) => { setSens(fini || i < index ? 'back' : 'forward'); if (i >= QUESTIONS.length) { setSens('forward'); setFini(true); } else { setFini(false); setIndex(Math.max(0, i)); } setSommaire(false); };
-  const suivant = () => { confirmer(q.id); aller(index + 1); };
+  const suivant = () => { confirmer(q.id); if (v === undefined && q.defaut !== undefined) setReponses((r) => ({ ...r, [q.id]: q.defaut })); aller(index + 1); };
   const passer = () => { setInconnues((l) => [...new Set([...l, q.id])]); setReponses((r) => ({ ...r, [q.id]: undefined })); enregistrer(); suivant(); };
   // Choix unique : le clic enregistre et passe à la question suivante, après un court délai pour voir la sélection.
   const choisir = (id: string) => { repondre(id); clearTimeout(timer.current); timer.current = setTimeout(() => { setSauvegarde('saved'); suivant(); }, 450); };
@@ -114,7 +149,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   const contexte = <HeaderContextSwitcher size={mobile ? 'sm' : 'md'} activeId={contrat.id} onSelect={changer} options={CONTRATS.map((c) => ({ id: c.id, visual: <InsurerIcon type={c.icone} size={mobile ? 'var(--size-avatar-dim-xs)' : 'var(--size-avatar-dim-sm)'} />, title: `Contrat ${c.type}`, subtitle: `${c.bien} · ${c.assureur}`, meta: c.id === contrat.id ? `${repondues} / ${QUESTIONS.length}` : `0 / ${QUESTIONS.length}` }))} />;
   const rail = <QuestionRail framed items={QUESTIONS.map((x) => ({ id: x.id, question: x.question, answer: lisible(x, reponses[x.id]) || 'Je ne sais pas', status: aVerifier.includes(x.id) ? 'to-check' : rempli(x, reponses[x.id]) || inconnues.includes(x.id) ? 'answered' : 'empty' }))} activeId={fini ? undefined : q.id} onSelect={(id) => aller(QUESTIONS.findIndex((x) => x.id === id))} />;
 
-  const colonnes = !mobile && q.kind !== 'yesno' ? 'repeat(2, minmax(0, 1fr))' : q.kind === 'yesno' ? 'repeat(2, minmax(0, 1fr))' : '1fr';
+  const colonnes = !mobile ? `repeat(${q.colonnes ?? 2}, minmax(0, 1fr))` : q.kind === 'yesno' ? 'repeat(2, minmax(0, 1fr))' : '1fr';
   const reponse = () => {
     const taille = mobile ? 'md' : 'lg';
     if (q.kind === 'single' || q.kind === 'yesno') return (
@@ -129,13 +164,42 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
     ); }
     if (q.kind === 'long') return <Textarea label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} help="Quelques phrases suffisent." showCounter maxLength={500} value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(e.target.value)} />;
     const entree = (e: { key: string }) => { if (e.key === 'Enter' && ok) suivant(); };
+    if (q.kind === 'address') return (
+      <div style={{ alignItems: 'flex-start', display: 'flex', flexDirection: 'column', gap: 'var(--space-stack-sm)' }}>
+        <Input className="w-full" label={q.court} showLabel={false} size={taille} leadingIcon="location" placeholder={q.placeholder} autoComplete="street-address" value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(e.target.value)} onKeyDown={entree} />
+        <Button type="tertiary" size="sm">Saisir mon adresse manuellement</Button>
+      </div>
+    );
+    if (q.kind === 'select') return <Select label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(e.target.value || undefined)}>{q.choix!.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</Select>;
+    if (q.kind === 'stepper') { const n = Number(v ?? q.defaut); const poser = (x: number) => repondre(String(Math.min(q.max!, Math.max(q.min!, x)))); return (
+      <div role="group" aria-label={q.court} className="bg-surface-subtle" style={{ alignItems: 'center', borderRadius: 'var(--radius-control)', display: 'flex', gap: 'var(--space-stack-lg)', padding: 'var(--space-8)', width: 'fit-content' }}>
+        <IconButton type="secondary" size={mobile ? 'md' : 'lg'} icon="minus" label="Une de moins" disabled={n <= q.min!} onClick={() => poser(n - 1)} />
+        <span aria-live="polite" style={{ alignItems: 'baseline', display: 'inline-flex', gap: 'var(--space-8)' }}><span className="type-h3" style={{ color: 'var(--text-heading)' }}>{n}</span><span className="type-body-16-regular" style={{ color: 'var(--text-secondary)' }}>{q.suffixe}{n > 1 ? 's' : ''}</span></span>
+        <IconButton size={mobile ? 'md' : 'lg'} icon="plus" label="Une de plus" disabled={n >= q.max!} onClick={() => poser(n + 1)} />
+      </div>
+    ); }
+    if (q.kind === 'slider') { const n = Number(v ?? q.defaut); return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack-sm)' }}>
+        <span className="type-h2" aria-hidden style={{ color: 'var(--text-heading)' }}>{euros(String(n))}</span>
+        <input type="range" aria-label={q.court} aria-valuetext={euros(String(n))} min={q.min} max={q.max} step={q.pas} value={n} onChange={(e) => repondre(e.target.value)} style={{ accentColor: 'var(--action-primary-bg)', cursor: 'pointer', margin: 0, width: '100%' }} />
+        {q.note && <p className="type-body-12-regular" style={{ color: 'var(--text-secondary)', margin: 0 }}>{q.note}</p>}
+      </div>
+    ); }
+    if (q.kind === 'amount') { const [m = '', p = 'an'] = typeof v === 'string' ? v.split('|') : []; return (
+      <div style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 'var(--space-stack-sm)' }}>
+        <div style={{ flex: '1 1 0', minWidth: 'var(--size-menu-width-sm)' }}><FormattedInput format="integer" label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} value={m} onValueChange={(val) => repondre(`${val}|${p}`)} onKeyDown={entree} /></div>
+        <div role="radiogroup" aria-label="Période" className="bg-surface-subtle" style={{ borderRadius: 'var(--radius-control)', display: 'inline-flex', gap: 'var(--space-4)', padding: 'var(--space-4)' }}>
+          {(['an', 'mois'] as const).map((x) => <ChoiceChip key={x} role="radio" aria-checked={p === x} size="sm" selected={p === x} onClick={() => repondre(`${m}|${x}`)}>par {x}</ChoiceChip>)}
+        </div>
+      </div>
+    ); }
     if (q.format) return <FormattedInput format={q.format} label={q.court} showLabel={false} size={taille} help={q.suffixe ? `En ${q.suffixe}.` : undefined} value={typeof v === 'string' ? v : ''} onValueChange={(val) => repondre(val)} onKeyDown={entree} />;
     return <Input label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(e.target.value)} onKeyDown={entree} />;
   };
 
   const bloc = (
     <div ref={zone} key={q.id}>
-      <QuestionBlock as="h1" showAvatar={false} size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide}>{reponse()}</QuestionBlock>
+      <QuestionBlock as="h1" showAvatar={false} size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide} helpLabel={q.aideTitre}>{reponse()}</QuestionBlock>
     </div>
   );
   const fin = (
@@ -154,7 +218,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   const modale = depot && (
     <Drawer contained={mobile} size={mobile ? 'mobile' : 'desktop'} title="Déposer mon contrat" description="Giva lit votre contrat et remplit les réponses qu'il y trouve. Vous les vérifiez ensuite." onClose={() => { setDepot(false); setFichier(null); setEnvoi(0); }}>
       <UploadZone state={fichier ? 'loading' : 'idle'} fileName={fichier ?? undefined} progress={envoi} onFiles={(f) => setFichier(f[0].name)} />
-      {!fichier && <Button type="tertiary" size="sm" onClick={() => setFichier('contrat-auto-axa.pdf')} style={{ alignSelf: 'flex-start' }}>Essayer avec un contrat d'exemple</Button>}
+      {!fichier && <Button type="tertiary" size="sm" onClick={() => setFichier(`contrat-${contrat.type}.pdf`)} style={{ alignSelf: 'flex-start' }}>Essayer avec un contrat d'exemple</Button>}
       <p className="type-body-12-regular" style={{ color: 'var(--text-secondary)', margin: 0 }}>PDF ou photo. Votre contrat sert uniquement à remplir ce questionnaire.</p>
     </Drawer>
   );

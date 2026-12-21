@@ -15,6 +15,8 @@ export interface QuestionBlockProps {
   prefilled?: boolean;
   /** Texte de l'aide « Pourquoi on vous le demande ? ». */
   help?: ReactNode;
+  /** Libellé du lien d'aide (« Où trouver cette information ? »). Défaut : celui de `QuestionBubble`. */
+  helpLabel?: string;
   /** Figma : avatar Giva à côté de la question. `false` : pas d'avatar, la réponse s'aligne au bord gauche (essai du 21/12). Défaut : true. */
   showAvatar?: boolean;
   /** Zone de réponse : un champ, des `Option`, un sélecteur de date… (Figma `Type`). */
@@ -29,7 +31,7 @@ export interface QuestionBlockProps {
  * La question centrale du parcours de saisie : repères, question en bulle, puis la zone de réponse alignée sous le texte de la question.
  * Figma : page « 💬 Organismes / Question block », set 16857:597. La zone de réponse est un groupe nommé par la question.
  */
-export function QuestionBlock({ question, eyebrow, required = false, prefilled = false, help, showAvatar = true, children, size = 'lg', as, className }: QuestionBlockProps) {
+export function QuestionBlock({ question, eyebrow, required = false, prefilled = false, help, helpLabel, showAvatar = true, children, size = 'lg', as, className }: QuestionBlockProps) {
   const id = useId();
   const lg = size === 'lg';
   return (
@@ -42,7 +44,7 @@ export function QuestionBlock({ question, eyebrow, required = false, prefilled =
             {prefilled && <Marker size="sm" tone="orange" showDot={false}>Pré-rempli, à vérifier</Marker>}
           </div>
         )}
-        <QuestionBubble question={question} help={help} showAvatar={showAvatar} size={size} as={as} questionId={id} />
+        <QuestionBubble question={question} help={help} helpLabel={helpLabel} showAvatar={showAvatar} size={size} as={as} questionId={id} />
       </div>
       <div className="flex" style={{ gap: lg && showAvatar ? 'var(--space-stack-sm)' : undefined }}>
         {lg && showAvatar && <span aria-hidden className="shrink-0" style={{ width: 'var(--size-avatar-dim-sm)' }} />}

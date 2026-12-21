@@ -56,7 +56,7 @@ export const MaSituationMobile: Story = {
 };
 
 // Hors de « Mes contrats », le retour relance la démonstration.
-const Saisie = ({ mobile = false }: { mobile?: boolean }) => { const [k, setK] = useState(0); return <SaisieContrat key={k} mobile={mobile} onExit={() => setK(k + 1)} />; };
+const Saisie = ({ mobile = false, contrat = 'auto' }: { mobile?: boolean; contrat?: 'auto' | 'habitation' }) => { const [k, setK] = useState(0); return <SaisieContrat key={k} mobile={mobile} contratInitial={contrat} onExit={() => setK(k + 1)} />; };
 
 export const SaisieDesktop: Story = { name: '8 · Compléter un contrat (ordinateur)', render: () => <Saisie /> };
 export const SaisieMobile: Story = {
@@ -65,6 +65,19 @@ export const SaisieMobile: Story = {
     <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
       <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
         <Saisie mobile />
+      </div>
+    </div>
+  )
+};
+
+// Contrat habitation : questions relevées sur l'application de test, pour comparer avec le contrat auto.
+export const SaisieHabitationDesktop: Story = { name: '10 · Compléter un contrat habitation (ordinateur)', render: () => <Saisie contrat="habitation" /> };
+export const SaisieHabitationMobile: Story = {
+  name: '11 · Compléter un contrat habitation (mobile)',
+  render: () => (
+    <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
+      <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
+        <Saisie mobile contrat="habitation" />
       </div>
     </div>
   )

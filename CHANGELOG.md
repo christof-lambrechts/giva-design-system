@@ -1,5 +1,15 @@
 # Journal des versions
 
+## v0.20.0 · 21/12/2026
+
+Nouveau
+- Prototypes 10 et 11 : compléter un contrat habitation (ordinateur et mobile). 22 questions, types de réponse et aides relevés sur l'application de test, pour comparer avec le contrat auto. Aussi accessible par le sélecteur de contrat du bandeau.
+- Types de réponse ajoutés dans le prototype : adresse, liste déroulante, compteur (plus et moins), curseur de montant, montant avec « par an / par mois », choix multiples sur trois colonnes.
+- Question block : `helpLabel`, le libellé du lien d'aide (« Où trouver cette information ? »).
+
+À savoir
+- Le compteur, le curseur et le sélecteur de période sont montés dans le prototype avec des atomes existants : ce ne sont pas encore des composants du design system (Number picker, Slider, Segmented control à dessiner dans Figma).
+
 ## v0.19.6 · 21/12/2026
 
 Ce qui change l'apparence
