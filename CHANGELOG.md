@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.15.0 · 21/12/2026
+
+Nouveau
+- Formats de saisie : `FormattedInput` et `INPUT_FORMATS` (plaque, date, date de naissance, mois et année, téléphone, code postal, SIRET, nombre entier). Les séparateurs se posent tout seuls, les caractères inattendus sont ignorés, une saisie complète mais impossible passe en erreur.
+- Tunnel de questions : l'immatriculation, les kilomètres et la date de naissance utilisent ces formats.
+
 ## v0.14.1 · 21/12/2026
 
 Ce qui change l'apparence

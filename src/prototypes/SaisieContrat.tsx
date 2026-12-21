@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { Button } from '../components/atoms/Button';
-import { DateInput, isValidDate, type DateValue } from '../components/atoms/DateInput';
 import { Divider } from '../components/atoms/Divider';
 import { IconButton } from '../components/atoms/IconButton';
 import { Illustration } from '../components/atoms/Illustration';
-import { Input } from '../components/atoms/Input';
+import { FormattedInput, Input } from '../components/atoms/Input';
+import { isFormatValid, type InputFormatName } from '../lib/formats';
 import { Textarea } from '../components/atoms/Textarea';
 import { Option } from '../components/molecules/Option';
 import { QuestionBubble } from '../components/molecules/QuestionBubble';
@@ -18,30 +18,29 @@ import { QuestionSummary, type QuestionSummaryGroup } from '../components/organi
 
 type Kind = 'text' | 'number' | 'date' | 'long' | 'yesno' | 'single' | 'multi';
 interface Choix { id: string; label: string; description?: string }
-interface Question { id: string; groupe: string; court: string; question: string; kind: Kind; required?: boolean; aide: string; placeholder?: string; suffixe?: string; choix?: Choix[] }
-type Valeur = string | string[] | DateValue | undefined;
+interface Question { id: string; groupe: string; court: string; question: string; kind: Kind; format?: InputFormatName; required?: boolean; aide: string; placeholder?: string; suffixe?: string; choix?: Choix[] }
+type Valeur = string | string[] | undefined;
 
 const OUI_NON: Choix[] = [{ id: 'oui', label: 'Oui' }, { id: 'non', label: 'Non' }];
 const QUESTIONS: Question[] = [
-  { id: 'immat', groupe: 'Le véhicule', court: 'Immatriculation', question: 'Quelle est l\u2019immatriculation du véhicule ?', kind: 'text', required: true, placeholder: 'AB-123-CD', aide: 'Elle nous permet de retrouver le modèle exact et sa date de mise en circulation. Vous la trouvez sur la carte grise, case A.' },
+  { id: 'immat', groupe: 'Le véhicule', court: 'Immatriculation', question: 'Quelle est l\u2019immatriculation du véhicule ?', kind: 'text', format: 'plate', required: true, aide: 'Elle nous permet de retrouver le modèle exact et sa date de mise en circulation. Vous la trouvez sur la carte grise, case A.' },
   { id: 'usage', groupe: 'Le véhicule', court: 'Usage du véhicule', question: 'Quel usage faites-vous de votre véhicule ?', kind: 'single', required: true, aide: 'L\u2019usage fait varier le tarif : un trajet quotidien n\u2019expose pas au même risque qu\u2019un usage de loisir.', choix: [{ id: 'prive', label: 'Privé', description: 'Loisirs, sans trajet travail' }, { id: 'trajet', label: 'Privé et trajet travail', description: 'Vous allez au travail avec' }, { id: 'hors', label: 'Travail hors tournée', description: 'Rendez-vous ponctuels' }, { id: 'tournee', label: 'Travail avec tournée', description: 'Visites ou livraisons régulières' }] },
   { id: 'garage', groupe: 'Le véhicule', court: 'Garage fermé', question: 'Le véhicule est-il garé dans un garage fermé ?', kind: 'yesno', required: true, aide: 'Un véhicule garé à l\u2019abri est moins exposé au vol et aux dégradations.', choix: OUI_NON },
-  { id: 'km', groupe: 'Le véhicule', court: 'Kilomètres par an', question: 'Combien de kilomètres faites-vous par an ?', kind: 'number', required: true, placeholder: '12 000', suffixe: 'km par an', aide: 'Une estimation suffit. Vous pouvez la retrouver sur vos deux derniers contrôles techniques.' },
+  { id: 'km', groupe: 'Le véhicule', court: 'Kilomètres par an', question: 'Combien de kilomètres faites-vous par an ?', kind: 'number', format: 'integer', required: true, suffixe: 'km par an', aide: 'Une estimation suffit. Vous pouvez la retrouver sur vos deux derniers contrôles techniques.' },
   { id: 'securite', groupe: 'Le véhicule', court: 'Équipements de sécurité', question: 'Quels équipements de sécurité a le véhicule ?', kind: 'multi', aide: 'Certains équipements donnent droit à une réduction.', choix: [{ id: 'alarme', label: 'Alarme', description: 'Homologuée SRA' }, { id: 'traceur', label: 'Traceur GPS', description: 'Géolocalisation' }, { id: 'anti', label: 'Antidémarrage', description: 'D\u2019origine ou ajouté' }, { id: 'aucun', label: 'Aucun' }] },
-  { id: 'naissance', groupe: 'Le conducteur', court: 'Date de naissance', question: 'Quelle est la date de naissance du conducteur ?', kind: 'date', required: true, aide: 'L\u2019âge du conducteur principal entre dans le calcul du tarif.' },
+  { id: 'naissance', groupe: 'Le conducteur', court: 'Date de naissance', question: 'Quelle est la date de naissance du conducteur ?', kind: 'date', format: 'birthdate', required: true, aide: 'L\u2019âge du conducteur principal entre dans le calcul du tarif.' },
   { id: 'sinistre', groupe: 'Le conducteur', court: 'Sinistre récent', question: 'Avez-vous eu un sinistre ces trois dernières années ?', kind: 'yesno', required: true, aide: 'Les assureurs demandent l\u2019historique des trois dernières années. Il figure sur votre relevé d\u2019information.', choix: OUI_NON },
   { id: 'description', groupe: 'Le conducteur', court: 'Précisions', question: 'Souhaitez-vous ajouter une précision pour Giva ?', kind: 'long', placeholder: 'Décrivez en quelques mots votre situation…', aide: 'Facultatif. Tout ce qui aide Giva à comprendre votre contrat actuel.' }
 ];
 const GROUPES = [...new Set(QUESTIONS.map((q) => q.groupe))];
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
-const estDate = (v: Valeur): v is DateValue => !!v && typeof v === 'object' && !Array.isArray(v);
-const rempli = (q: Question, v: Valeur) => (q.kind === 'date' ? estDate(v) && isValidDate(v) : Array.isArray(v) ? v.length > 0 : typeof v === 'string' && v.trim() !== '');
+const rempli = (q: Question, v: Valeur) => (Array.isArray(v) ? v.length > 0 : typeof v === 'string' && (q.format ? isFormatValid(q.format, v) : v.trim() !== ''));
 const lisible = (q: Question, v: Valeur): string => {
   if (!rempli(q, v)) return '';
-  if (estDate(v)) return `${Number(v.day)} ${MOIS[Number(v.month) - 1]} ${v.year}`;
   if (Array.isArray(v)) return v.map((id) => q.choix?.find((c) => c.id === id)?.label).join(', ');
   if (q.choix) return q.choix.find((c) => c.id === v)?.label ?? '';
+  if (q.kind === 'date') { const [d, m, y] = (v as string).split(' / ').map(Number); return `${d} ${MOIS[m - 1]} ${y}`; }
   return q.suffixe ? `${v} ${q.suffixe}` : (v as string);
 };
 
@@ -90,9 +89,10 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
         {q.choix!.map((c) => <Option key={c.id} type="checkbox" label={c.label} description={c.description} checked={liste.includes(c.id)} onChange={() => basculer(c.id)} />)}
       </div>
     ); }
-    if (q.kind === 'date') return <DateInput key={q.id} label={q.court} showLabel={false} size={taille} birthday help="Format jour / mois / année." value={estDate(v) ? v : undefined} onChange={repondre} />;
     if (q.kind === 'long') return <Textarea label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} help="Quelques phrases suffisent." showCounter maxLength={500} value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(e.target.value)} />;
-    return <Input label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} help={q.suffixe ? `En ${q.suffixe}.` : undefined} inputMode={q.kind === 'number' ? 'numeric' : undefined} value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(q.kind === 'number' ? e.target.value.replace(/[^\d ]/g, '') : e.target.value.toUpperCase())} onKeyDown={(e) => { if (e.key === 'Enter' && ok) suivant(); }} />;
+    const entree = (e: { key: string }) => { if (e.key === 'Enter' && ok) suivant(); };
+    if (q.format) return <FormattedInput format={q.format} label={q.court} showLabel={false} size={taille} help={q.suffixe ? `En ${q.suffixe}.` : undefined} value={typeof v === 'string' ? v : ''} onValueChange={(val) => repondre(val)} onKeyDown={entree} />;
+    return <Input label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(e.target.value)} onKeyDown={entree} />;
   };
 
   const bloc = (

@@ -58,3 +58,4 @@ export * from './components/organisms/QuestionBlock';
 export * from './components/organisms/QuestionSummary';
 export * from './components/organisms/HeaderBrand';
 export * from './components/organisms/JourneyActionBar';
+export { INPUT_FORMATS, applyFormat, isFormatFilled, isFormatValid, type InputFormat, type InputFormatName } from './lib/formats';

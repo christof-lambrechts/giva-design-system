@@ -62,6 +62,7 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.14.0] Question summary · 17046:27702 (Deposit card à venir)
 - [En cours v0.14.0] Header / Brand · 16556:418
 - [En cours v0.14.0] Journey action bar · 311:63
+- [En cours v0.15.0] Formats de saisie (FormattedInput) · comportement ajouté sur Input 56:402, rien à dessiner
 
 ## Prototypes (Storybook, rubrique « Prototypes »)
 Objectif de Christof (18/12) : tester les composants sur des maquettes réelles. Écrans cliquables, données fictives.
