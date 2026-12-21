@@ -41,7 +41,7 @@ const LOGO = { sm: 'sm', md: 'lg', lg: 'lg' } as const;
 export function HeaderBrand({ onBack, backLabel = 'Retour', backText, showLogo = true, context, partnerLogo, action, exit, showBorder = false, compact = false, floating = false, size = 'md', surface = 'transparent', className }: HeaderBrandProps) {
   return (
     <header className={cx('box-border flex w-full shrink-0 items-center justify-between font-[family-name:var(--font-family-body)]', (surface === 'raised' || floating) && 'bg-surface-raised', floating ? 'border border-solid border-border-subtle' : showBorder && 'border-0 border-b border-solid border-border-subtle', className)} style={{ borderRadius: floating ? 'var(--radius-surface)' : undefined, minHeight: compact ? 'var(--size-header-md)' : `var(--size-header-${size})`, padding: floating ? '0 calc(var(--space-stack-md) + var(--space-stack-sm))' : `0 var(--space-header-${size}-pad-x)` }}>
-      <div className="flex items-center" style={{ gap: `var(--space-header-${size}-gap)` }}>
+      <div className="flex min-w-0 items-center" style={{ gap: `var(--space-header-${size}-gap)` }}>
         {onBack && (backText
           ? <Button type="ghost" size="sm" leadingIcon="arrow-left" aria-label={backLabel} onClick={onBack}>{backText}</Button>
           : <IconButton type="secondary" size={size === 'sm' ? 'sm' : 'md'} icon="arrow-left" label={backLabel} onClick={onBack} />)}

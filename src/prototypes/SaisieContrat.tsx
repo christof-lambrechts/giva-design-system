@@ -161,7 +161,9 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   const introTitre = `Renseignons votre contrat ${contrat.type}`;
   const introTexte = 'Répondez à quelques questions sur votre contrat. Vous l\u2019avez sous la main ? Déposez-le, Giva remplit les réponses pour vous.';
   const introAide = { helpText: 'Une question ? L\u2019équipe Giva vous aide à remplir votre contrat.', helpActionLabel: 'Être rappelé' };
-  const rappel = <Button type="ghost" size="sm" leadingIcon="customer-support" style={{ background: 'var(--gradient-jaune)', color: 'var(--color-blue-950)' }}>{mobile ? 'Être rappelé' : 'Je veux être rappelé'}</Button>;
+  const jaune = { background: 'var(--gradient-jaune)', color: 'var(--color-blue-950)' };
+  // Mobile : icône seule, le sélecteur de contrat prend la place du libellé.
+  const rappel = mobile ? <IconButton type="ghost" size="sm" icon="customer-support" label="Je veux être rappelé" style={jaune} /> : <Button type="ghost" size="sm" leadingIcon="customer-support" style={jaune}>Je veux être rappelé</Button>;
   const precedente = index > 0 && !fini ? QUESTIONS[index - 1] : null;
 
   if (mobile && !commence) {
