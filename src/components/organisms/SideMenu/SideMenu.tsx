@@ -83,7 +83,7 @@ export function SideMenu({ items, activeId, onSelect, collapsed, defaultCollapse
               >
                 <Icon name={active ? it.activeIcon ?? it.icon : it.icon} style={{ width: 'var(--size-tab-icon-lg)', height: 'var(--size-tab-icon-lg)' }} />
                 {!isCollapsed && <span className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap">{it.label}</span>}
-                {!isCollapsed && it.counter != null && <Badge size="sm" status="neutral" appearance="soft" showDot={false} className="min-w-[var(--size-tag-height-sm)] shrink-0 justify-center !bg-surface-raised !px-[var(--space-8)]">{it.counter}</Badge>}
+                {!isCollapsed && it.counter != null && <Badge size="sm" status="neutral" appearance="soft" showDot={false} className="box-border min-w-[var(--size-tag-height-sm)] shrink-0 justify-center !bg-surface-raised">{it.counter}</Badge>}
               </Tag>
             </li>
           );
