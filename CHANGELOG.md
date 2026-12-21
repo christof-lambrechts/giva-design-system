@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.18.1 · 21/12/2026
+
+Ce qui change l'apparence
+- Question block : les repères (« Le véhicule · question 1 sur 5 », « Pré-rempli, à vérifier ») n'ont plus de point.
+
 ## v0.18.0 · 21/12/2026
 
 Tunnel de questions (prototypes 8 et 9)

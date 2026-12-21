@@ -21,3 +21,7 @@ Le `Type` de Figma devient le contenu : Text, Long text, Date, Yes or no, Single
 
 - `showAvatar` : `false` retire l'avatar, la zone de réponse s'aligne au bord gauche. Essai du 21/12, absent de Figma.
 - Règle d'écran : le séparateur de catégorie (Divider Label) ne se pose qu'à la première question d'une catégorie.
+
+## Mise à jour v0.18.1
+
+- Les repères n'ont plus de point (Marker `Show dot` = non). Figma les montre avec un point : à reporter.

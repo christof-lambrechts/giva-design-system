@@ -37,9 +37,9 @@ export function QuestionBlock({ question, eyebrow, required = false, prefilled =
       <div className="flex flex-col" style={{ gap: 'var(--space-stack-sm)' }}>
         {(eyebrow != null || required || prefilled) && (
           <div className="flex flex-wrap items-center" style={{ gap: 'var(--space-stack-xs)' }}>
-            {eyebrow != null && <Marker size="sm" tone="blue">{eyebrow}</Marker>}
+            {eyebrow != null && <Marker size="sm" tone="blue" showDot={false}>{eyebrow}</Marker>}
             {required && <Marker size="sm" tone="red" showDot={false} icon="asterisk">Obligatoire</Marker>}
-            {prefilled && <Marker size="sm" tone="orange">Pré-rempli, à vérifier</Marker>}
+            {prefilled && <Marker size="sm" tone="orange" showDot={false}>Pré-rempli, à vérifier</Marker>}
           </div>
         )}
         <QuestionBubble question={question} help={help} showAvatar={showAvatar} size={size} as={as} questionId={id} />
