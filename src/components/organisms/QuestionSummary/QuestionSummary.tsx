@@ -1,6 +1,7 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { cx } from '../../../lib/cx';
+import { Badge } from '../../atoms/Badge';
 import { Icon } from '../../atoms/Icon';
 import { ProgressBar } from '../../atoms/Progress';
 
@@ -67,6 +68,19 @@ export function QuestionSummary({ title, subtitle, progress, progressText, group
   const [opened, setOpened] = useState<Record<string, boolean>>({});
   const isOpen = (id: string) => opened[id] ?? id === activeGroup;
   const desktop = size === 'desktop';
+  const liste = useRef<HTMLUListElement>(null);
+  // La question en cours reste en vue : dès qu'elle descend sous le milieu de la liste (ou sort par le haut), la liste remonte toute seule.
+  useEffect(() => {
+    const box = liste.current;
+    const item = box?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!box || !item || box.scrollHeight <= box.clientHeight) return;
+    const b = box.getBoundingClientRect();
+    const r = item.getBoundingClientRect();
+    const haut = r.top - b.top;
+    if (haut >= 0 && r.bottom - b.top <= b.height * 0.55) return;
+    const doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.scrollTo({ top: box.scrollTop + haut - b.height * 0.3, behavior: doux ? 'smooth' : 'auto' });
+  }, [activeId, activeGroup]);
   return (
     <nav aria-label={`Sommaire : ${title}`} className={cx('box-border flex min-h-0 w-full flex-col font-[family-name:var(--font-family-body)]', desktop && 'h-full bg-surface-raised', desktop && bordered && 'border border-solid border-border-subtle', className)} style={{ borderRadius: desktop ? 'var(--radius-surface)' : undefined, gap: 'var(--space-stack-md)', padding: desktop ? 'var(--space-stack-md)' : undefined }}>
       <div className="flex shrink-0 flex-col" style={{ gap: 'var(--space-stack-xs)', padding: 'var(--space-stack-xs) var(--space-stack-sm)' }}>
@@ -76,7 +90,7 @@ export function QuestionSummary({ title, subtitle, progress, progressText, group
         {progressText != null && <p className="type-body-12-regular m-0 text-text-muted">{progressText}</p>}
       </div>
       <span aria-hidden className="shrink-0 bg-[color:var(--border-subtle)]" style={{ height: 'var(--size-border-1)' }} />
-      <ul className="m-0 flex min-h-0 flex-1 list-none flex-col overflow-y-auto p-0">
+      <ul ref={liste} className="m-0 flex min-h-0 flex-1 list-none flex-col overflow-y-auto p-0">
         {groups.map((g) => {
           const done = g.items.filter((i) => i.status === 'answered').length;
           const complete = done === g.items.length;
@@ -85,8 +99,9 @@ export function QuestionSummary({ title, subtitle, progress, progressText, group
             <li key={g.id} style={{ paddingBottom: open ? 'var(--space-question-list-group-gap)' : undefined }}>
               <button type="button" aria-expanded={open} onClick={() => setOpened({ ...opened, [g.id]: !open })} className={cx('box-border flex w-full cursor-pointer items-center rounded-[var(--radius-sm)] border-0 bg-transparent text-left hover:bg-surface-subtle', FOCUS)} style={{ gap: 'var(--space-stack-xs)', padding: 'var(--space-stack-xs) var(--space-stack-sm)' }}>
                 <span className="type-body-14-semibold min-w-0 flex-1 text-text-heading">{g.title}</span>
-                {complete && <Icon name="check" size={16} className="text-feedback-success-text" />}
-                <span className={cx('type-body-12-regular', complete ? 'text-feedback-success-text' : 'text-text-muted')}><span className="sr-only">{complete ? 'Terminé, ' : ''}</span>{done} / {g.items.length}</span>
+                {complete
+                  ? <Badge size="sm" status="success" appearance="soft" showDot={false}><span className="inline-flex items-center" style={{ gap: 'var(--space-4)' }}><span className="sr-only">Terminé, </span><Icon name="check" size={16} />{done} / {g.items.length}</span></Badge>
+                  : <span className="type-body-12-regular text-text-muted">{done} / {g.items.length}</span>}
                 <Icon name={open ? 'chevron-down' : 'chevron-right'} size={16} className="text-text-secondary" />
               </button>
               {open && (

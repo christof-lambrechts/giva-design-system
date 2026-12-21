@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.21.1 · 21/12/2026
+
+Ce qui change l'apparence
+- Question summary : la liste suit la question en cours. Quand elle passe sous le milieu de la liste, ou sort par le haut, la liste remonte toute seule (défilement doux, immédiat si l'utilisateur réduit les animations).
+- Question summary : un thème terminé affiche son compte dans un badge vert (« ✓ 1 / 1 ») au lieu d'un texte vert foncé, trop proche du gris.
+
 ## v0.21.0 · 21/12/2026
 
 Nouveau

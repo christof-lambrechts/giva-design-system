@@ -20,3 +20,8 @@ La Deposit card du pied n'est pas codée (emplacement `footer`). « À vérifier
 ## Mise à jour v0.19.6
 
 - `bordered` (défaut true) : à false, le bloc sur ordinateur n'a plus de contour, seulement son fond `surface/raised`, pour un écran teinté.
+
+## Mise à jour v0.21.1 · suivi de la question en cours
+
+- À chaque changement de `activeId`, si la ligne en cours est sous 55 % de la hauteur de la liste ou hors de vue, la liste défile pour la placer à 30 % du haut. Rien ne bouge si la liste tient sans défilement. Défilement doux, coupé avec `prefers-reduced-motion`.
+- Thème terminé : coche et compte dans un Badge Sm Success Soft, pour se détacher nettement du compte gris des thèmes en cours.
