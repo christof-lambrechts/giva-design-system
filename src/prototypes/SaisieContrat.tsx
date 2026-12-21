@@ -14,7 +14,7 @@ import { SegmentedControl } from '../components/molecules/SegmentedControl';
 import { InputGroup } from '../components/molecules/InputGroup';
 import { NumberPicker } from '../components/molecules/NumberPicker';
 import { Option } from '../components/molecules/Option';
-import { QuestionIntro } from '../components/molecules/QuestionIntro';
+import { QuestionIntro, QuestionIntroHelp } from '../components/molecules/QuestionIntro';
 import { QuestionRail } from '../components/molecules/QuestionRail';
 import { QuestionTransition } from '../components/molecules/QuestionTransition';
 import { UploadZone } from '../components/molecules/UploadZone';
@@ -147,7 +147,8 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
   const dansGroupe = QUESTIONS.filter((x) => x.groupe === q.groupe);
 
   // À chaque question, le focus va dans la zone de réponse.
-  useEffect(() => { if (!fini) zone.current?.querySelector<HTMLElement>('input, textarea')?.focus({ preventScroll: true }); }, [index, fini]);
+  // Pas de focus sur l'écran d'introduction mobile : le clavier ne doit pas s'ouvrir avant que la personne ne touche le champ.
+  useEffect(() => { if (!fini && commence) zone.current?.querySelector<HTMLElement>('input, textarea')?.focus({ preventScroll: true }); }, [index, fini, commence]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const enregistrer = () => { setSauvegarde('saving'); clearTimeout(timer.current); timer.current = setTimeout(() => setSauvegarde('saved'), 700); };
@@ -241,10 +242,14 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
     return (
       <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
         <HeaderBrand size="sm" compact showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
-        <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-stack-lg)', justifyContent: 'center', minHeight: 0, overflowY: 'auto', padding: 'var(--space-24) var(--space-20)' }}>
-          <QuestionIntro as="h1" layout="stacked" title={introTitre} text={introTexte} {...introAide} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />
+        <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-stack-lg)', minHeight: 0, overflowY: 'auto', padding: 'var(--space-16) var(--space-20) var(--space-24)' }}>
+          <QuestionIntro layout="stacked" title={introTitre} text={introTexte} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />
+          {/* La première question est déjà là, sous l'introduction : on peut y répondre tout de suite. */}
+          <p className="type-body-12-regular" style={{ color: 'var(--text-secondary)', margin: 0 }}>Première question · {q.groupe}</p>
+          {bloc}
+          <QuestionIntroHelp text={introAide.helpText} actionLabel={introAide.helpActionLabel} />
         </div>
-        <JourneyActionBar size="sm" buttonSize="md" fullWidth continueLabel="Commencer" onContinue={() => setCommence(true)} />
+        <JourneyActionBar size="sm" buttonSize="md" fullWidth continueLabel={ok ? 'Continuer' : 'Commencer'} onContinue={() => { setCommence(true); if (ok) suivant(); }} />
         {modale}
       </div>
     );

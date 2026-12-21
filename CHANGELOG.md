@@ -4,6 +4,7 @@
 
 Ce qui change l'apparence
 - Journey action bar : `buttonSize`. Dans le tunnel mobile, « Commencer », « Continuer » et le bouton du sommaire passent de Sm (40) à Md (48).
+- Tunnel mobile, écran d'introduction : la première question est affichée sous l'introduction, au-dessus de « Commencer ». On peut y répondre tout de suite ; le bandeau d'aide passe dessous. `QuestionIntroHelp` est exporté pour cela.
 
 ## v0.23.2 · 21/12/2026
 

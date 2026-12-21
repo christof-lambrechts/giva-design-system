@@ -29,6 +29,17 @@ export interface QuestionIntroProps {
   className?: string;
 }
 
+/** Bandeau d'aide sur le dégradé jaune : une phrase et un lien pour contacter le service. Employé sous l'introduction, ou seul plus bas dans l'écran. */
+export function QuestionIntroHelp({ text, actionLabel, onAction }: { text?: ReactNode; actionLabel?: string; onAction?: () => void }) {
+  return (
+    <div className="box-border flex w-full flex-wrap items-center font-[family-name:var(--font-family-body)] text-[color:var(--color-blue-950)]" style={{ background: 'var(--gradient-jaune)', borderRadius: 'var(--radius-surface)', gap: 'var(--space-stack-xs) var(--space-stack-sm)', padding: 'var(--space-stack-sm) var(--space-stack-md)' }}>
+      <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[color:var(--color-blue-950)] text-[color:var(--color-white)]" style={{ height: 'var(--space-32)', width: 'var(--space-32)' }}><Icon name="customer-support" size={16} /></span>
+      {text != null && <span className="type-body-14-medium min-w-0 flex-1">{text}</span>}
+      {actionLabel && <button type="button" onClick={onAction} className="type-body-14-semibold cursor-pointer border-0 bg-transparent p-0 text-inherit underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)]">{actionLabel}</button>}
+    </div>
+  );
+}
+
 /**
  * Introduction d'un parcours de saisie : ce qu'on va demander, combien de temps, et le raccourci du dépôt de contrat.
  * Pas de composant Figma : essai du 21/12, monté avec Illustration, Marker et Button.
@@ -42,13 +53,7 @@ export function QuestionIntro({ title, text, facts = [], helpText, helpActionLab
     </span>
   );
   const bouton = actionLabel && <Button type="secondary" size={stacked ? 'md' : 'xs'} leadingIcon="upload" fullWidth={stacked} onClick={onAction}>{actionLabel}</Button>;
-  const aide = (helpText != null || helpActionLabel) && (
-    <div className="box-border flex w-full flex-wrap items-center font-[family-name:var(--font-family-body)] text-[color:var(--color-blue-950)]" style={{ background: 'var(--gradient-jaune)', borderRadius: 'var(--radius-surface)', gap: 'var(--space-stack-xs) var(--space-stack-sm)', padding: 'var(--space-stack-sm) var(--space-stack-md)' }}>
-      <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[color:var(--color-blue-950)] text-[color:var(--color-white)]" style={{ height: 'var(--space-32)', width: 'var(--space-32)' }}><Icon name="customer-support" size={16} /></span>
-      {helpText != null && <span className="type-body-14-medium min-w-0 flex-1">{helpText}</span>}
-      {helpActionLabel && <button type="button" onClick={onHelp} className="type-body-14-semibold cursor-pointer border-0 bg-transparent p-0 text-inherit underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)]">{helpActionLabel}</button>}
-    </div>
-  );
+  const aide = (helpText != null || helpActionLabel) && <QuestionIntroHelp text={helpText} actionLabel={helpActionLabel} onAction={onHelp} />;
   return (
     <div className={cx('flex w-full flex-col', className)} style={{ gap: 'var(--space-stack-sm)' }}>
     <section className={cx('box-border flex w-full items-start bg-surface-raised font-[family-name:var(--font-family-body)]', stacked && 'flex-col')} style={{ borderRadius: 'var(--radius-surface)', gap: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)', padding: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)' }}>
