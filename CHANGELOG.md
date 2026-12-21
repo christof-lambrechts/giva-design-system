@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.23.2 · 21/12/2026
+
+Ce qui change l'apparence
+- Phone field `variant="badge"` : le drapeau entre dans la pastille, devant « +33 ».
+
 ## v0.23.1 · 21/12/2026
 
 Ce qui change l'apparence

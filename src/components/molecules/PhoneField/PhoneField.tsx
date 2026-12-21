@@ -30,7 +30,7 @@ export interface PhoneFieldProps {
   /** `complete` : tous les chiffres attendus sont saisis. */
   onValueChange: (value: string, country: FlagCountry, complete: boolean) => void;
   countries?: PhoneCountry[];
-  /** Présentation de l'indicatif. divider (défaut) : drapeau, pays et code derrière un filet. badge : une mini pastille « +33 » dans le champ, sans filet ; le pays se lit dans la liste. Essai du 21/12. */
+  /** Présentation de l'indicatif. divider (défaut) : drapeau, pays et code derrière un filet. badge : une mini pastille avec le drapeau et « +33 » dans le champ, sans filet ; le pays se lit dans la liste. Essai du 21/12. */
   variant?: 'divider' | 'badge';
   size?: 'sm' | 'md';
   disabled?: boolean;
@@ -57,7 +57,8 @@ export function PhoneField({ label, showLabel = true, help, errorMessage, invali
         leading={variant === 'badge' ? (
           <button type="button" disabled={disabled} aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? `${id}-pays` : undefined} aria-label={`Indicatif : ${FLAG_NAMES[pays.code]}, ${pays.dial}. Changer de pays`} onClick={() => setOpen((o) => !o)}
             className="type-body-12-semibold inline-flex cursor-pointer items-center border-0 bg-surface-subtle text-text-body transition-colors duration-[var(--motion-duration-fast)] hover:bg-surface-subtle-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)] disabled:cursor-not-allowed disabled:text-text-disabled"
-            style={{ borderRadius: 'var(--radius-badge-sm)', gap: 'var(--space-4)', height: 'var(--size-tag-height-sm)', paddingInline: 'var(--space-8) var(--space-4)' }}>
+            style={{ borderRadius: 'var(--radius-badge-sm)', gap: 'var(--space-4)', height: 'var(--size-tag-height-sm)', paddingInline: 'var(--space-4) var(--space-4)' }}>
+            <Flag country={pays.code} size="var(--space-16)" />
             {pays.dial}
             <Icon name="chevron-down" className="text-text-secondary" style={{ width: 'var(--space-12)', height: 'var(--space-12)' }} />
           </button>
