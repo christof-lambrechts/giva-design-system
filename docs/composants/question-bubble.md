@@ -16,3 +16,9 @@ Le lien d'aide est un bouton qui annonce s'il est ouvert. La réponse précéden
 
 ## Ce qui reste ouvert
 L'état Past (message d'information) et l'encadré « Où trouver cette information ? » (Show how-to) ne sont pas codés. Le fond de l'aide ouverte est choisi à l'œil.
+
+## Mise à jour v0.17.1
+
+- `showAvatar` (true par défaut) : `false` retire l'avatar Giva de la question en cours.
+- `statusSlot` : en état previous, remplace l'avatar par un repère d'état (`QuestionStatusDot` : coche, cercle vide, « ? », « ! »). La coche devant la réponse disparaît alors.
+- Essai demandé par Christof le 21/12 ; Figma garde l'avatar partout.

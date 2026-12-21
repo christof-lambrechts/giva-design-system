@@ -19,7 +19,7 @@ import { Drawer } from '../components/organisms/Drawer';
 import { HeaderBrand, HeaderContext } from '../components/organisms/HeaderBrand';
 import { JourneyActionBar } from '../components/organisms/JourneyActionBar';
 import { QuestionBlock } from '../components/organisms/QuestionBlock';
-import { QuestionSummary, type QuestionSummaryGroup } from '../components/organisms/QuestionSummary';
+import { QuestionStatusDot, QuestionSummary, type QuestionSummaryGroup } from '../components/organisms/QuestionSummary';
 
 type Kind = 'text' | 'number' | 'date' | 'long' | 'yesno' | 'single' | 'multi';
 interface Choix { id: string; label: string; description?: string }
@@ -123,7 +123,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
 
   const bloc = (
     <div ref={zone} key={q.id}>
-      <QuestionBlock as="h1" size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${q.groupe} · question ${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide}>{reponse()}</QuestionBlock>
+      <QuestionBlock as="h1" showAvatar={false} size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${q.groupe} · question ${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide}>{reponse()}</QuestionBlock>
     </div>
   );
   const fin = (
@@ -198,7 +198,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
           <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-48)', maxWidth: 760 }}>
             {precedente && (
               <div style={{ alignItems: 'center', display: 'flex', gap: 'var(--space-16)', justifyContent: 'space-between' }}>
-                <QuestionBubble state="previous" question={precedente.question} answer={lisible(precedente, reponses[precedente.id]) || (inconnues.includes(precedente.id) ? 'Je ne sais pas' : 'Pas encore répondu')} />
+                <QuestionBubble state="previous" statusSlot={<QuestionStatusDot status={aVerifier.includes(precedente.id) ? 'to-check' : rempli(precedente, reponses[precedente.id]) ? 'answered' : inconnues.includes(precedente.id) ? 'unknown' : 'empty'} />} question={precedente.question} answer={lisible(precedente, reponses[precedente.id]) || (inconnues.includes(precedente.id) ? 'Je ne sais pas' : 'Pas encore répondu')} />
                 <IconButton type="secondary" icon="arrow-left" label="Revenir à la question précédente" onClick={() => aller(index - 1)} />
               </div>
             )}
@@ -206,17 +206,16 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
             {fini ? fin : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack-xl)' }}>
                 {index === 0 && !depose && <DepositCard layout="inline" illustration="contrat" title={introTitre} text={introTexte} actionType="secondary" onDeposit={() => setDepot(true)} />}
-                <Divider type="label" size="sm" label={q.groupe} />
+                {dansGroupe.indexOf(q) === 0 && <Divider type="label" size="sm" label={q.groupe} />}
                 {bloc}
                 <div style={{ display: 'flex', gap: 'var(--space-stack-sm)' }}>
-                  <span aria-hidden style={{ flexShrink: 0, width: 'var(--size-avatar-dim-sm)' }} />
                   <div style={{ flex: 1, minWidth: 0 }}><JourneyActionBar placement="inline" secondary={<Button type="secondary" size="lg" onClick={passer}>Je ne sais pas, passer</Button>} continueDisabled={!ok} onContinue={suivant} /></div>
                 </div>
               </div>
             )}
             </QuestionTransition>
           </div>
-          <div style={{ display: 'flex', maxWidth: 760, paddingLeft: 'calc(var(--size-avatar-dim-sm) + var(--space-stack-sm) - var(--space-stack-md))' }}>
+          <div style={{ display: 'flex', maxWidth: 760, marginLeft: 'calc(-1 * var(--space-stack-md))' }}>
             <SaveStatus state={sauvegarde} label={sauvegarde === 'saved' ? (repondues ? 'Enregistré à l\u2019instant' : 'Vos réponses s\u2019enregistrent toutes seules') : undefined} action={<Button type="tertiary" size="xs" onClick={onExit}>Reprendre plus tard</Button>} />
           </div>
         </main>

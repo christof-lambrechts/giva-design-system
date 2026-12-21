@@ -1,5 +1,15 @@
 # Journal des versions
 
+## v0.17.1 · 21/12/2026
+
+Tunnel de questions (prototypes 8 et 9)
+- Le séparateur de catégorie (« Le conducteur ») n'apparaît qu'à la première question d'une catégorie, pour marquer le changement.
+- Question en cours sans avatar Giva : la question et la réponse s'alignent au bord gauche.
+- Question précédente : l'avatar est remplacé par l'état de la question (coche si répondue, cercle vide sinon, « ? » si passée, « ! » si à vérifier).
+
+Composants
+- Question block et Question bubble : `showAvatar`. Question bubble : `statusSlot`. `QuestionStatusDot` exporté.
+
 ## v0.17.0 · 21/12/2026
 
 Tunnel de questions (prototypes 8 et 9)

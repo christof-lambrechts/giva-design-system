@@ -15,6 +15,10 @@ export interface QuestionBubbleProps {
   helpLabel?: string;
   /** Texte de l'aide (Figma `Help = Open`). Sans lui, pas de lien. */
   help?: ReactNode;
+  /** Figma : avatar Giva à côté de la question. `false` pour une question sans avatar (essai du 21/12). Défaut : true. */
+  showAvatar?: boolean;
+  /** État previous : remplace l'avatar par ce repère d'état (coche si répondu, cercle vide sinon). */
+  statusSlot?: ReactNode;
   /** Figma `Size` : lg (desktop, avatar à gauche) ou sm (mobile, avatar à droite). Défaut : lg. */
   size?: 'lg' | 'sm';
   /** Niveau du titre de la question en focus. Défaut : h2. */
@@ -28,16 +32,16 @@ export interface QuestionBubbleProps {
  * Question posée par Giva, en bulle avec l'avatar Giva. Figma : page « 💬 Molécules / Question bubble », set 16787:259.
  * Une seule question en état current à la fois.
  */
-export function QuestionBubble({ question, state = 'current', answer, helpLabel = 'Pourquoi on vous le demande ?', help, size = 'lg', as: H = 'h2', questionId, className }: QuestionBubbleProps) {
+export function QuestionBubble({ question, state = 'current', answer, helpLabel = 'Pourquoi on vous le demande ?', help, showAvatar = true, statusSlot, size = 'lg', as: H = 'h2', questionId, className }: QuestionBubbleProps) {
   const [open, setOpen] = useState(false);
   const id = useId();
   if (state === 'previous') {
     return (
       <div className={cx('flex min-w-0 items-start font-[family-name:var(--font-family-body)] opacity-50', className)} style={{ gap: 'var(--space-stack-sm)' }}>
-        <InsurerIcon type="giva" border={false} size="var(--size-avatar-dim-xs)" />
+        {statusSlot ? <span className="flex shrink-0 items-center" style={{ paddingTop: 'var(--space-stack-xs)' }}>{statusSlot}</span> : <InsurerIcon type="giva" border={false} size="var(--size-avatar-dim-xs)" />}
         <div className="flex min-w-0 flex-col bg-surface-subtle" style={{ borderRadius: 'var(--radius-card)', borderTopLeftRadius: 'var(--shape-xs)', gap: 'var(--space-stack-xs)', padding: 'var(--space-stack-xs) var(--space-stack-md)' }}>
           <p className="type-body-14-regular m-0 text-text-secondary">{question}</p>
-          {answer != null && <p className="type-body-14-semibold m-0 flex items-center text-text-heading" style={{ gap: 'var(--space-stack-xs)' }}><Icon name="check" size={16} /><span className="sr-only">Votre réponse : </span>{answer}</p>}
+          {answer != null && <p className="type-body-14-semibold m-0 flex items-center text-text-heading" style={{ gap: 'var(--space-stack-xs)' }}>{!statusSlot && <Icon name="check" size={16} />}<span className="sr-only">Votre réponse : </span>{answer}</p>}
         </div>
       </div>
     );
@@ -46,8 +50,8 @@ export function QuestionBubble({ question, state = 'current', answer, helpLabel 
   const avatar = <InsurerIcon type="giva" border={false} size={lg ? 'var(--size-avatar-dim-sm)' : 'var(--size-avatar-dim-xs)'} />;
   return (
     <div className={cx('flex min-w-0 items-start font-[family-name:var(--font-family-body)]', !lg && 'w-full justify-between', className)} style={{ gap: 'var(--space-stack-sm)' }}>
-      {lg && avatar}
-      <div className="flex min-w-0 flex-1 flex-col items-start" style={{ gap: 'var(--space-stack-xs)', paddingTop: lg ? 'var(--space-8)' : 'var(--space-4)' }}>
+      {lg && showAvatar && avatar}
+      <div className="flex min-w-0 flex-1 flex-col items-start" style={{ gap: 'var(--space-stack-xs)', paddingTop: !showAvatar ? undefined : lg ? 'var(--space-8)' : 'var(--space-4)' }}>
         <H id={questionId} className={cx(lg ? 'type-h5' : 'type-body-18-semibold', 'm-0 text-text-heading')}>{question}</H>
         {help != null && (
           <>
@@ -59,7 +63,7 @@ export function QuestionBubble({ question, state = 'current', answer, helpLabel 
           </>
         )}
       </div>
-      {!lg && avatar}
+      {!lg && showAvatar && avatar}
     </div>
   );
 }

@@ -258,6 +258,7 @@ const ecarts = [
   '- 21/12 · Tunnel, retours de Christof à reporter dans Figma : bandeau sans logo avec avatar de l\'assureur et type de contrat (Header / Brand n\'a pas cette option) ; transition entre questions sans jeton de durée ni de distance.',
   '- 21/12 · Detail list : version en ligne avec filets entre les lignes (codée, `divided`), absente de Figma. Header / Brand : retour avec libellé (« Mes contrats »), absent de Figma.',
   '- 21/12 · Tunnel, essais à trancher puis à reporter dans Figma : introduction (bloc sur ordinateur, écran sur mobile), modale de dépôt, illustration de marque dans la Deposit card, rail dans un bloc à fond léger (pas de jeton d\'encre à 2 %).',
+  '- 21/12 · Tunnel, essai de Christof : question en cours sans avatar Giva, question précédente avec l\'état de la question à la place de l\'avatar ; séparateur de catégorie seulement au changement de catégorie. Figma garde l\'avatar et le séparateur partout.',
   '- 18/12 · Gradient/Journey en sombre : l\'arrêt bas (`brand/primary/100`) reste clair en Dark (vu sur la colonne de connexion).',
   '',
 ].join('\n');
