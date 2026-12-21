@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { cx } from '../../../lib/cx';
+import { Button } from '../../atoms/Button';
 import { IconButton } from '../../atoms/IconButton';
 import { Logo } from '../../atoms/Logo';
 
@@ -8,6 +9,8 @@ export interface HeaderBrandProps {
   /** Figma `Show back` : bouton de retour à gauche du logo. */
   onBack?: () => void;
   backLabel?: string;
+  /** Libellé affiché à côté de la flèche (« Mes contrats ») : le retour devient un bouton avec texte. Sans lui, bouton icône seul. */
+  backText?: string;
   /** Figma `Show logo`. Défaut : true. */
   showLogo?: boolean;
   /** Rappel du contexte à la place du logo : avatar de l'assureur et type de contrat (`HeaderContext`). Absent de Figma. */
@@ -30,11 +33,13 @@ export interface HeaderBrandProps {
 const LOGO = { sm: 'sm', md: 'lg', lg: 'lg' } as const;
 
 /** Bandeau de marque des parcours : logo, retour, action d'aide. Figma : page « 🧭 Organismes / Header / Brand », set 16556:418. */
-export function HeaderBrand({ onBack, backLabel = 'Retour', showLogo = true, context, partnerLogo, action, exit, showBorder = false, size = 'md', surface = 'transparent', className }: HeaderBrandProps) {
+export function HeaderBrand({ onBack, backLabel = 'Retour', backText, showLogo = true, context, partnerLogo, action, exit, showBorder = false, size = 'md', surface = 'transparent', className }: HeaderBrandProps) {
   return (
     <header className={cx('box-border flex w-full shrink-0 items-center justify-between font-[family-name:var(--font-family-body)]', surface === 'raised' && 'bg-surface-raised', showBorder && 'border-0 border-b border-solid border-border-subtle', className)} style={{ minHeight: `var(--size-header-${size})`, padding: `0 var(--space-header-${size}-pad-x)` }}>
       <div className="flex items-center" style={{ gap: `var(--space-header-${size}-gap)` }}>
-        {onBack && <IconButton type="secondary" size={size === 'sm' ? 'sm' : 'md'} icon="arrow-left" label={backLabel} onClick={onBack} />}
+        {onBack && (backText
+          ? <Button type="secondary" size="sm" leadingIcon="arrow-left" aria-label={backLabel} onClick={onBack}>{backText}</Button>
+          : <IconButton type="secondary" size={size === 'sm' ? 'sm' : 'md'} icon="arrow-left" label={backLabel} onClick={onBack} />)}
         {showLogo && <Logo size={LOGO[size]} />}
         {context}
         {partnerLogo}

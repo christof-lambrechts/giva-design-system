@@ -20,3 +20,7 @@ Bandeau de marque des parcours : logo, retour vers la liste, action d'aide.
 ## Mise à jour v0.16.0
 
 - `context` : un rappel du contrat à la place du logo (`HeaderContext` : avatar de l'assureur, type de contrat, précision). Demande de Christof pour le tunnel de questions ; absent de Figma, à y reporter.
+
+## Mise à jour v0.16.1
+
+- `backText` : libellé affiché à côté de la flèche de retour (« Mes contrats » sur ordinateur). Sur mobile, le retour reste une flèche seule. Absent de Figma (le retour y est un bouton icône), à y reporter.

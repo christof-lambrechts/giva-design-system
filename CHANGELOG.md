@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.16.1 · 21/12/2026
+
+Ce qui change l'apparence
+- Header / Brand : `backText`, le retour peut afficher un libellé à côté de la flèche. Dans le tunnel sur ordinateur : « Mes contrats ».
+
 ## v0.16.0 · 21/12/2026
 
 Nouveaux composants (en cours)
