@@ -6,8 +6,8 @@ import { MilestoneList, type MilestoneListStep } from './MilestoneList';
 
 export const ETAPES: MilestoneListStep[] = [
   { id: 'foyer', state: 'done', title: 'Mon foyer', meta: 'Terminé', linkLabel: 'Modifier mes informations' },
-  { id: 'contrats', state: 'current', number: 2, title: 'Compléter mes contrats', meta: '2 min', actionLabel: 'Vérifier mon foyer' },
-  { id: 'donnees', state: 'upcoming', number: 3, title: 'Vérifier mes données', meta: '10 min', description: 'Déposez vos contrats en photo ou signez un mandat : Giva les récupère pour vous.' }
+  { id: 'contrats', state: 'current', number: 2, title: 'Compléter mes contrats', meta: '2 min', actionLabel: 'Compléter les contrats' },
+  { id: 'donnees', state: 'upcoming', number: 3, title: 'Vérifier mes données', meta: '10 min', description: 'Relisez les informations reprises de vos contrats.' }
 ];
 export const ETAPES_GIVA: MilestoneListStep[] = [
   { id: 'compare', state: 'giva', title: 'Giva compare et négocie', meta: '5 jours ouvrés', note: 'Rien à faire de votre côté, Giva s\u2019en occupe.' }
