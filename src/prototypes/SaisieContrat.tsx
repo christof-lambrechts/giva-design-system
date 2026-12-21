@@ -101,6 +101,8 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
   const [fini, setFini] = useState(false);
   const [sauvegarde, setSauvegarde] = useState<'saved' | 'saving'>('saved');
   const [sommaire, setSommaire] = useState(false);
+  // Troisième colonne de l'écran sur ordinateur : l'aide de la question s'y ouvre.
+  const [colAide, setColAide] = useState<HTMLElement | null>(null);
   const [sens, setSens] = useState<'forward' | 'back'>('forward');
   const [depose, setDepose] = useState(false);
   // Introduction : sur mobile, un écran avant la première question ; sur ordinateur, un bloc au-dessus de la première question.
@@ -199,7 +201,7 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
 
   const bloc = (
     <div ref={zone} key={q.id}>
-      <QuestionBlock as="h1" showAvatar={false} size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide} helpLabel={q.aideTitre} helpPlacement="aside">{reponse()}</QuestionBlock>
+      <QuestionBlock as="h1" showAvatar={false} size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide} helpLabel={q.aideTitre} helpPlacement="aside" helpTarget={colAide}>{reponse()}</QuestionBlock>
     </div>
   );
   const fin = (
@@ -268,8 +270,8 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
       <div style={{ flexShrink: 0, padding: 'var(--space-stack-md) var(--space-header-lg-pad-x) 0', position: 'relative', zIndex: 2 }}>
         <HeaderBrand size="lg" compact floating showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" backText="Mes contrats" action={rappel} />
       </div>
-      <div style={{ display: 'flex', flex: 1, gap: 'var(--space-40)', minHeight: 0, padding: 'var(--space-stack-md) var(--space-header-lg-pad-x) var(--space-40)' }}>
-        <div style={{ flexShrink: 0, width: 328 }}>{resume}</div>
+      <div style={{ display: 'flex', flex: 1, gap: 'var(--space-stack-lg)', minHeight: 0, padding: 'var(--space-stack-md) var(--space-header-lg-pad-x) var(--space-40)' }}>
+        <div style={{ flexShrink: 0, marginRight: 'var(--space-stack-md)', width: 328 }}>{resume}</div>
         <main style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-48)', minWidth: 0, overflowY: 'auto' }}>
           <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-stack-lg)', maxWidth: 760 }}>
             {precedente && (
@@ -296,6 +298,7 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
             <SaveStatus actionPosition="start" state={sauvegarde} label={sauvegarde === 'saved' ? (repondues ? 'Enregistré à l\u2019instant' : 'Vos réponses s\u2019enregistrent toutes seules') : undefined} action={<Button type="tertiary" size="xs" onClick={onExit}>Reprendre plus tard</Button>} />
           </div>
         </main>
+        <div ref={setColAide} style={{ flexShrink: 0, width: 'var(--size-menu-width-md)' }} />
         <div style={{ alignSelf: 'center', flexShrink: 0 }}>{rail}</div>
       </div>
       {modale}

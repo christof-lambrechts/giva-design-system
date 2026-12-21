@@ -31,3 +31,8 @@ Le `Type` de Figma devient le contenu : Text, Long text, Date, Yes or no, Single
 - `helpLabel` : libellé du lien d'aide.
 - `helpPlacement` : `inline` (défaut, l'aide s'ouvre sous la question) ou `aside` (taille lg : encart de 240 à droite de la question, fond `surface/soft-blue`, `radius/card`, titre en `text/link`, bouton Fermer). L'encart n'apparaît qu'au clic sur le lien ; le lien porte `aria-expanded` et `aria-controls`. En sm, toujours sous la question.
 - Écart : dans l'application, l'encart est affiché d'office.
+
+## Mise à jour v0.20.2 · colonne d'aide
+
+- `helpTarget` : l'élément de la colonne d'aide de l'écran (240, entre la question et le rail). Avec `helpPlacement="aside"`, l'encart s'y affiche, calé sur le haut du bloc de question ; la colonne de la question ne change pas de largeur. Sans `helpTarget`, l'encart reste à droite dans le bloc.
+- Grille de l'écran sur ordinateur : sommaire 328 · question (souple, 760 au plus) · aide 240 · rail.

@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.20.2 · 21/12/2026
+
+Ce qui change l'apparence
+- Tunnel (ordinateur) : trois colonnes, sommaire, question, aide, puis le rail à droite. L'aide s'ouvre dans sa colonne, à la hauteur de la question, sans rétrécir la zone de réponse (`QuestionBlock helpTarget`).
+
 ## v0.20.1 · 21/12/2026
 
 Ce qui change l'apparence
