@@ -1,0 +1,65 @@
+import { useId, useState, type ReactNode } from 'react';
+
+import { cx } from '../../../lib/cx';
+import { Icon } from '../../atoms/Icon';
+import { InsurerIcon } from '../../atoms/InsurerIcon';
+
+export interface QuestionBubbleProps {
+  /** Figma `Question`. */
+  question: string;
+  /** Figma `State` : current (question en focus) ou previous (question précédente, estompée, avec sa réponse). */
+  state?: 'current' | 'previous';
+  /** Figma `Answer` : réponse donnée (état previous). */
+  answer?: ReactNode;
+  /** Figma `Show help` : libellé du lien d'aide. Défaut : « Pourquoi on vous le demande ? ». */
+  helpLabel?: string;
+  /** Texte de l'aide (Figma `Help = Open`). Sans lui, pas de lien. */
+  help?: ReactNode;
+  /** Figma `Size` : lg (desktop, avatar à gauche) ou sm (mobile, avatar à droite). Défaut : lg. */
+  size?: 'lg' | 'sm';
+  /** Niveau du titre de la question en focus. Défaut : h2. */
+  as?: 'h1' | 'h2' | 'h3';
+  /** Identifiant posé sur le texte de la question, pour nommer la zone de réponse. */
+  questionId?: string;
+  className?: string;
+}
+
+/**
+ * Question posée par Giva, en bulle avec l'avatar Giva. Figma : page « 💬 Molécules / Question bubble », set 16787:259.
+ * Une seule question en état current à la fois.
+ */
+export function QuestionBubble({ question, state = 'current', answer, helpLabel = 'Pourquoi on vous le demande ?', help, size = 'lg', as: H = 'h2', questionId, className }: QuestionBubbleProps) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  if (state === 'previous') {
+    return (
+      <div className={cx('flex min-w-0 items-start font-[family-name:var(--font-family-body)] opacity-50', className)} style={{ gap: 'var(--space-stack-sm)' }}>
+        <InsurerIcon type="giva" border={false} size="var(--size-avatar-dim-xs)" />
+        <div className="flex min-w-0 flex-col bg-surface-subtle" style={{ borderRadius: 'var(--radius-card)', borderTopLeftRadius: 'var(--shape-xs)', gap: 'var(--space-stack-xs)', padding: 'var(--space-stack-xs) var(--space-stack-md)' }}>
+          <p className="type-body-14-regular m-0 text-text-secondary">{question}</p>
+          {answer != null && <p className="type-body-14-semibold m-0 flex items-center text-text-heading" style={{ gap: 'var(--space-stack-xs)' }}><Icon name="check" size={16} /><span className="sr-only">Votre réponse : </span>{answer}</p>}
+        </div>
+      </div>
+    );
+  }
+  const lg = size === 'lg';
+  const avatar = <InsurerIcon type="giva" border={false} size={lg ? 'var(--size-avatar-dim-sm)' : 'var(--size-avatar-dim-xs)'} />;
+  return (
+    <div className={cx('flex min-w-0 items-start font-[family-name:var(--font-family-body)]', !lg && 'w-full justify-between', className)} style={{ gap: 'var(--space-stack-sm)' }}>
+      {lg && avatar}
+      <div className="flex min-w-0 flex-1 flex-col items-start" style={{ gap: 'var(--space-stack-xs)', paddingTop: lg ? 'var(--space-8)' : 'var(--space-4)' }}>
+        <H id={questionId} className={cx(lg ? 'type-h5' : 'type-body-18-semibold', 'm-0 text-text-heading')}>{question}</H>
+        {help != null && (
+          <>
+            <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="type-body-14-semibold inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-[color:var(--text-link)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)]" style={{ gap: 'var(--space-stack-xs)' }}>
+              <Icon name="help-circle" size={16} />
+              {helpLabel}
+            </button>
+            {open && <p id={id} className="type-body-14-regular m-0 bg-surface-soft-blue text-text-body" style={{ borderRadius: 'var(--radius-card)', padding: 'var(--space-stack-sm) var(--space-stack-md)' }}>{help}</p>}
+          </>
+        )}
+      </div>
+      {!lg && avatar}
+    </div>
+  );
+}

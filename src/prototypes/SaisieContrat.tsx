@@ -1,0 +1,168 @@
+import { useEffect, useRef, useState } from 'react';
+
+import { Button } from '../components/atoms/Button';
+import { DateInput, isValidDate, type DateValue } from '../components/atoms/DateInput';
+import { Divider } from '../components/atoms/Divider';
+import { IconButton } from '../components/atoms/IconButton';
+import { Illustration } from '../components/atoms/Illustration';
+import { Input } from '../components/atoms/Input';
+import { Textarea } from '../components/atoms/Textarea';
+import { Option } from '../components/molecules/Option';
+import { QuestionBubble } from '../components/molecules/QuestionBubble';
+import { SaveStatus } from '../components/molecules/SaveStatus';
+import { Drawer } from '../components/organisms/Drawer';
+import { HeaderBrand } from '../components/organisms/HeaderBrand';
+import { JourneyActionBar } from '../components/organisms/JourneyActionBar';
+import { QuestionBlock } from '../components/organisms/QuestionBlock';
+import { QuestionSummary, type QuestionSummaryGroup } from '../components/organisms/QuestionSummary';
+
+type Kind = 'text' | 'number' | 'date' | 'long' | 'yesno' | 'single' | 'multi';
+interface Choix { id: string; label: string; description?: string }
+interface Question { id: string; groupe: string; court: string; question: string; kind: Kind; required?: boolean; aide: string; placeholder?: string; suffixe?: string; choix?: Choix[] }
+type Valeur = string | string[] | DateValue | undefined;
+
+const OUI_NON: Choix[] = [{ id: 'oui', label: 'Oui' }, { id: 'non', label: 'Non' }];
+const QUESTIONS: Question[] = [
+  { id: 'immat', groupe: 'Le véhicule', court: 'Immatriculation', question: 'Quelle est l\u2019immatriculation du véhicule ?', kind: 'text', required: true, placeholder: 'AB-123-CD', aide: 'Elle nous permet de retrouver le modèle exact et sa date de mise en circulation. Vous la trouvez sur la carte grise, case A.' },
+  { id: 'usage', groupe: 'Le véhicule', court: 'Usage du véhicule', question: 'Quel usage faites-vous de votre véhicule ?', kind: 'single', required: true, aide: 'L\u2019usage fait varier le tarif : un trajet quotidien n\u2019expose pas au même risque qu\u2019un usage de loisir.', choix: [{ id: 'prive', label: 'Privé', description: 'Loisirs, sans trajet travail' }, { id: 'trajet', label: 'Privé et trajet travail', description: 'Vous allez au travail avec' }, { id: 'hors', label: 'Travail hors tournée', description: 'Rendez-vous ponctuels' }, { id: 'tournee', label: 'Travail avec tournée', description: 'Visites ou livraisons régulières' }] },
+  { id: 'garage', groupe: 'Le véhicule', court: 'Garage fermé', question: 'Le véhicule est-il garé dans un garage fermé ?', kind: 'yesno', required: true, aide: 'Un véhicule garé à l\u2019abri est moins exposé au vol et aux dégradations.', choix: OUI_NON },
+  { id: 'km', groupe: 'Le véhicule', court: 'Kilomètres par an', question: 'Combien de kilomètres faites-vous par an ?', kind: 'number', required: true, placeholder: '12 000', suffixe: 'km par an', aide: 'Une estimation suffit. Vous pouvez la retrouver sur vos deux derniers contrôles techniques.' },
+  { id: 'securite', groupe: 'Le véhicule', court: 'Équipements de sécurité', question: 'Quels équipements de sécurité a le véhicule ?', kind: 'multi', aide: 'Certains équipements donnent droit à une réduction.', choix: [{ id: 'alarme', label: 'Alarme', description: 'Homologuée SRA' }, { id: 'traceur', label: 'Traceur GPS', description: 'Géolocalisation' }, { id: 'anti', label: 'Antidémarrage', description: 'D\u2019origine ou ajouté' }, { id: 'aucun', label: 'Aucun' }] },
+  { id: 'naissance', groupe: 'Le conducteur', court: 'Date de naissance', question: 'Quelle est la date de naissance du conducteur ?', kind: 'date', required: true, aide: 'L\u2019âge du conducteur principal entre dans le calcul du tarif.' },
+  { id: 'sinistre', groupe: 'Le conducteur', court: 'Sinistre récent', question: 'Avez-vous eu un sinistre ces trois dernières années ?', kind: 'yesno', required: true, aide: 'Les assureurs demandent l\u2019historique des trois dernières années. Il figure sur votre relevé d\u2019information.', choix: OUI_NON },
+  { id: 'description', groupe: 'Le conducteur', court: 'Précisions', question: 'Souhaitez-vous ajouter une précision pour Giva ?', kind: 'long', placeholder: 'Décrivez en quelques mots votre situation…', aide: 'Facultatif. Tout ce qui aide Giva à comprendre votre contrat actuel.' }
+];
+const GROUPES = [...new Set(QUESTIONS.map((q) => q.groupe))];
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+const estDate = (v: Valeur): v is DateValue => !!v && typeof v === 'object' && !Array.isArray(v);
+const rempli = (q: Question, v: Valeur) => (q.kind === 'date' ? estDate(v) && isValidDate(v) : Array.isArray(v) ? v.length > 0 : typeof v === 'string' && v.trim() !== '');
+const lisible = (q: Question, v: Valeur): string => {
+  if (!rempli(q, v)) return '';
+  if (estDate(v)) return `${Number(v.day)} ${MOIS[Number(v.month) - 1]} ${v.year}`;
+  if (Array.isArray(v)) return v.map((id) => q.choix?.find((c) => c.id === id)?.label).join(', ');
+  if (q.choix) return q.choix.find((c) => c.id === v)?.label ?? '';
+  return q.suffixe ? `${v} ${q.suffixe}` : (v as string);
+};
+
+/** Prototype du tunnel de questions : sommaire, question en focus, enregistrement automatique. Données fictives. */
+export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; onExit?: () => void }) {
+  const [reponses, setReponses] = useState<Record<string, Valeur>>({});
+  const [inconnues, setInconnues] = useState<string[]>([]);
+  const [index, setIndex] = useState(0);
+  const [fini, setFini] = useState(false);
+  const [sauvegarde, setSauvegarde] = useState<'saved' | 'saving'>('saved');
+  const [sommaire, setSommaire] = useState(false);
+  const zone = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const q = QUESTIONS[index];
+  const v = reponses[q.id];
+  const ok = rempli(q, v);
+  const repondues = QUESTIONS.filter((x) => rempli(x, reponses[x.id])).length;
+  const progress = Math.round((repondues / QUESTIONS.length) * 100);
+  const dansGroupe = QUESTIONS.filter((x) => x.groupe === q.groupe);
+
+  // À chaque question, le focus va dans la zone de réponse.
+  useEffect(() => { if (!fini) zone.current?.querySelector<HTMLElement>('input, textarea')?.focus({ preventScroll: true }); }, [index, fini]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const enregistrer = () => { setSauvegarde('saving'); clearTimeout(timer.current); timer.current = setTimeout(() => setSauvegarde('saved'), 700); };
+  const repondre = (val: Valeur) => { setReponses((r) => ({ ...r, [q.id]: val })); setInconnues((l) => l.filter((id) => id !== q.id)); enregistrer(); };
+  const aller = (i: number) => { if (i >= QUESTIONS.length) setFini(true); else { setFini(false); setIndex(Math.max(0, i)); } setSommaire(false); };
+  const suivant = () => aller(index + 1);
+  const passer = () => { setInconnues((l) => [...new Set([...l, q.id])]); setReponses((r) => ({ ...r, [q.id]: undefined })); enregistrer(); suivant(); };
+  // Choix unique : le clic enregistre et passe à la question suivante, après un court délai pour voir la sélection.
+  const choisir = (id: string) => { repondre(id); clearTimeout(timer.current); timer.current = setTimeout(() => { setSauvegarde('saved'); suivant(); }, 450); };
+
+  const groupes: QuestionSummaryGroup[] = GROUPES.map((g) => ({ id: g, title: g, items: QUESTIONS.filter((x) => x.groupe === g).map((x) => ({ id: x.id, label: x.court, answer: lisible(x, reponses[x.id]), status: rempli(x, reponses[x.id]) ? 'answered' : inconnues.includes(x.id) ? 'unknown' : 'empty' })) }));
+  const resume = <QuestionSummary size={mobile ? 'mobile' : 'desktop'} title="Contrat auto" subtitle="Peugeot 208 · assuré chez AXA" progress={progress} progressText={`${repondues} réponse${repondues > 1 ? 's' : ''} sur ${QUESTIONS.length} · environ ${Math.max(1, Math.ceil((QUESTIONS.length - repondues) / 3))} min`} groups={groupes} activeId={fini ? undefined : q.id} onSelect={(id) => aller(QUESTIONS.findIndex((x) => x.id === id))} />;
+
+  const colonnes = !mobile && q.kind !== 'yesno' ? 'repeat(2, minmax(0, 1fr))' : q.kind === 'yesno' ? 'repeat(2, minmax(0, 1fr))' : '1fr';
+  const reponse = () => {
+    const taille = mobile ? 'md' : 'lg';
+    if (q.kind === 'single' || q.kind === 'yesno') return (
+      <div role="radiogroup" aria-label={q.court} style={{ display: 'grid', gap: 'var(--space-stack-sm)', gridTemplateColumns: colonnes }}>
+        {q.choix!.map((c) => <Option key={c.id} name={q.id} label={c.label} description={c.description} checked={v === c.id} onChange={() => choisir(c.id)} onClick={() => v === c.id && choisir(c.id)} />)}
+      </div>
+    );
+    if (q.kind === 'multi') { const liste = Array.isArray(v) ? v : []; const basculer = (id: string) => repondre(id === 'aucun' ? (liste.includes('aucun') ? [] : ['aucun']) : liste.includes(id) ? liste.filter((x) => x !== id) : [...liste.filter((x) => x !== 'aucun'), id]); return (
+      <div style={{ display: 'grid', gap: 'var(--space-stack-sm)', gridTemplateColumns: colonnes }}>
+        {q.choix!.map((c) => <Option key={c.id} type="checkbox" label={c.label} description={c.description} checked={liste.includes(c.id)} onChange={() => basculer(c.id)} />)}
+      </div>
+    ); }
+    if (q.kind === 'date') return <DateInput key={q.id} label={q.court} showLabel={false} size={taille} birthday help="Format jour / mois / année." value={estDate(v) ? v : undefined} onChange={repondre} />;
+    if (q.kind === 'long') return <Textarea label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} help="Quelques phrases suffisent." showCounter maxLength={500} value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(e.target.value)} />;
+    return <Input label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} help={q.suffixe ? `En ${q.suffixe}.` : undefined} inputMode={q.kind === 'number' ? 'numeric' : undefined} value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(q.kind === 'number' ? e.target.value.replace(/[^\d ]/g, '') : e.target.value.toUpperCase())} onKeyDown={(e) => { if (e.key === 'Enter' && ok) suivant(); }} />;
+  };
+
+  const bloc = (
+    <div ref={zone} key={q.id}>
+      <QuestionBlock as="h1" size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${q.groupe} · question ${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} help={q.aide}>{reponse()}</QuestionBlock>
+    </div>
+  );
+  const fin = (
+    <div style={{ alignItems: mobile ? 'stretch' : 'flex-start', display: 'flex', flexDirection: 'column', gap: 'var(--space-stack-lg)' }}>
+      <Illustration type="objectif-atteint" size={96} />
+      <div>
+        <h1 className="type-h4" style={{ color: 'var(--text-heading)', margin: 0 }}>Merci, votre contrat est renseigné</h1>
+        <p className="type-body-16-regular" style={{ color: 'var(--text-secondary)', margin: 'var(--space-8) 0 0' }}>{repondues} réponse{repondues > 1 ? 's' : ''} sur {QUESTIONS.length}{inconnues.length ? `, ${inconnues.length} à compléter plus tard` : ''}. Giva s'occupe de la suite : analyse des garanties, puis négociation.</p>
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-stack-sm)' }}>
+        <Button type="secondary" size={mobile ? 'md' : 'lg'} onClick={() => aller(0)}>Relire mes réponses</Button>
+        <Button size={mobile ? 'md' : 'lg'} iconChip onClick={onExit}>Revenir à mes contrats</Button>
+      </div>
+    </div>
+  );
+  const rappel = <Button type="secondary" size="sm" leadingIcon="customer-support">{mobile ? 'Être rappelé' : 'Je veux être rappelé'}</Button>;
+  const precedente = index > 0 && !fini ? QUESTIONS[index - 1] : null;
+
+  if (mobile) {
+    return (
+      <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
+        <HeaderBrand size="sm" showBorder onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
+        <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-16)', minHeight: 0, overflowY: 'auto', padding: 'var(--space-20) var(--space-20) var(--space-24)' }}>
+          {fini ? fin : (
+            <>
+              <p className="type-body-12-regular" style={{ color: 'var(--text-secondary)', margin: 0 }}>{q.groupe} · question {dansGroupe.indexOf(q) + 1} sur {dansGroupe.length}</p>
+              {bloc}
+              <Button type="tertiary" size="md" onClick={passer} style={{ alignSelf: 'flex-start' }}>Je ne sais pas, passer</Button>
+            </>
+          )}
+        </div>
+        {!fini && <JourneyActionBar size="sm" progress={progress} questionsLabel={`${repondues} / ${QUESTIONS.length}`} onQuestions={() => setSommaire(true)} continueDisabled={!ok} onContinue={suivant} />}
+        {sommaire && <Drawer contained size="mobile" title="Vos réponses" onClose={() => setSommaire(false)}>{resume}</Drawer>}
+      </div>
+    );
+  }
+  return (
+    <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100vh', minHeight: 720 }}>
+      <HeaderBrand size="lg" showBorder onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
+      <div style={{ display: 'flex', flex: 1, gap: 'var(--space-40)', minHeight: 0, padding: 'var(--space-40) var(--space-56)' }}>
+        <div style={{ flexShrink: 0, width: 328 }}>{resume}</div>
+        <main style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-48)', minWidth: 0, overflowY: 'auto' }}>
+          <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-48)', maxWidth: 760 }}>
+            {precedente && (
+              <div style={{ alignItems: 'center', display: 'flex', gap: 'var(--space-16)', justifyContent: 'space-between' }}>
+                <QuestionBubble state="previous" question={precedente.question} answer={lisible(precedente, reponses[precedente.id]) || (inconnues.includes(precedente.id) ? 'Je ne sais pas' : 'Pas encore répondu')} />
+                <IconButton type="secondary" icon="arrow-left" label="Revenir à la question précédente" onClick={() => aller(index - 1)} />
+              </div>
+            )}
+            {fini ? fin : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack-xl)' }}>
+                <Divider type="label" size="sm" label={q.groupe} />
+                {bloc}
+                <div style={{ display: 'flex', gap: 'var(--space-stack-sm)' }}>
+                  <span aria-hidden style={{ flexShrink: 0, width: 'var(--size-avatar-dim-sm)' }} />
+                  <div style={{ flex: 1, minWidth: 0 }}><JourneyActionBar placement="inline" secondary={<Button type="secondary" size="lg" onClick={passer}>Je ne sais pas, passer</Button>} continueDisabled={!ok} onContinue={suivant} /></div>
+                </div>
+              </div>
+            )}
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'center', maxWidth: 760 }}>
+            <SaveStatus state={sauvegarde} label={sauvegarde === 'saved' ? (repondues ? 'Enregistré à l\u2019instant' : 'Vos réponses s\u2019enregistrent toutes seules') : undefined} action={<Button type="tertiary" size="xs" onClick={onExit}>Reprendre plus tard</Button>} />
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

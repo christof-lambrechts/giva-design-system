@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EcranDeConnexion } from '../components/organisms/Auth/Auth.stories';
@@ -5,6 +6,7 @@ import { MesContrats } from '../components/templates/AppLayout/AppLayout.stories
 import { Accueil } from './Accueil';
 import { EspaceClientMobile } from './EspaceClientMobile';
 import { MaSituation } from './MaSituation';
+import { SaisieContrat } from './SaisieContrat';
 
 const meta: Meta = {
   title: 'Prototypes/Espace client',
@@ -48,6 +50,21 @@ export const MaSituationMobile: Story = {
     <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
       <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
         <MaSituation mobile />
+      </div>
+    </div>
+  )
+};
+
+// Hors de « Mes contrats », le retour relance la démonstration.
+const Saisie = ({ mobile = false }: { mobile?: boolean }) => { const [k, setK] = useState(0); return <SaisieContrat key={k} mobile={mobile} onExit={() => setK(k + 1)} />; };
+
+export const SaisieDesktop: Story = { name: '8 · Compléter un contrat (ordinateur)', render: () => <Saisie /> };
+export const SaisieMobile: Story = {
+  name: '9 · Compléter un contrat (mobile)',
+  render: () => (
+    <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
+      <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
+        <Saisie mobile />
       </div>
     </div>
   )

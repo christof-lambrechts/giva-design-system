@@ -11,6 +11,7 @@ import { ProgressSegmented } from '../../atoms/Progress';
 import { SpaceSwitcher } from '../../molecules/SpaceSwitcher';
 import { ContractCardCompact } from '../../organisms/ContractCardCompact';
 import { SideMenu, type SideMenuItem } from '../../organisms/SideMenu';
+import { SaisieContrat } from '../../../prototypes/SaisieContrat';
 import { AppLayout, AppSurface } from './AppLayout';
 
 const MENU: SideMenuItem[] = [
@@ -45,8 +46,10 @@ export const MesContrats: Story = {
     const [page, setPage] = useState('contrats');
     const [open, setOpen] = useState<string | null>(null);
     const [collapsed, setCollapsed] = useState(false);
+    const [saisie, setSaisie] = useState(false);
     const c = CONTRATS.find((x) => x.id === open);
     const select = (id: string | null) => { setOpen(id); setCollapsed(id !== null); };
+    if (saisie) return <SaisieContrat onExit={() => setSaisie(false)} />;
     return (
       <AppLayout
         style={{ height: '100vh', minHeight: 720 }}
@@ -68,7 +71,7 @@ export const MesContrats: Story = {
               <div style={{ display: 'grid', gap: 16, marginTop: 24 }}>
                 <Badge status={c.done ? 'success' : 'todo'} appearance={c.done ? 'soft' : 'solid'} showDot={false} style={{ justifySelf: 'start' }}>{c.done ? 'Complété' : 'À compléter'}</Badge>
                 <p className="type-body-14-regular" style={{ color: 'var(--text-body)', margin: 0 }}>{c.done ? 'Giva a analysé ce contrat et négocie pour vous.' : 'Déposez ce contrat, ou laissez Giva le récupérer auprès de votre assureur.'}</p>
-                {!c.done && <Button iconChip fullWidth>Compléter ce contrat</Button>}
+                {!c.done && <Button iconChip fullWidth onClick={() => setSaisie(true)}>Compléter ce contrat</Button>}
               </div>
             </AppSurface>
           ) : (

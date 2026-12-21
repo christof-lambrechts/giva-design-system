@@ -1,5 +1,15 @@
 # Journal des versions
 
+## v0.14.0 · 21/12/2026
+
+Nouveaux composants (en cours, Figma ❌)
+- Option, Question bubble, Save status.
+- Question block, Question summary, Header / Brand, Journey action bar.
+
+Prototypes
+- 8 · Compléter un contrat (ordinateur) et 9 · (mobile) : le tunnel de questions, avec sommaire, question précédente, aide dépliable, « Je ne sais pas, passer », enregistrement automatique et écran de fin.
+- Le tunnel s'ouvre aussi depuis « 2 · Mes contrats » (bouton « Compléter ce contrat ») et depuis « 3 · Mes contrats (mobile) » (bouton « Répondre aux questions »).
+
 ## v0.13.0 · 21/12/2026
 
 Nouveaux composants (en cours, Figma ❌)

@@ -55,6 +55,13 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.13.0] Top bar · 110:68
 - [En cours v0.13.0] Surface header · 17333:26096
 - [En cours v0.13.0] Drawer · 17335:251
+- [En cours v0.14.0] Option · 84:92 (Radio et Checkbox ; Check non codé)
+- [En cours v0.14.0] Question bubble · 16787:259
+- [En cours v0.14.0] Save status · 16837:18600
+- [En cours v0.14.0] Question block · 16857:597 (Number picker, Dropdown, Search, Upload à venir)
+- [En cours v0.14.0] Question summary · 17046:27702 (Deposit card à venir)
+- [En cours v0.14.0] Header / Brand · 16556:418
+- [En cours v0.14.0] Journey action bar · 311:63
 
 ## Prototypes (Storybook, rubrique « Prototypes »)
 Objectif de Christof (18/12) : tester les composants sur des maquettes réelles. Écrans cliquables, données fictives.
@@ -63,10 +70,11 @@ Objectif de Christof (18/12) : tester les composants sur des maquettes réelles.
 - 3 · Mes contrats et dépôt d'un contrat (mobile)
 - 4 · Accueil (ordinateur) et 5 · Accueil (mobile) : Savings hero, Action banner, Milestone list, Help card (v0.12.0)
 - 6 · Ma situation (ordinateur) et 7 · Ma situation (mobile) (v0.13.0)
-- À venir : saisie de contrat (Journey), Ma proposition, parcours Zilo
+- 8 · Compléter un contrat (ordinateur) et 9 · (mobile) : tunnel de questions (v0.14.0), ouvert aussi depuis les prototypes 2 et 3
+- À venir : Ma proposition, onboarding (Journey screen template), parcours Zilo
 
 ## Ensuite (ordre proposé)
 - Atomes restants : Empty illustration (style en attente de validation), Divider type Logo (hauteurs sans jeton)
-- Molécules (ordre proposé) : Callout, Card, List row, Option, Option group, Option card, Segmented control, Recipient field, Message bubble, Thread card, Input group, puis les autres
-- Organismes : Dialog, Sheet header, Action card, Contract card, Header / Brand, Journey action bar
+- Molécules (ordre proposé) : Number picker, Deposit card, Question rail, Callout, Card, List row, Option group, Option card, Segmented control, Recipient field, Message bubble, Thread card, Input group, puis les autres
+- Organismes : Dialog, Sheet header, Action card, Journey header, Journey card
 - Gabarits : Journey screen template, Mobile screen

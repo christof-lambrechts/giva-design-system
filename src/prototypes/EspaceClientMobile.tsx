@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { Button } from '../components/atoms/Button';
+import { Divider } from '../components/atoms/Divider';
 import { IconButton } from '../components/atoms/IconButton';
 import { InsurerIcon, type InsurerIconType } from '../components/atoms/InsurerIcon';
 import { ProgressSegmented } from '../components/atoms/Progress';
@@ -8,6 +9,7 @@ import { SpaceSwitcher } from '../components/molecules/SpaceSwitcher';
 import { BottomNav, type BottomNavItem } from '../components/organisms/BottomNav';
 import { ContractCardCompact } from '../components/organisms/ContractCardCompact';
 import { MobileScreen } from '../components/templates/MobileScreen';
+import { SaisieContrat } from './SaisieContrat';
 import { Depot } from '../components/organisms/ContractCard/ContractCard.stories';
 
 const NAV: BottomNavItem[] = [
@@ -27,7 +29,9 @@ const CONTRATS: Array<{ id: string; title: string; subtitle: string; insurer: In
 export function EspaceClientMobile({ variant = 'filled' as 'filled' | 'ghost' }) {
   const [page, setPage] = useState('contrats');
   const [open, setOpen] = useState<string | null>(null);
+  const [saisie, setSaisie] = useState(false);
   const h1 = { color: 'var(--text-heading)', margin: 0 };
+  if (saisie) return <SaisieContrat mobile onExit={() => setSaisie(false)} />;
   return (
     <MobileScreen
       style={{ height: '100%' }}
@@ -39,6 +43,8 @@ export function EspaceClientMobile({ variant = 'filled' as 'filled' | 'ghost' })
         <div style={{ display: 'grid', gap: 16 }}>
           <Button type="tertiary" size="sm" leadingIcon="arrow-left" onClick={() => setOpen(null)} style={{ justifySelf: 'start' }}>Mes contrats</Button>
           <Depot size="mobile" />
+          <Divider type="label" size="sm" label="ou" />
+          <Button type="secondary" fullWidth onClick={() => setSaisie(true)}>Répondre aux questions</Button>
         </div>
       ) : (
         <div style={{ display: 'grid', gap: 16 }}>

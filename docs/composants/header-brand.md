@@ -1,0 +1,18 @@
+# Header / Brand
+
+Statut : en cours (Figma ❌). Figma : page « 🧭 Organismes / Header / Brand », set 16556:418. Code : `src/components/organisms/HeaderBrand/`.
+
+## À quoi il sert
+Bandeau de marque des parcours : logo, retour vers la liste, action d'aide.
+
+## Propriétés
+`onBack` et `backLabel` (`Show back`), `showLogo`, `partnerLogo` (`Show partner logo`), `action` (`Show action`), `exit` (`Show exit`), `showBorder` (`Show border`), `size` sm · md · lg, `surface` transparent · raised.
+
+## Jetons
+`size/header/*`, `space/header/*/pad-x`, `space/header/*/gap`, `space/header-brand/actions-gap`.
+
+## Accessibilité
+Élément `header` ; le retour a un nom explicite (« Revenir à mes contrats »).
+
+## Ce qui reste ouvert
+`Show progress` (jauge sur le bord bas) n'est pas codé.

@@ -253,6 +253,7 @@ const ecarts = [
   '- 21/12 · Contract card, survol : Figma prévoit Shadow/SM, une montée de 2 et un fond blanc (`surface/contract-card/hover`) ; codé sans ombre, fond `surface/subtle` et contour `border/subtle-strong`, à la demande de Christof. En sombre, `border/subtle-strong` vaut `border/subtle` : le contour ne fonce pas.',
   '- 21/12 · Help card : fond en `color/orange/100` sans jeton sémantique (titre illisible en sombre) ; pastille de 44 sans jeton. Milestone : pastille 32 / 28 et épaisseur du connecteur (1,8) sans jeton ; connecteur Current en `color/blue/400` direct (codé avec `control/task/line-active`).',
   '- 21/12 · Situation card Add en sombre : `surface/situation-card/add` vaut `color/blue/50` en Dark, la carte reste claire et son texte disparaît. Drawer : titre de section (11, capitales) sans style de texte ; pas de jeton de durée pour l\'entrée du panneau.',
+  '- 21/12 · Tunnel de questions : « À vérifier » du sommaire en `color/orange/500` sans jeton sémantique ; fond de l\'aide ouverte de la Question bubble non relevé ; pas de survol dessiné pour Option.',
   '- 18/12 · Gradient/Journey en sombre : l\'arrêt bas (`brand/primary/100`) reste clair en Dark (vu sur la colonne de connexion).',
   '',
 ].join('\n');
