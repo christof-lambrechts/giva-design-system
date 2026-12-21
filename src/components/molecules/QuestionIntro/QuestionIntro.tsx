@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { cx } from '../../../lib/cx';
 import { Button } from '../../atoms/Button';
+import { Icon } from '../../atoms/Icon';
 import { Illustration, type IllustrationType } from '../../atoms/Illustration';
 import { Marker } from '../../atoms/Marker';
 
@@ -12,6 +13,10 @@ export interface QuestionIntroProps {
   text: ReactNode;
   /** Repères courts sous le titre (« 8 questions », « Environ 3 min »). */
   facts?: string[];
+  /** Bloc d'aide sous l'introduction : phrase courte et lien pour contacter le service (« Être rappelé par Giva »). */
+  helpText?: ReactNode;
+  helpActionLabel?: string;
+  onHelp?: () => void;
   /** Illustration de marque. Défaut : contrat. */
   illustration?: IllustrationType;
   /** Action secondaire : déposer le contrat pour aller plus vite. */
@@ -29,7 +34,7 @@ export interface QuestionIntroProps {
  * Pas de composant Figma : essai du 21/12, monté avec Illustration, Marker et Button.
  * Bloc blanc sans ombre ; la tuile est calée en haut à gauche, à la même distance des deux bords ; le bouton est sous le texte.
  */
-export function QuestionIntro({ title, text, facts = [], illustration = 'contrat', actionLabel, onAction, layout = 'inline', as: H = 'h2', className }: QuestionIntroProps) {
+export function QuestionIntro({ title, text, facts = [], helpText, helpActionLabel, onHelp, illustration = 'contrat', actionLabel, onAction, layout = 'inline', as: H = 'h2', className }: QuestionIntroProps) {
   const stacked = layout === 'stacked';
   const tuile = (
     <span aria-hidden className="inline-flex shrink-0 items-center justify-center bg-surface-soft-blue" style={{ borderRadius: 'var(--radius-card)', height: stacked ? 'var(--space-96)' : 'var(--space-80)', width: stacked ? 'var(--space-96)' : 'var(--space-80)' }}>
@@ -45,6 +50,13 @@ export function QuestionIntro({ title, text, facts = [], illustration = 'contrat
         <p className={cx(stacked ? 'type-body-16-regular' : 'type-body-14-regular', 'm-0 text-text-secondary')}>{text}</p>
         {facts.length > 0 && <div className="flex flex-wrap" style={{ gap: 'var(--space-stack-xs)', paddingTop: 'var(--space-4)' }}>{facts.map((f) => <Marker key={f} size="sm" tone="blue" showDot={false}>{f}</Marker>)}</div>}
         {bouton && <div className={cx(stacked && 'w-full')} style={{ paddingTop: 'var(--space-stack-xs)' }}>{bouton}</div>}
+        {(helpText != null || helpActionLabel) && (
+          <div className="box-border flex w-full flex-wrap items-center bg-surface-subtle" style={{ borderRadius: 'var(--radius-card)', gap: 'var(--space-stack-xs) var(--space-stack-sm)', marginTop: 'var(--space-stack-xs)', padding: 'var(--space-stack-sm) var(--space-stack-md)' }}>
+            <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-action-black-bg text-[color:var(--text-on-accent)]" style={{ height: 'var(--space-32)', width: 'var(--space-32)' }}><Icon name="customer-support" size={16} /></span>
+            {helpText != null && <span className="type-body-14-regular min-w-0 flex-1 text-text-body">{helpText}</span>}
+            {helpActionLabel && <button type="button" onClick={onHelp} className="type-body-14-semibold cursor-pointer border-0 bg-transparent p-0 text-[color:var(--text-link)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)]">{helpActionLabel}</button>}
+          </div>
+        )}
       </div>
     </section>
   );

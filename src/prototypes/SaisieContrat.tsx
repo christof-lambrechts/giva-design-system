@@ -149,7 +149,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   );
   const introTitre = 'Renseignons votre contrat auto';
   const introTexte = 'Répondez à quelques questions sur votre contrat. Vous l\u2019avez sous la main ? Déposez-le, Giva remplit les réponses pour vous.';
-  const introFaits = [`${QUESTIONS.length} questions`, 'Environ 3 min', 'Enregistré au fur et à mesure'];
+  const introAide = { helpText: 'Une question ? L\u2019équipe Giva vous aide à remplir votre contrat.', helpActionLabel: 'Être rappelé' };
   const rappel = <Button type="secondary" size="sm" leadingIcon="customer-support">{mobile ? 'Être rappelé' : 'Je veux être rappelé'}</Button>;
   const precedente = index > 0 && !fini ? QUESTIONS[index - 1] : null;
 
@@ -158,7 +158,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
       <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
         <HeaderBrand size="sm" compact showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
         <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-stack-lg)', justifyContent: 'center', minHeight: 0, overflowY: 'auto', padding: 'var(--space-24) var(--space-20)' }}>
-          <QuestionIntro as="h1" layout="stacked" title={introTitre} text={introTexte} facts={introFaits} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />
+          <QuestionIntro as="h1" layout="stacked" title={introTitre} text={introTexte} {...introAide} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />
         </div>
         <JourneyActionBar size="sm" fullWidth continueLabel="Commencer" onContinue={() => setCommence(true)} />
         {modale}
@@ -202,7 +202,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
             <QuestionTransition id={fini ? 'fin' : q.id} direction={sens}>
             {fini ? fin : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack-xl)' }}>
-                {index === 0 && !depose && <QuestionIntro title={introTitre} text={introTexte} facts={introFaits} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />}
+                {index === 0 && !depose && <QuestionIntro title={introTitre} text={introTexte} {...introAide} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />}
                 {dansGroupe.indexOf(q) === 0 ? <Divider type="label" size="sm" label={q.groupe} /> : precedente && <Divider />}
                 {bloc}
                 <div style={{ display: 'flex', gap: 'var(--space-stack-sm)' }}>

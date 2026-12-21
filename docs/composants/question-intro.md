@@ -17,3 +17,7 @@ Bloc blanc `surface/raised`, `radius/surface`, sans ombre (depuis v0.18.2). La t
 
 ## Ce qui reste ouvert
 À dessiner dans Figma si l'essai est retenu (composant, tailles de la tuile).
+
+## Mise à jour v0.18.3
+
+- Bloc d'aide (`helpText`, `helpActionLabel`, `onHelp`) : pastille du support, une phrase et un lien pour contacter le service, sur un fond `surface/subtle`. Dans le tunnel, il remplace les repères (`facts` reste disponible mais n'est plus employé).

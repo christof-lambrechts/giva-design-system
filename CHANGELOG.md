@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.18.3 · 21/12/2026
+
+Ce qui change l'apparence
+- Question intro : `helpText`, `helpActionLabel`, `onHelp`, un bloc d'aide pour contacter le service. Dans le tunnel, il remplace les repères « 8 questions », « Environ 3 min » et « Enregistré au fur et à mesure ».
+
 ## v0.18.2 · 21/12/2026
 
 Ce qui change l'apparence
