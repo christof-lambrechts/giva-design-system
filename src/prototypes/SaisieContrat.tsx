@@ -189,7 +189,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   return (
     <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100vh', minHeight: 720 }}>
       <HeaderBrand size="lg" compact showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" backText="Mes contrats" action={rappel} />
-      <div style={{ display: 'flex', flex: 1, gap: 'var(--space-40)', minHeight: 0, padding: 'var(--space-40) var(--space-56)' }}>
+      <div style={{ display: 'flex', flex: 1, gap: 'var(--space-40)', minHeight: 0, padding: 'var(--space-40) var(--space-header-lg-pad-x)' }}>
         <div style={{ flexShrink: 0, width: 328 }}>{resume}</div>
         <main style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-48)', minWidth: 0, overflowY: 'auto' }}>
           <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-stack-lg)', maxWidth: 760 }}>

@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.18.6 · 21/12/2026
+
+Ce qui change l'apparence
+- Tunnel (ordinateur) : la page prend la même marge latérale que l'en-tête, le bouton « Mes contrats » s'aligne sur le bloc d'état des questions.
+
 ## v0.18.5 · 21/12/2026
 
 Ce qui change l'apparence
