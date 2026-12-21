@@ -23,7 +23,7 @@ export interface HeaderBrandProps {
   exit?: ReactNode;
   /** Figma `Show border` : filet bas. */
   showBorder?: boolean;
-  /** Bandeau moins haut (56), pour un écran de saisie où il ne doit pas peser. Essai du 21/12, absent de Figma. */
+  /** Bandeau moins haut (72 quelle que soit la taille), pour un écran de saisie où il ne doit pas peser. Essai du 21/12, absent de Figma. */
   compact?: boolean;
   /** Figma `Size` : sm (mobile) · md · lg (desktop). Défaut : md. */
   size?: 'sm' | 'md' | 'lg';
@@ -37,7 +37,7 @@ const LOGO = { sm: 'sm', md: 'lg', lg: 'lg' } as const;
 /** Bandeau de marque des parcours : logo, retour, action d'aide. Figma : page « 🧭 Organismes / Header / Brand », set 16556:418. */
 export function HeaderBrand({ onBack, backLabel = 'Retour', backText, showLogo = true, context, partnerLogo, action, exit, showBorder = false, compact = false, size = 'md', surface = 'transparent', className }: HeaderBrandProps) {
   return (
-    <header className={cx('box-border flex w-full shrink-0 items-center justify-between font-[family-name:var(--font-family-body)]', surface === 'raised' && 'bg-surface-raised', showBorder && 'border-0 border-b border-solid border-border-subtle', className)} style={{ minHeight: compact ? 'var(--size-nav-height-sm)' : `var(--size-header-${size})`, padding: `0 var(--space-header-${size}-pad-x)` }}>
+    <header className={cx('box-border flex w-full shrink-0 items-center justify-between font-[family-name:var(--font-family-body)]', surface === 'raised' && 'bg-surface-raised', showBorder && 'border-0 border-b border-solid border-border-subtle', className)} style={{ minHeight: compact ? 'var(--size-header-md)' : `var(--size-header-${size})`, padding: `0 var(--space-header-${size}-pad-x)` }}>
       <div className="flex items-center" style={{ gap: `var(--space-header-${size}-gap)` }}>
         {onBack && (backText
           ? <Button type="secondary" size="sm" leadingIcon="arrow-left" aria-label={backLabel} onClick={onBack}>{backText}</Button>

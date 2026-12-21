@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.18.4 · 21/12/2026
+
+Ce qui change l'apparence
+- Header / Brand `compact` : 72 de haut au lieu de 56 (le bandeau du tunnel était trop réduit).
+
 ## v0.18.3 · 21/12/2026
 
 Ce qui change l'apparence

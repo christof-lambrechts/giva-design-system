@@ -28,3 +28,7 @@ Bandeau de marque des parcours : logo, retour vers la liste, action d'aide.
 ## Mise à jour v0.18.0
 
 - `compact` : bandeau de 56 de haut (`size/nav/height/sm`) pour l'écran de saisie. Figma : 108 en Lg, 72 en Md et Sm.
+
+## Mise à jour v0.18.4
+
+- `compact` passe à 72 de haut (`size/header/md`) : 56 était trop réduit. Sur ordinateur, Figma est à 108 en Lg.
