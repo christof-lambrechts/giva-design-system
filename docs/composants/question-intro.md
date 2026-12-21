@@ -33,3 +33,4 @@ Bloc blanc `surface/raised`, `radius/surface`, sans ombre (depuis v0.18.2). La t
 ## Mise à jour v0.23.4
 
 - Disposition `stacked` : tuile 64 et dessin 48 (au lieu de 96 et 72), écart `space/stack/md`. `QuestionIntroHelp` est exporté pour poser le bandeau d'aide seul.
+- La largeur maximale de la description (480, retours équilibrés) ne s'applique qu'en `inline`. En `stacked`, le texte prend la largeur du bloc.

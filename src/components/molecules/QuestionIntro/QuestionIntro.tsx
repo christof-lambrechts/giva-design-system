@@ -60,7 +60,7 @@ export function QuestionIntro({ title, text, facts = [], helpText, helpActionLab
       {tuile}
       <div className={cx('flex min-w-0 flex-col items-start', stacked ? 'w-full' : 'flex-1')} style={{ gap: 'var(--space-stack-xs)' }}>
         <H className={cx(stacked ? 'type-h4' : 'type-h6', 'm-0 text-text-heading')}>{title}</H>
-        <p className={cx(stacked ? 'type-body-16-regular' : 'type-body-14-regular', 'm-0 text-text-secondary')} style={{ maxWidth: 'var(--size-journey-head-max-sm)', textWrap: 'balance' }}>{text}</p>
+        <p className={cx(stacked ? 'type-body-16-regular' : 'type-body-14-regular', 'm-0 text-text-secondary')} style={stacked ? undefined : { maxWidth: 'var(--size-journey-head-max-sm)', textWrap: 'balance' }}>{text}</p>
         {facts.length > 0 && <div className="flex flex-wrap" style={{ gap: 'var(--space-stack-xs)', paddingTop: 'var(--space-4)' }}>{facts.map((f) => <Marker key={f} size="sm" tone="blue" showDot={false}>{f}</Marker>)}</div>}
         {bouton && <div className={cx(stacked && 'w-full')} style={{ paddingTop: 'var(--space-stack-xs)' }}>{bouton}</div>}
       </div>
