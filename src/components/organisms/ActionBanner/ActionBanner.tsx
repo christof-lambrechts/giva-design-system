@@ -42,11 +42,11 @@ export function ActionBanner({ title, keyword, showKeyword, showMascot = true, m
     <p className="type-h4 m-0 flex min-w-0 flex-1 flex-col items-start text-text-heading" style={{ gap: 'var(--space-action-banner-phrase-gap)' }}>
       <span>{title}</span>
       {withKeyword && (
-        <span className="bg-[color:var(--surface-action-banner-keyword)] text-[color:var(--text-action-banner-keyword)]" style={{ borderRadius: 'var(--radius-action-banner-keyword)', padding: 'var(--space-action-banner-keyword-pad-y) var(--space-action-banner-keyword-pad-x)' }}>{keyword}</span>
+        <span className="bg-[color:var(--surface-action-banner-keyword)] font-semibold text-[color:var(--text-action-banner-keyword)]" style={{ borderRadius: 'var(--radius-action-banner-keyword)', padding: 'var(--space-action-banner-keyword-pad-y) var(--space-action-banner-keyword-pad-x)' }}>{keyword}</span>
       )}
     </p>
   );
-  const mascotte = showMascot && <Illustration type={mascot} className="shrink-0" />;
+  const mascotte = showMascot && <Illustration type={mascot} size="var(--space-80)" className="shrink-0" />;
   return (
     <div ref={ref} className={cx('relative w-full font-[family-name:var(--font-family-body)]', className)} {...rest}>
       {showHalo && <span aria-hidden className="pointer-events-none absolute bottom-0 left-[20%] h-[var(--space-40)] w-[60%] translate-y-1/2 rounded-full bg-[color:var(--surface-action-banner-halo)] opacity-60 blur-[var(--space-24)]" />}
@@ -55,7 +55,7 @@ export function ActionBanner({ title, keyword, showKeyword, showMascot = true, m
         style={{ borderRadius: 'var(--radius-action-banner)', gap: 'var(--space-action-banner-gap)', padding: 'var(--space-action-banner-pad-y) var(--space-action-banner-pad-x)' }}
       >
         {mobile ? <div className="flex items-center" style={{ gap: 'var(--space-action-banner-gap)' }}>{mascotte}{phrase}</div> : <>{mascotte}{phrase}</>}
-        <div className={cx('flex', mobile ? '' : 'shrink-0')}>{button}</div>
+        <div className={cx('flex', mobile ? '' : 'shrink-0 self-end')}>{button}</div>
       </div>
     </div>
   );

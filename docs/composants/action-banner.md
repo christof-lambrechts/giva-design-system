@@ -20,3 +20,7 @@ En sombre : la mascotte et le bouton noir se voient mal sur la carte (jetons san
 ## Mise à jour v0.12.0
 
 - Le bandeau passe d'office en disposition mobile quand sa colonne est plus étroite que `size/savings-hero/max/md` (560).
+
+## Mise à jour v0.14.1
+
+- Mascotte à 80 (`space/80`), mot clé en graisse 600, bouton calé en bas sur ordinateur. À reporter dans Figma (64, 700, centré).

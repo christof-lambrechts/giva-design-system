@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.14.1 · 21/12/2026
+
+Ce qui change l'apparence
+- Milestone : bouton de l'étape en cours plus petit (Md sur ordinateur, Sm sur mobile, au lieu de Lg et Md).
+- Action banner : mascotte agrandie (80 au lieu de 64), mot clé sur pastille en graisse 600 pour paraître du même poids que le titre, bouton calé en bas sur ordinateur au lieu d'être centré.
+
 ## v0.14.0 · 21/12/2026
 
 Nouveaux composants (en cours, Figma ❌)

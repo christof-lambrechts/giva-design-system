@@ -18,3 +18,7 @@ Pastille 32 (desktop) ou 28 (mobile), sans jeton de taille dans Figma. Couleurs 
 
 ## Accessibilité
 Élément de liste ; l'état est lu avant le titre (« Terminé : », « En cours : »…) ; l'étape en cours porte `aria-current="step"`.
+
+## Mise à jour v0.14.1
+
+- Bouton de l'étape en cours : Md sur ordinateur, Sm sur mobile (Figma : Lg). À reporter dans Figma.

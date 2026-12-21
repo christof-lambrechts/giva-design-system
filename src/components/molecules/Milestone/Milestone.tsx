@@ -76,7 +76,7 @@ export function Milestone({ state, number, title, meta, description, note, linkL
         {description != null && <p className={cx('type-body-14-regular m-0', state === 'upcoming' ? 'text-text-muted' : 'text-text-secondary')}>{description}</p>}
         {note != null && <p className="type-body-14-semibold m-0 text-text-heading">{note}</p>}
         {linkLabel && <button type="button" onClick={onLink} className="type-body-14-semibold cursor-pointer border-0 bg-transparent p-0 text-[color:var(--text-link)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)]">{linkLabel}</button>}
-        {actionLabel && <div className="w-full" style={{ paddingTop: 'var(--space-6)' }}><Button size={d ? 'lg' : 'md'} iconChip fullWidth onClick={onAction}>{actionLabel}</Button></div>}
+        {actionLabel && <div className="w-full" style={{ paddingTop: 'var(--space-6)' }}><Button size={d ? 'md' : 'sm'} iconChip fullWidth onClick={onAction}>{actionLabel}</Button></div>}
       </div>
     </li>
   );
