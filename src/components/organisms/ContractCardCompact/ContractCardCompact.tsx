@@ -44,13 +44,12 @@ export function ContractCardCompact({ title, subtitle, state = 'incomplete', sel
       aria-current={selected ? 'true' : undefined}
       className={cx(
         'box-border flex w-full cursor-pointer flex-col rounded-[var(--radius-card)] border text-left no-underline outline-none font-[family-name:var(--font-family-body)]',
-        'transition-[border-color,box-shadow,background-color,transform] duration-[var(--motion-duration-fast)] ease-[var(--motion-easing-standard)]',
-        'hover:shadow-ds-sm motion-safe:hover:-translate-y-[var(--motion-lift-hover)]',
+        'transition-[border-color,box-shadow,background-color] duration-[var(--motion-duration-fast)] ease-[var(--motion-easing-standard)]',
         'focus-visible:shadow-[0_0_0_var(--size-contract-card-focus-ring)_var(--border-contract-card-focus)]',
         done ? 'border-solid' : 'border-dashed',
         selected
           ? 'border-border-active bg-surface-soft-blue'
-          : cx(done ? 'bg-surface-raised' : 'bg-surface-page', 'border-border-subtle hover:border-[color:var(--border-contract-card-hover)] hover:bg-[color:var(--surface-contract-card-hover)]'),
+          : cx(done ? 'bg-surface-raised' : 'bg-surface-page', 'border-border-subtle hover:border-[color:var(--border-contract-card-hover)] hover:bg-surface-subtle'),
         className
       )}
       style={{ padding: `var(--space-contract-mini-${s}-pad)`, gap: 'var(--space-12)' }}

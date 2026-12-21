@@ -47,7 +47,7 @@ export function ContractCard({ title, subtitle, illustration = 'contrat', insure
     <article
       className={cx(
         'relative box-border flex w-full flex-col rounded-[var(--radius-card)] border bg-surface-page font-[family-name:var(--font-family-body)]',
-        'transition-[border-color,box-shadow,background-color] duration-[var(--motion-duration-fast)] ease-[var(--motion-easing-standard)] hover:bg-[color:var(--surface-contract-card-hover)] hover:shadow-ds-sm',
+        'transition-[border-color,box-shadow,background-color] duration-[var(--motion-duration-fast)] ease-[var(--motion-easing-standard)] hover:bg-surface-subtle',
         done ? 'border-solid border-border-active' : 'border-dashed border-border-subtle hover:border-[color:var(--border-contract-card-hover)]',
         className
       )}

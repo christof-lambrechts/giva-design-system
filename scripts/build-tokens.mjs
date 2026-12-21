@@ -250,6 +250,7 @@ const ecarts = [
   '- 21/12 · Tab Surface = Tinted : compteur en `surface/subtle`, presque invisible sur le fond teinté du menu ; codé en bloc blanc (`surface/raised`).',
   '- 21/12 · Savings hero et Action banner en sombre : dégradé du Savings hero clair en Dark, illustrations invisibles sur l\'encart (`illustration/ink`), bouton noir peu visible sur la carte. Halo de l\'Action banner : flou et opacité sans jeton.',
   '- 21/12 · Progress / Dial : bout de l\'arc arrondi, animation d\'avancée et confettis à 6 codés à la demande de Christof ; dans Figma le bout est droit et il n\'y a ni jeton de durée longue ni couleurs de confettis.',
+  '- 21/12 · Contract card, survol : Figma prévoit Shadow/SM, une montée de 2 et un fond blanc (`surface/contract-card/hover`) ; codé sans ombre, fond `surface/subtle` et contour `border/subtle-strong`, à la demande de Christof. En sombre, `border/subtle-strong` vaut `border/subtle` : le contour ne fonce pas.',
   '- 18/12 · Gradient/Journey en sombre : l\'arrêt bas (`brand/primary/100`) reste clair en Dark (vu sur la colonne de connexion).',
   '',
 ].join('\n');

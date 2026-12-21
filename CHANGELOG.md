@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.11.2 · 21/12/2026
+
+Ce qui change l'apparence
+- Contract card et Contract card compact, au survol : plus d'ombre ni de montée ; le fond passe en gris léger (`surface/subtle`) et le contour prend la teinte au-dessus (`border/subtle-strong`).
+
 ## v0.11.1 · 21/12/2026
 
 Ce qui change l'apparence

@@ -23,7 +23,7 @@ export const Etats: Story = {
   parameters: { layout: 'padded' },
   decorators: [(S) => <S />],
   render: () => (
-    <Page title="Contract card compact" intro="Survolez une carte : contour plus marqué, ombre, montée de 2. Tabulation : anneau de focus.">
+    <Page title="Contract card compact" intro="Survolez une carte : fond gris léger et contour un ton plus foncé, sans ombre. Tabulation : anneau de focus.">
       <EnCours page="🧱 Organismes / Contract card compact" set="394:598" />
       <Section title="État × sélection">
         <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(2, 352px)' }}>
