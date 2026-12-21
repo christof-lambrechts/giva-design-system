@@ -1,5 +1,12 @@
 # Journal des versions
 
+## v0.23.0 · 21/12/2026 · lot A, deuxième partie
+
+Nouveau (en cours)
+- `InputGroup` (Figma 16871:19183) : champ avec préfixe, suffixe, icône et bouton accolé.
+- `PhoneField` et `Flag` : téléphone avec indicatif (drapeau, FR, +33), liste des pays, espaces automatiques. Ajoutés aussi dans Figma, page Input group.
+- Prototype habitation : surface avec « m² » et prix avec « € » dans le champ.
+
 ## v0.22.0 · 21/12/2026 · lot A, première partie
 
 Nouveau (molécules, en cours)

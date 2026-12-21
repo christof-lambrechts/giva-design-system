@@ -5,12 +5,13 @@ import { Divider } from '../components/atoms/Divider';
 import { IconButton } from '../components/atoms/IconButton';
 import { Illustration } from '../components/atoms/Illustration';
 import { FormattedInput, Input, Select } from '../components/atoms/Input';
-import { isFormatValid, type InputFormatName } from '../lib/formats';
+import { applyFormat, isFormatValid, type InputFormatName } from '../lib/formats';
 import { Textarea } from '../components/atoms/Textarea';
 import { InsurerIcon } from '../components/atoms/InsurerIcon';
 import { Autocomplete } from '../components/molecules/Autocomplete';
 import { DepositCard } from '../components/molecules/DepositCard';
 import { SegmentedControl } from '../components/molecules/SegmentedControl';
+import { InputGroup } from '../components/molecules/InputGroup';
 import { NumberPicker } from '../components/molecules/NumberPicker';
 import { Option } from '../components/molecules/Option';
 import { QuestionIntro } from '../components/molecules/QuestionIntro';
@@ -194,10 +195,11 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
     ); }
     if (q.kind === 'amount') { const [m = '', p = 'an'] = typeof v === 'string' ? v.split('|') : []; return (
       <div style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 'var(--space-stack-sm)' }}>
-        <div style={{ flex: '1 1 0', minWidth: 'var(--size-menu-width-sm)' }}><FormattedInput format="integer" label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} value={m} onValueChange={(val) => repondre(`${val}|${p}`)} onKeyDown={entree} /></div>
+        <div style={{ flex: '1 1 0', minWidth: 'var(--size-menu-width-sm)' }}><InputGroup label={q.court} showLabel={false} suffix="€" inputMode="numeric" placeholder={q.placeholder} value={m} onChange={(e) => repondre(`${applyFormat('integer', e.target.value)}|${p}`)} onKeyDown={entree} /></div>
         <SegmentedControl label="Période" size={mobile ? 'sm' : 'md'} items={[{ id: 'an', label: 'par an' }, { id: 'mois', label: 'par mois' }]} value={p} onValueChange={(x) => repondre(`${m}|${x}`)} />
       </div>
     ); }
+    if (q.kind === 'number' && q.suffixe === 'm²') return <InputGroup label={q.court} showLabel={false} suffix={q.suffixe} inputMode="numeric" placeholder="Ex. : 85" value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(applyFormat('integer', e.target.value))} onKeyDown={entree} />;
     if (q.format) return <FormattedInput format={q.format} label={q.court} showLabel={false} size={taille} help={q.suffixe ? `En ${q.suffixe}.` : undefined} value={typeof v === 'string' ? v : ''} onValueChange={(val) => repondre(val)} onKeyDown={entree} />;
     return <Input label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(e.target.value)} onKeyDown={entree} />;
   };
