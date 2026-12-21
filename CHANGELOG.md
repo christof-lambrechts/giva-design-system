@@ -1,5 +1,18 @@
 # Journal des versions
 
+## v0.22.0 · 21/12/2026 · lot A, première partie
+
+Nouveau (molécules, en cours)
+- `DropdownMenu` et `DropdownItem` (Figma 17059:29660, 17059:571), `Autocomplete` : champ avec suggestions, la recherche restant dans l'application.
+- `HelpPanel` (Figma 17043:349) : l'encart d'aide d'une question. `QuestionBlock` l'emploie.
+- `SegmentedControl` (Figma 17307:66).
+
+Prototype habitation
+- Adresse avec suggestions (adresses inventées), « par an / par mois » en Segmented control, aide dans le Help panel.
+
+Reste du lot A
+- Curseur de montant et icônes d'équipement : absents de Figma, à dessiner. Input group (suffixe €) et Option card : dans Figma, pas encore codés.
+
 ## v0.21.1 · 21/12/2026
 
 Ce qui change l'apparence

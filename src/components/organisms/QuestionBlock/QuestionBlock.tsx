@@ -2,8 +2,8 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom';
 
 import { cx } from '../../../lib/cx';
-import { IconButton } from '../../atoms/IconButton';
 import { Marker } from '../../atoms/Marker';
+import { HelpPanel } from '../../molecules/HelpPanel';
 import { QuestionBubble } from '../../molecules/QuestionBubble';
 
 export interface QuestionBlockProps {
@@ -73,13 +73,7 @@ export function QuestionBlock({ question, eyebrow, required = false, prefilled =
     </section>
     {aside && aide && (() => {
       const encart = (
-      <aside id={aideId} aria-label={helpLabel ?? 'Aide'} className="box-border flex shrink-0 flex-col bg-surface-soft-blue font-[family-name:var(--font-family-body)]" style={{ borderRadius: 'var(--radius-card)', gap: 'var(--space-stack-xs)', padding: 'var(--space-stack-md)', marginTop: helpTarget ? haut : undefined, width: helpTarget ? '100%' : 'var(--size-menu-width-md)' }}>
-        <div className="flex items-start justify-between" style={{ gap: 'var(--space-stack-xs)' }}>
-          <p className="type-body-14-semibold m-0 text-[color:var(--text-link)]">{helpLabel ?? 'Pourquoi on vous le demande ?'}</p>
-          <IconButton type="tertiary" size="xs" icon="close" label="Fermer l'aide" onClick={() => setAide(false)} />
-        </div>
-        <p className="type-body-14-regular m-0 text-text-body">{help}</p>
-      </aside>
+        <HelpPanel id={aideId} aria-label={helpLabel ?? 'Aide'} title={helpLabel ?? 'Pourquoi on vous le demande ?'} onClose={() => setAide(false)} className="shrink-0" style={{ marginTop: helpTarget ? haut : undefined, width: helpTarget ? '100%' : undefined }}>{help}</HelpPanel>
       );
       return helpTarget ? createPortal(encart, helpTarget) : encart;
     })()}

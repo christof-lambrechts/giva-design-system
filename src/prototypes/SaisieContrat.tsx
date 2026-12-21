@@ -4,12 +4,13 @@ import { Button } from '../components/atoms/Button';
 import { Divider } from '../components/atoms/Divider';
 import { IconButton } from '../components/atoms/IconButton';
 import { Illustration } from '../components/atoms/Illustration';
-import { ChoiceChip } from '../components/atoms/ChoiceChip';
 import { FormattedInput, Input, Select } from '../components/atoms/Input';
 import { isFormatValid, type InputFormatName } from '../lib/formats';
 import { Textarea } from '../components/atoms/Textarea';
 import { InsurerIcon } from '../components/atoms/InsurerIcon';
+import { Autocomplete } from '../components/molecules/Autocomplete';
 import { DepositCard } from '../components/molecules/DepositCard';
+import { SegmentedControl } from '../components/molecules/SegmentedControl';
 import { NumberPicker } from '../components/molecules/NumberPicker';
 import { Option } from '../components/molecules/Option';
 import { QuestionIntro } from '../components/molecules/QuestionIntro';
@@ -83,6 +84,15 @@ const lisible = (q: Question, v: Valeur): string => {
 };
 
 /** Prototype du tunnel de questions : sommaire, question en focus, enregistrement automatique. Données fictives. */
+// Adresses inventées : dans l'application, c'est le service d'adresses qui fournit les suggestions.
+const ADRESSES = [
+  { id: 'a1', label: '12 rue des Lilas', subtitle: '34000 Montpellier' },
+  { id: 'a2', label: '12 rue des Lilas', subtitle: '34970 Lattes' },
+  { id: 'a3', label: '12 rue des Lavandes', subtitle: '34170 Castelnau-le-Lez' },
+  { id: 'a4', label: '12 rue de la Loge', subtitle: '34000 Montpellier' },
+  { id: 'a5', label: '120 avenue de Lodève', subtitle: '34070 Montpellier' }
+];
+
 // Contrats fictifs à compléter : le sélecteur du bandeau passe de l'un à l'autre.
 const CONTRATS = [
   { id: 'auto', type: 'auto', bien: 'Peugeot 208', assureur: 'AXA', icone: 'axa' },
@@ -167,12 +177,11 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
     ); }
     if (q.kind === 'long') return <Textarea label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} help="Quelques phrases suffisent." showCounter maxLength={500} value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(e.target.value)} />;
     const entree = (e: { key: string }) => { if (e.key === 'Enter' && ok) suivant(); };
-    if (q.kind === 'address') return (
-      <div style={{ alignItems: 'flex-start', display: 'flex', flexDirection: 'column', gap: 'var(--space-stack-sm)' }}>
-        <Input className="w-full" label={q.court} showLabel={false} size={taille} leadingIcon="location" placeholder={q.placeholder} autoComplete="street-address" value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(e.target.value)} onKeyDown={entree} />
-        <Button type="tertiary" size="sm">Saisir mon adresse manuellement</Button>
-      </div>
-    );
+    if (q.kind === 'address') { const saisi = typeof v === 'string' ? v : ''; return (
+      <Autocomplete label={q.court} size={taille} placeholder={q.placeholder} title="Adresses suggérées" value={saisi} onValueChange={(t) => repondre(t)} onEnter={() => ok && suivant()}
+        suggestions={ADRESSES.filter((a) => a.label.toLowerCase().includes(saisi.trim().toLowerCase()) && `${a.label}, ${a.subtitle}` !== saisi)} onSelect={(a) => repondre(`${a.label}, ${a.subtitle}`)}
+        footer={<Button type="ghost" size="sm" onMouseDown={(e) => e.preventDefault()}>Saisir mon adresse manuellement</Button>} />
+    ); }
     if (q.kind === 'select') return <Select label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(e.target.value || undefined)}>{q.choix!.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</Select>;
     if (q.kind === 'segments') return <NumberPicker display="segments" label={q.court} unit={q.suffixe} hints={q.id === 'pieces' ? Object.fromEntries(Array.from({ length: 20 }, (_, i) => [i + 1, i ? `T${i + 1}` : 'Studio'])) : undefined} size={mobile ? 'md' : 'lg'} min={q.min} max={q.max} value={typeof v === 'string' ? Number(v) : undefined} onValueChange={(n) => repondre(String(n))} />;
     if (q.kind === 'stepper') return <NumberPicker display="stepper" label={q.court} unit={q.suffixe} size={mobile ? 'md' : 'lg'} min={q.min} max={q.max} value={Number(v ?? q.defaut)} onValueChange={(n) => repondre(String(n))} />;
@@ -186,9 +195,7 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
     if (q.kind === 'amount') { const [m = '', p = 'an'] = typeof v === 'string' ? v.split('|') : []; return (
       <div style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 'var(--space-stack-sm)' }}>
         <div style={{ flex: '1 1 0', minWidth: 'var(--size-menu-width-sm)' }}><FormattedInput format="integer" label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} value={m} onValueChange={(val) => repondre(`${val}|${p}`)} onKeyDown={entree} /></div>
-        <div role="radiogroup" aria-label="Période" className="bg-surface-subtle" style={{ borderRadius: 'var(--radius-control)', display: 'inline-flex', gap: 'var(--space-4)', padding: 'var(--space-4)' }}>
-          {(['an', 'mois'] as const).map((x) => <ChoiceChip key={x} role="radio" aria-checked={p === x} size="sm" selected={p === x} onClick={() => repondre(`${m}|${x}`)}>par {x}</ChoiceChip>)}
-        </div>
+        <SegmentedControl label="Période" size={mobile ? 'sm' : 'md'} items={[{ id: 'an', label: 'par an' }, { id: 'mois', label: 'par mois' }]} value={p} onValueChange={(x) => repondre(`${m}|${x}`)} />
       </div>
     ); }
     if (q.format) return <FormattedInput format={q.format} label={q.court} showLabel={false} size={taille} help={q.suffixe ? `En ${q.suffixe}.` : undefined} value={typeof v === 'string' ? v : ''} onValueChange={(val) => repondre(val)} onKeyDown={entree} />;

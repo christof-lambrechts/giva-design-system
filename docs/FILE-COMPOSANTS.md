@@ -58,6 +58,9 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.14.0] Option · 84:92 (Radio et Checkbox ; Check non codé)
 - [En cours v0.14.0] Question bubble · 16787:259
 - [En cours v0.14.0] Save status · 16837:18600
+- [En cours v0.22.0] Dropdown menu · 17059:29660, Dropdown item · 17059:571, et Autocomplete (Input + Dropdown menu Search)
+- [En cours v0.22.0] Help panel · 17043:349 (feuille mobile pas encore branchée dans le tunnel)
+- [En cours v0.22.0] Segmented control · 17307:66 (Content = Icon non codé)
 - [En cours v0.21.0] Number picker · 16275:11320 (segments, stepper, field ; champ après « 5 et + » absent de Figma ; fond Gradient non codé)
 - [En cours v0.14.0] Question block · 16857:597 (Dropdown, Search, Upload à venir)
 - [En cours v0.14.0] Question summary · 17046:27702 (Deposit card en pied depuis v0.16.0)
