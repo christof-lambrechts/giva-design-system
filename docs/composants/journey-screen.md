@@ -17,3 +17,6 @@ Structure commune des écrans de parcours : bandeau de marque, colonne centrée,
 
 ## Jetons
 `gradient/journey`, `surface/app`, `space/template/pad-x/*`, `pad-y/*`, `gap/*`, `size/template/col/desktop`.
+
+## Mise en page du tunnel de vente (v0.26.0)
+Prototypes 14 et 15, d'après le fichier des parcours (nœud 8527:4421) : `background="plain"`, logo centré dans `header`, une `JourneyCard` qui commence par une `ProgressBar` Sm, et la navigation sous la carte dans `below` (ordinateur : « Je veux être rappelé » en Button White Md à gauche, Icon button Secondary Lg et Continuer Primary Lg à droite) ou dans `bar` (mobile : mêmes boutons en Md, le rappel en bouton icône). Cette navigation est un assemblage de boutons, pas un composant du DS.

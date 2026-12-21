@@ -8,6 +8,7 @@ import { EspaceClientMobile } from './EspaceClientMobile';
 import { MaSituation } from './MaSituation';
 import { ParcoursPartenaire } from './ParcoursPartenaire';
 import { SaisieContrat } from './SaisieContrat';
+import { TunnelDeVente } from './TunnelDeVente';
 
 const meta: Meta = {
   title: 'Prototypes/Espace client',
@@ -92,6 +93,19 @@ export const PartenaireMobile: Story = {
     <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
       <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
         <ParcoursPartenaire mobile />
+      </div>
+    </div>
+  )
+};
+
+// Tunnel de vente, mise en page V7 du fichier des parcours : logo centré, carte blanche, progression en tête de carte, navigation sous la carte.
+export const TunnelDesktop: Story = { name: '14 · Tunnel de vente (ordinateur)', render: () => <div style={{ height: '100vh' }}><TunnelDeVente /></div> };
+export const TunnelMobile: Story = {
+  name: '15 · Tunnel de vente (mobile)',
+  render: () => (
+    <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
+      <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
+        <TunnelDeVente mobile />
       </div>
     </div>
   )

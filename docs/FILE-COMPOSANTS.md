@@ -63,6 +63,11 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.25.0] Journey card · 17509:743
 - [En cours v0.25.0] Journey screen template · 322:4791 (fonds Full et Bottom non codés)
 - [En cours v0.24.0] Dialog · 17310:3431
+- [En cours v0.26.0] Message bubble · 17531:446 (en sombre, bulles client et Giva proches)
+- [En cours v0.26.0] Thread card · 17531:731
+- [En cours v0.26.0] Recipient field · 17615:1326
+- [En cours v0.26.0] CRM nav item · 17582:550
+- [En cours v0.26.0] CRM side menu · 17583:1298
 - [En cours v0.24.0] Sheet header · 16444:292
 - [En cours v0.24.0] Callout · 16466:1356
 - [En cours v0.24.0] Option card · 304:3992 (`icon` ajouté, absent de Figma)
@@ -88,10 +93,13 @@ Objectif de Christof (18/12) : tester les composants sur des maquettes réelles.
 - 4 · Accueil (ordinateur) et 5 · Accueil (mobile) : Savings hero, Action banner, Milestone list, Help card (v0.12.0)
 - 6 · Ma situation (ordinateur) et 7 · Ma situation (mobile) (v0.13.0)
 - 8 · Compléter un contrat (ordinateur) et 9 · (mobile) : tunnel de questions (v0.14.0), ouvert aussi depuis les prototypes 2 et 3
-- À venir : Ma proposition, onboarding (Journey screen template), parcours Zilo
+- 10 et 11 · Compléter un contrat habitation (v0.20.0)
+- 12 et 13 · Parcours partenaire (v0.25.0), textes d'essai
+- 14 et 15 · Tunnel de vente, mise en page V7 du fichier des parcours (v0.26.0) ; cartes d'équivalence à venir
+- À venir : Ma proposition
 
 ## Ensuite (ordre proposé)
 - Atomes restants : Empty illustration (style en attente de validation), Divider type Logo (hauteurs sans jeton)
-- Molécules (ordre proposé) : Callout, Card, List row, Option group, Option card, Segmented control, Recipient field, Message bubble, Thread card, Input group, puis les autres
-- Organismes : Dialog, Sheet header, Action card, Journey header, Journey card
-- Gabarits : Journey screen template, Mobile screen
+- Lot E, molécules : Card, List row, Option group, Button group, Toast, Tooltip panel, Equivalence card, Table cell, Table row, puis les autres
+- Lot E, organismes : Data table, Table, Date picker, Action card
+- Gabarits : Mobile screen

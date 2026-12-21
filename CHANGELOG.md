@@ -1,5 +1,15 @@
 # Journal des versions
 
+## v0.26.0 · 21/12/2026 · lot D et tunnel de vente
+
+Nouveau (en cours)
+- Outil de communication : `MessageBubble` (Figma 17531:446), `ThreadCard` (17531:731), `RecipientField` (17615:1326), `CrmNavItem` (17582:550), `CrmSideMenu` (17583:1298). Histoire « Molecules / Message bubble », avec le fil d'un dossier en contexte.
+- Prototypes 14 et 15 : tunnel de vente dans la mise en page V7 du fichier des parcours (logo centré, carte blanche, progression en tête de carte, navigation sous la carte). Les étapes suivent les catégories choisies. Textes des maquettes, sans emoji.
+
+À savoir
+- Écran de résultat : les cartes d'équivalence ne sont pas encore codées (Equivalence card, lot E).
+- Écran d'accueil du tunnel : version simple, sans les illustrations de la maquette.
+
 ## v0.25.0 · 21/12/2026 · lot C
 
 Nouveau (en cours)
