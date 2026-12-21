@@ -36,3 +36,12 @@ Bandeau de marque des parcours : logo, retour vers la liste, action d'aide.
 ## Mise à jour v0.18.5
 
 - Le bouton retour avec libellé (`backText`) est en Ghost au lieu de Secondary.
+
+## Mise à jour v0.19.0 · sélecteur de contrat
+
+`HeaderContextSwitcher` remplace `HeaderContext` quand la personne a plusieurs contrats à compléter. Essai du 21/12, absent de Figma.
+
+- Propriétés : `options` (`id`, `visual`, `title`, `subtitle`, `meta`), `activeId`, `onSelect`, `label`, `size` (sm : sans précision, pour le mobile).
+- Comportement : le bloc ouvre une liste sous lui (4 d'écart), le contrat en cours est coché ; clic dehors ou Échap referme ; flèches haut et bas pour parcourir ; le focus revient sur le bloc.
+- Jetons : `radius/card`, `radius/dropdown/item`, `space/dropdown/md/*`, `surface/raised`, `surface/soft-blue`, `action/veil/bg`, `Shadow/MD`, largeur minimale `size/tooltip/width/md`.
+- Reste ouvert : pas de composant Dropdown menu codé, la liste est propre à ce bloc ; à dessiner dans Figma si l'essai est gardé.

@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
 import { cx } from '../../../lib/cx';
 import { Button } from '../../atoms/Button';
+import { Icon } from '../../atoms/Icon';
 import { IconButton } from '../../atoms/IconButton';
 import { Logo } from '../../atoms/Logo';
 
@@ -69,6 +70,96 @@ export function HeaderContext({ visual, title, subtitle }: HeaderContextProps) {
         <p className="type-body-16-semibold m-0 overflow-hidden text-ellipsis whitespace-nowrap text-text-heading">{title}</p>
         {subtitle != null && <p className="type-body-12-regular m-0 overflow-hidden text-ellipsis whitespace-nowrap text-text-secondary">{subtitle}</p>}
       </div>
+    </div>
+  );
+}
+
+export interface HeaderContextOption {
+  id: string;
+  /** Avatar : l'`InsurerIcon` du contrat. */
+  visual: ReactNode;
+  /** Type de contrat (« Contrat auto »). */
+  title: string;
+  /** Précision (« Peugeot 208 · AXA »). */
+  subtitle?: ReactNode;
+  /** Repère à droite de la ligne (« 2 / 8 », « Complet »). */
+  meta?: ReactNode;
+}
+
+export interface HeaderContextSwitcherProps {
+  /** Les contrats entre lesquels on peut passer. */
+  options: HeaderContextOption[];
+  /** Le contrat affiché. */
+  activeId: string;
+  onSelect?: (id: string) => void;
+  /** Nom de la liste pour les lecteurs d'écran. Défaut : « Changer de contrat ». */
+  label?: string;
+  /** Avatar seul avec le titre, sans précision (mobile). */
+  size?: 'sm' | 'md';
+}
+
+/**
+ * Rappel du contrat en cours, cliquable : ouvre la liste des contrats pour passer de l'un à l'autre sans revenir à « Mes contrats ».
+ * Essai du 21/12, absent de Figma. Clavier : Entrée ou Espace ouvre, flèches haut et bas, Échap referme.
+ */
+export function HeaderContextSwitcher({ options, activeId, onSelect, label = 'Changer de contrat', size = 'md' }: HeaderContextSwitcherProps) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const id = useId();
+  const active = options.find((o) => o.id === activeId) ?? options[0];
+  useEffect(() => {
+    if (!open) return;
+    const items = list.current?.querySelectorAll<HTMLButtonElement>('button');
+    (Array.from(items ?? []).find((b) => b.getAttribute('aria-checked') === 'true') ?? items?.[0])?.focus();
+    const out = (e: MouseEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener('mousedown', out);
+    return () => document.removeEventListener('mousedown', out);
+  }, [open]);
+  const close = () => { setOpen(false); trigger.current?.focus(); };
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    const items = Array.from(list.current?.querySelectorAll<HTMLButtonElement>('button') ?? []);
+    const i = items.indexOf(document.activeElement as HTMLButtonElement);
+    items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus();
+  };
+  if (!active) return null;
+  return (
+    <div ref={root} className="relative min-w-0 font-[family-name:var(--font-family-body)]">
+      <button ref={trigger} type="button" aria-haspopup="menu" aria-expanded={open} aria-controls={open ? id : undefined} aria-label={`${active.title}${typeof active.subtitle === 'string' ? `, ${active.subtitle}` : ''}. ${label}`} onClick={() => setOpen((o) => !o)}
+        className={cx('flex max-w-full cursor-pointer items-center border-0 bg-transparent text-left transition-colors duration-[var(--motion-duration-fast)] hover:bg-action-veil-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)]', open && 'bg-action-veil-bg')}
+        style={{ borderRadius: 'var(--radius-card)', gap: 'var(--space-stack-sm)', padding: 'var(--space-4) var(--space-stack-sm) var(--space-4) var(--space-4)' }}>
+        {active.visual}
+        <span className="flex min-w-0 flex-col">
+          <span className="type-body-16-semibold overflow-hidden text-ellipsis whitespace-nowrap text-text-heading">{active.title}</span>
+          {size === 'md' && active.subtitle != null && <span className="type-body-12-regular overflow-hidden text-ellipsis whitespace-nowrap text-text-secondary">{active.subtitle}</span>}
+        </span>
+        <Icon name="chevron-down" size={16} className={cx('shrink-0 text-text-heading transition-transform duration-[var(--motion-duration-fast)]', open && '[transform:rotate(180deg)]')} />
+      </button>
+      {open && (
+        <div ref={list} id={id} role="menu" aria-label={label} onKeyDown={onKey} className="absolute left-0 z-20 box-border flex flex-col border border-solid border-border-subtle bg-surface-raised shadow-ds-md"
+          style={{ borderRadius: 'var(--radius-card)', gap: 'var(--space-dropdown-md-gap)', marginTop: 'var(--space-4)', minWidth: 'var(--size-tooltip-width-md)', padding: 'var(--space-dropdown-md-pad)', top: '100%' }}>
+          {options.map((o) => {
+            const on = o.id === active.id;
+            return (
+              <button key={o.id} type="button" role="menuitemradio" aria-checked={on} onClick={() => { close(); if (!on) onSelect?.(o.id); }}
+                className={cx('flex w-full cursor-pointer items-center border-0 text-left transition-colors duration-[var(--motion-duration-fast)] hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--border-focus)]', on ? 'bg-surface-soft-blue' : 'bg-transparent')}
+                style={{ borderRadius: 'var(--radius-dropdown-item)', gap: 'var(--space-stack-sm)', padding: 'var(--space-dropdown-md-item-pad-y) var(--space-dropdown-md-item-pad-x)' }}>
+                {o.visual}
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="type-body-14-semibold overflow-hidden text-ellipsis whitespace-nowrap text-text-heading">{o.title}</span>
+                  {o.subtitle != null && <span className="type-body-12-regular overflow-hidden text-ellipsis whitespace-nowrap text-text-secondary">{o.subtitle}</span>}
+                </span>
+                {o.meta != null && <span className="type-body-12-medium shrink-0 text-text-secondary">{o.meta}</span>}
+                {on && <Icon name="check" size={16} className="shrink-0 text-text-heading" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

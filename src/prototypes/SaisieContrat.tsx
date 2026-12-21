@@ -17,7 +17,7 @@ import { UploadZone } from '../components/molecules/UploadZone';
 import { QuestionBubble } from '../components/molecules/QuestionBubble';
 import { SaveStatus } from '../components/molecules/SaveStatus';
 import { Drawer } from '../components/organisms/Drawer';
-import { HeaderBrand, HeaderContext } from '../components/organisms/HeaderBrand';
+import { HeaderBrand, HeaderContextSwitcher } from '../components/organisms/HeaderBrand';
 import { JourneyActionBar } from '../components/organisms/JourneyActionBar';
 import { QuestionBlock } from '../components/organisms/QuestionBlock';
 import { QuestionStatusDot, QuestionSummary, type QuestionSummaryGroup } from '../components/organisms/QuestionSummary';
@@ -51,7 +51,16 @@ const lisible = (q: Question, v: Valeur): string => {
 };
 
 /** Prototype du tunnel de questions : sommaire, question en focus, enregistrement automatique. Données fictives. */
+// Contrats fictifs à compléter : le sélecteur du bandeau passe de l'un à l'autre.
+const CONTRATS = [
+  { id: 'auto', type: 'auto', bien: 'Peugeot 208', assureur: 'AXA', icone: 'axa' },
+  { id: 'moto', type: 'moto', bien: 'Yamaha MT-07', assureur: 'Allianz', icone: 'allianz' },
+  { id: 'auto-2', type: 'auto', bien: 'Renault Clio', assureur: 'MMA', icone: 'mma' }
+] as const;
+
 export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; onExit?: () => void }) {
+  const [contratId, setContratId] = useState<string>('auto');
+  const contrat = CONTRATS.find((c) => c.id === contratId) ?? CONTRATS[0];
   const [reponses, setReponses] = useState<Record<string, Valeur>>({});
   const [inconnues, setInconnues] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
@@ -69,6 +78,8 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   // Réponses lues dans le contrat déposé : à vérifier tant que la personne ne les a pas confirmées.
   const [aVerifier, setAVerifier] = useState<string[]>([]);
   const deposer = () => { setDepose(true); setReponses((r) => ({ immat: 'FG-482-KL', usage: 'trajet', km: '12 000', naissance: '14 / 03 / 1990', ...r })); setAVerifier(['immat', 'usage', 'km', 'naissance'].filter((id) => reponses[id] === undefined)); enregistrer(); };
+  // Changer de contrat : on repart de la première question (les réponses du contrat quitté sont enregistrées, la démonstration ne les garde pas).
+  const changer = (id: string) => { setContratId(id); setReponses({}); setInconnues([]); setAVerifier([]); setDepose(false); setFini(false); setSens('forward'); setIndex(0); };
   const confirmer = (id: string) => setAVerifier((l) => l.filter((x) => x !== id));
   useEffect(() => {
     if (!fichier) return undefined;
@@ -99,8 +110,8 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   const choisir = (id: string) => { repondre(id); clearTimeout(timer.current); timer.current = setTimeout(() => { setSauvegarde('saved'); suivant(); }, 450); };
 
   const groupes: QuestionSummaryGroup[] = GROUPES.map((g) => ({ id: g, title: g, items: QUESTIONS.filter((x) => x.groupe === g).map((x) => ({ id: x.id, label: x.court, answer: lisible(x, reponses[x.id]), status: aVerifier.includes(x.id) ? 'to-check' : rempli(x, reponses[x.id]) ? 'answered' : inconnues.includes(x.id) ? 'unknown' : 'empty' })) }));
-  const resume = <QuestionSummary size={mobile ? 'mobile' : 'desktop'} title="Contrat auto" subtitle="Peugeot 208 · assuré chez AXA" progress={progress} progressText={`${repondues} réponse${repondues > 1 ? 's' : ''} sur ${QUESTIONS.length} · environ ${Math.max(1, Math.ceil((QUESTIONS.length - repondues) / 3))} min`} groups={groupes} activeId={fini ? undefined : q.id} onSelect={(id) => aller(QUESTIONS.findIndex((x) => x.id === id))} footer={depose || (!mobile && index === 0 && !fini) ? undefined : <DepositCard illustration="depot" text={`Déposez votre contrat AXA, nous préremplissons jusqu\u2019à ${QUESTIONS.length - 4} réponses.`} onDeposit={() => { setSommaire(false); setDepot(true); }} />} />;
-  const contexte = <HeaderContext visual={<InsurerIcon type="axa" size={mobile ? 'var(--size-avatar-dim-xs)' : 'var(--size-avatar-dim-sm)'} />} title="Contrat auto" subtitle="Peugeot 208 · AXA" />;
+  const resume = <QuestionSummary size={mobile ? 'mobile' : 'desktop'} title={`Contrat ${contrat.type}`} subtitle={`${contrat.bien} · assuré chez ${contrat.assureur}`} progress={progress} progressText={`${repondues} réponse${repondues > 1 ? 's' : ''} sur ${QUESTIONS.length} · environ ${Math.max(1, Math.ceil((QUESTIONS.length - repondues) / 3))} min`} groups={groupes} activeId={fini ? undefined : q.id} onSelect={(id) => aller(QUESTIONS.findIndex((x) => x.id === id))} footer={depose || (!mobile && index === 0 && !fini) ? undefined : <DepositCard illustration="depot" text={`Déposez votre contrat ${contrat.assureur}, nous préremplissons jusqu\u2019à ${QUESTIONS.length - 4} réponses.`} onDeposit={() => { setSommaire(false); setDepot(true); }} />} />;
+  const contexte = <HeaderContextSwitcher size={mobile ? 'sm' : 'md'} activeId={contrat.id} onSelect={changer} options={CONTRATS.map((c) => ({ id: c.id, visual: <InsurerIcon type={c.icone} size={mobile ? 'var(--size-avatar-dim-xs)' : 'var(--size-avatar-dim-sm)'} />, title: `Contrat ${c.type}`, subtitle: `${c.bien} · ${c.assureur}`, meta: c.id === contrat.id ? `${repondues} / ${QUESTIONS.length}` : `0 / ${QUESTIONS.length}` }))} />;
   const rail = <QuestionRail framed items={QUESTIONS.map((x) => ({ id: x.id, question: x.question, answer: lisible(x, reponses[x.id]) || 'Je ne sais pas', status: aVerifier.includes(x.id) ? 'to-check' : rempli(x, reponses[x.id]) || inconnues.includes(x.id) ? 'answered' : 'empty' }))} activeId={fini ? undefined : q.id} onSelect={(id) => aller(QUESTIONS.findIndex((x) => x.id === id))} />;
 
   const colonnes = !mobile && q.kind !== 'yesno' ? 'repeat(2, minmax(0, 1fr))' : q.kind === 'yesno' ? 'repeat(2, minmax(0, 1fr))' : '1fr';
@@ -147,7 +158,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
       <p className="type-body-12-regular" style={{ color: 'var(--text-secondary)', margin: 0 }}>PDF ou photo. Votre contrat sert uniquement à remplir ce questionnaire.</p>
     </Drawer>
   );
-  const introTitre = 'Renseignons votre contrat auto';
+  const introTitre = `Renseignons votre contrat ${contrat.type}`;
   const introTexte = 'Répondez à quelques questions sur votre contrat. Vous l\u2019avez sous la main ? Déposez-le, Giva remplit les réponses pour vous.';
   const introAide = { helpText: 'Une question ? L\u2019équipe Giva vous aide à remplir votre contrat.', helpActionLabel: 'Être rappelé' };
   const rappel = <Button type="secondary" size="sm" leadingIcon="customer-support">{mobile ? 'Être rappelé' : 'Je veux être rappelé'}</Button>;

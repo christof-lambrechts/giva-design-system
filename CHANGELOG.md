@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.19.0 · 21/12/2026
+
+Nouveau
+- `HeaderContextSwitcher` : le rappel du contrat dans le bandeau devient un sélecteur, il ouvre la liste des contrats à compléter et permet de passer de l'un à l'autre (essai, absent de Figma).
+- Tunnel (ordinateur et mobile) : trois contrats fictifs dans le sélecteur.
+
 ## v0.18.7 · 21/12/2026
 
 Ce qui change l'apparence
