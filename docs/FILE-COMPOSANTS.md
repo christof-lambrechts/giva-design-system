@@ -67,7 +67,7 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.26.0] Thread card · 17531:731
 - [En cours v0.26.0] Recipient field · 17615:1326
 - [En cours v0.26.0] CRM nav item · 17582:550
-- [En cours v0.26.0] CRM side menu · 17583:1298
+- [En cours v0.26.1] CRM side menu · 17583:1298 (Ghost : marge droite 16, rail de 88)
 - [En cours v0.24.0] Sheet header · 16444:292
 - [En cours v0.24.0] Callout · 16466:1356
 - [En cours v0.24.0] Option card · 304:3992 (`icon` ajouté, absent de Figma)

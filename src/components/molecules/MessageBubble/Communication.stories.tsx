@@ -78,7 +78,7 @@ export const Etats: Story = {
           </span>
         </div>
       </Section>
-      <Section title="CRM side menu : Ghost (72) et Gradient (48)">
+      <Section title="CRM side menu : Ghost (88) et Gradient (48)">
         <div style={{ ...row, alignItems: 'flex-start', gap: 32 }}><Rail variant="ghost" /><Rail variant="gradient" /></div>
       </Section>
     </Page>

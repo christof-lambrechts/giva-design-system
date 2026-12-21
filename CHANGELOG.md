@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.26.1 · 21/12/2026
+
+Ce qui change l'apparence
+- CRM side menu, style Ghost : même marge à droite qu'à gauche (16), le rail passe de 72 à 88. Corrigé aussi dans Figma.
+
 ## v0.26.0 · 21/12/2026 · lot D et tunnel de vente
 
 Nouveau (en cours)
