@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.26.2 · 21/12/2026
+
+Prototypes
+- Accueil (4 et 5) : la section « Vos contrats » de la maquette (fichier des parcours, 8418:7926) est ajoutée sous le bandeau : Top bar Sm sans marge avec « Ajouter un contrat », grille de six Contract card compact. Les cartes à compléter, le bandeau et l'étape 2 du parcours ouvrent le tunnel de questions ; en revenant, un contrat de plus est compté.
+- Histoire Milestone list : le lien de l'étape « Compléter mes contrats » devient « Compléter les contrats ».
+
 ## v0.26.1 · 21/12/2026
 
 Ce qui change l'apparence

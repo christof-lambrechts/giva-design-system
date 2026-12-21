@@ -90,7 +90,7 @@ Objectif de Christof (18/12) : tester les composants sur des maquettes réelles.
 - 1 · Connexion
 - 2 · Mes contrats (ordinateur) : menu rétractable, détail en 3e colonne
 - 3 · Mes contrats et dépôt d'un contrat (mobile)
-- 4 · Accueil (ordinateur) et 5 · Accueil (mobile) : Savings hero, Action banner, Milestone list, Help card (v0.12.0)
+- 4 · Accueil (ordinateur) et 5 · Accueil (mobile) : Savings hero, Action banner, Milestone list, Help card (v0.12.0), section « Vos contrats » (v0.26.2)
 - 6 · Ma situation (ordinateur) et 7 · Ma situation (mobile) (v0.13.0)
 - 8 · Compléter un contrat (ordinateur) et 9 · (mobile) : tunnel de questions (v0.14.0), ouvert aussi depuis les prototypes 2 et 3
 - 10 et 11 · Compléter un contrat habitation (v0.20.0)
