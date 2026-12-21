@@ -20,6 +20,7 @@ import { QuestionTransition } from '../components/molecules/QuestionTransition';
 import { UploadZone } from '../components/molecules/UploadZone';
 import { QuestionBubble } from '../components/molecules/QuestionBubble';
 import { SaveStatus } from '../components/molecules/SaveStatus';
+import { Dialog } from '../components/organisms/Dialog';
 import { Drawer } from '../components/organisms/Drawer';
 import { HeaderBrand, HeaderContextSwitcher } from '../components/organisms/HeaderBrand';
 import { JourneyActionBar } from '../components/organisms/JourneyActionBar';
@@ -223,13 +224,18 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
       </div>
     </div>
   );
-  const modale = depot && (
-    <Drawer contained={mobile} size={mobile ? 'mobile' : 'desktop'} title="Déposer mon contrat" description="Giva lit votre contrat et remplit les réponses qu'il y trouve. Vous les vérifiez ensuite." onClose={() => { setDepot(false); setFichier(null); setEnvoi(0); }}>
+  const fermerDepot = () => { setDepot(false); setFichier(null); setEnvoi(0); };
+  const depotCorps = (
+    <>
       <UploadZone state={fichier ? 'loading' : 'idle'} fileName={fichier ?? undefined} progress={envoi} onFiles={(f) => setFichier(f[0].name)} />
       {!fichier && <Button type="tertiary" size="sm" onClick={() => setFichier(`contrat-${contrat.type}.pdf`)} style={{ alignSelf: 'flex-start' }}>Essayer avec un contrat d'exemple</Button>}
       <p className="type-body-12-regular" style={{ color: 'var(--text-secondary)', margin: 0 }}>PDF ou photo. Votre contrat sert uniquement à remplir ce questionnaire.</p>
-    </Drawer>
+    </>
   );
+  // Ordinateur : fenêtre centrée. Mobile : feuille qui monte du bas.
+  const modale = depot && (mobile
+    ? <Drawer contained size="mobile" title="Déposer mon contrat" description="Giva lit votre contrat et remplit les réponses qu'il y trouve. Vous les vérifiez ensuite." onClose={fermerDepot}>{depotCorps}</Drawer>
+    : <Dialog title="Déposer mon contrat" description="Giva lit votre contrat et remplit les réponses qu’il y trouve. Vous les vérifiez ensuite." onClose={fermerDepot}>{depotCorps}</Dialog>);
   const introTitre = `Renseignons votre contrat ${contrat.type}`;
   const introTexte = 'Répondez à quelques questions sur votre contrat. Vous l\u2019avez sous la main ? Déposez-le, Giva remplit les réponses pour vous.';
   const introAide = { helpText: 'Une question ? L\u2019équipe Giva vous aide à remplir votre contrat.', helpActionLabel: 'Être rappelé' };

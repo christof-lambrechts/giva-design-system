@@ -59,6 +59,10 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.14.0] Question bubble · 16787:259
 - [En cours v0.14.0] Save status · 16837:18600
 - [En cours v0.22.0] Dropdown menu · 17059:29660, Dropdown item · 17059:571, et Autocomplete (Input + Dropdown menu Search)
+- [En cours v0.24.0] Dialog · 17310:3431
+- [En cours v0.24.0] Sheet header · 16444:292
+- [En cours v0.24.0] Callout · 16466:1356
+- [En cours v0.24.0] Option card · 304:3992 (`icon` ajouté, absent de Figma)
 - [En cours v0.23.0] Input group · 16871:19183 (Type Text), Phone field et Flag (ajoutés dans Figma le 21/12)
 - [En cours v0.22.0] Help panel · 17043:349 (feuille mobile pas encore branchée dans le tunnel)
 - [En cours v0.22.0] Segmented control · 17307:66 (Content = Icon non codé)

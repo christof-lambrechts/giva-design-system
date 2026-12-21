@@ -1,5 +1,12 @@
 # Journal des versions
 
+## v0.24.0 · 21/12/2026 · lot B et fin du lot A
+
+Nouveau (en cours)
+- `Dialog` (Figma 17310:3431) : fenêtre centrée, feuille du bas sur mobile, focus gardé dans la fenêtre.
+- `SheetHeader` (16444:292), `Callout` (16466:1356), `OptionCard` (304:3992).
+- Tunnel sur ordinateur : le dépôt de contrat s'ouvre dans un Dialog au lieu du panneau latéral.
+
 ## v0.23.5 · 21/12/2026
 
 Ce qui change l'apparence
