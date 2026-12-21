@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.20.1 · 21/12/2026
+
+Ce qui change l'apparence
+- Question block : `helpPlacement="aside"`, l'aide s'ouvre au clic dans un encart à droite de la question (ordinateur), avec un bouton pour la refermer. Sur mobile, elle reste sous la question. Employé dans le tunnel, auto et habitation.
+
 ## v0.20.0 · 21/12/2026
 
 Nouveau

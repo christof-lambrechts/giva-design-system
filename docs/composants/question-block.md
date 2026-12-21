@@ -25,3 +25,9 @@ Le `Type` de Figma devient le contenu : Text, Long text, Date, Yes or no, Single
 ## Mise à jour v0.18.1
 
 - Les repères n'ont plus de point (Marker `Show dot` = non). Figma les montre avec un point : à reporter.
+
+## Mise à jour v0.20.1 · aide en encart
+
+- `helpLabel` : libellé du lien d'aide.
+- `helpPlacement` : `inline` (défaut, l'aide s'ouvre sous la question) ou `aside` (taille lg : encart de 240 à droite de la question, fond `surface/soft-blue`, `radius/card`, titre en `text/link`, bouton Fermer). L'encart n'apparaît qu'au clic sur le lien ; le lien porte `aria-expanded` et `aria-controls`. En sm, toujours sous la question.
+- Écart : dans l'application, l'encart est affiché d'office.

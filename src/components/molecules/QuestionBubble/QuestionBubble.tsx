@@ -13,6 +13,11 @@ export interface QuestionBubbleProps {
   answer?: ReactNode;
   /** Figma `Show help` : libellé du lien d'aide. Défaut : « Pourquoi on vous le demande ? ». */
   helpLabel?: string;
+  /** Aide pilotée de l'extérieur : ouverte ou non. Sans cette propriété, la bulle gère l'ouverture elle-même. */
+  helpOpen?: boolean;
+  onHelpToggle?: (open: boolean) => void;
+  /** Identifiant de l'encart d'aide quand il est affiché ailleurs (`QuestionBlock helpPlacement="aside"`) : la bulle ne montre alors que le lien. */
+  helpPanelId?: string;
   /** Texte de l'aide (Figma `Help = Open`). Sans lui, pas de lien. */
   help?: ReactNode;
   /** Figma : avatar Giva à côté de la question. `false` pour une question sans avatar (essai du 21/12). Défaut : true. */
@@ -32,8 +37,10 @@ export interface QuestionBubbleProps {
  * Question posée par Giva, en bulle avec l'avatar Giva. Figma : page « 💬 Molécules / Question bubble », set 16787:259.
  * Une seule question en état current à la fois.
  */
-export function QuestionBubble({ question, state = 'current', answer, helpLabel = 'Pourquoi on vous le demande ?', help, showAvatar = true, statusSlot, size = 'lg', as: H = 'h2', questionId, className }: QuestionBubbleProps) {
-  const [open, setOpen] = useState(false);
+export function QuestionBubble({ question, state = 'current', answer, helpLabel = 'Pourquoi on vous le demande ?', help, helpOpen, onHelpToggle, helpPanelId, showAvatar = true, statusSlot, size = 'lg', as: H = 'h2', questionId, className }: QuestionBubbleProps) {
+  const [interne, setInterne] = useState(false);
+  const open = helpOpen ?? interne;
+  const setOpen = (o: boolean) => { setInterne(o); onHelpToggle?.(o); };
   const id = useId();
   if (state === 'previous') {
     return (
@@ -55,11 +62,11 @@ export function QuestionBubble({ question, state = 'current', answer, helpLabel 
         <H id={questionId} className={cx(lg ? 'type-h5' : 'type-body-18-semibold', 'm-0 text-text-heading')}>{question}</H>
         {help != null && (
           <>
-            <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="type-body-14-semibold inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-[color:var(--text-link)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)]" style={{ gap: 'var(--space-stack-xs)' }}>
+            <button type="button" aria-expanded={open} aria-controls={helpPanelId ?? id} onClick={() => setOpen(!open)} className="type-body-14-semibold inline-flex cursor-pointer items-center border-0 bg-transparent p-0 text-[color:var(--text-link)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)]" style={{ gap: 'var(--space-stack-xs)' }}>
               <Icon name="help-circle" size={16} />
               {helpLabel}
             </button>
-            {open && <p id={id} className="type-body-14-regular m-0 bg-surface-soft-blue text-text-body" style={{ borderRadius: 'var(--radius-card)', padding: 'var(--space-stack-sm) var(--space-stack-md)' }}>{help}</p>}
+            {open && !helpPanelId && <p id={id} className="type-body-14-regular m-0 bg-surface-soft-blue text-text-body" style={{ borderRadius: 'var(--radius-card)', padding: 'var(--space-stack-sm) var(--space-stack-md)' }}>{help}</p>}
           </>
         )}
       </div>

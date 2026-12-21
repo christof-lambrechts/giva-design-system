@@ -199,7 +199,7 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
 
   const bloc = (
     <div ref={zone} key={q.id}>
-      <QuestionBlock as="h1" showAvatar={false} size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide} helpLabel={q.aideTitre}>{reponse()}</QuestionBlock>
+      <QuestionBlock as="h1" showAvatar={false} size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide} helpLabel={q.aideTitre} helpPlacement="aside">{reponse()}</QuestionBlock>
     </div>
   );
   const fin = (
