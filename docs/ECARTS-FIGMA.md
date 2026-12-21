@@ -26,7 +26,7 @@ Fichier généré par scripts/build-tokens.mjs. Chaque ligne est à corriger dan
 - 18/12 · Progress / Dial en sombre : les points éteints (`surface/accent-blue`) se confondent avec la piste (`surface/soft-blue`).
 - 18/12 · Progress / Bar : la description parle de cinq tons, le set en a trois (Primary, Black, White).
 - 18/12 · Date input : cases de 25 de haut (hauteur non liée à `size/control/height`), codées à la hauteur des contrôles.
-- 18/12 · Illustration : `illustration/ink` sans valeur claire en Dark ; `habitation` non liée aux jetons (noir et #F8F5EF en dur).
+- 18/12 · Illustration : `illustration/ink` sans valeur claire en Dark (corrigé le 21/12 : blanc en Dark, `illustration/paper` en bleu nuit) ; `habitation` non liée aux jetons (noir et #F8F5EF en dur).
 - 18/12 · Corrigé dans Figma : fond blanc des cadres d'import retiré dans essence, remorque, chasse, parc-attraction, identite-recto, monnaie, autre.
 - 18/12 · Insurer icon : `decorative/decorative-2` absent de l'export des variables ; trait en dur (#3D4754) dans « nothing » ; pas de jeton de taille. Contract thumbnail : hauteur 62 sans jeton. Divider type Logo : hauteurs du logo (16, 18, 20) sans jeton.
 - 18/12 · Address chip Invalid en sombre : adresse peu lisible (rouge sur rouge foncé).

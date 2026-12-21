@@ -1793,6 +1793,8 @@
   --surface-tab-ghost-active: var(--color-alpha-white-8);
   --surface-situation-card-add: var(--color-blue-50);
   --border-situation-card-add: var(--color-blue-200);
+  --illustration-ink: var(--color-white);
+  --illustration-paper: var(--color-blue-950);
   --border-thread-card-mail-accent: var(--color-blue-400);
   --surface-thread-card-mail-tint: var(--color-blue-900);
   --text-thread-card-mail-on-tint: var(--color-blue-100);

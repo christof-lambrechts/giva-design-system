@@ -1085,8 +1085,8 @@ space/thread-notice/gap|F|@space/8
 size/message-bubble/max-width|F|560
 size/message-bubble/text-max|F|536
 size/thread-card/max-width|F|640
-illustration/ink|C|@color/neutral/950
-illustration/paper|C|@color/white
+illustration/ink|C|@color/neutral/950|@color/white
+illustration/paper|C|@color/white|@color/blue/950
 surface/list-row/nav/bg|C|@surface/raised
 surface/list-row/nav/bg-hover|C|@surface/subtle
 surface/list-row/nav/bg-active|C|@surface/soft-blue

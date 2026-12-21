@@ -243,7 +243,7 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
       <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
         <HeaderBrand size="sm" compact showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
         <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-stack-lg)', minHeight: 0, overflowY: 'auto', padding: 'var(--space-16) var(--space-20) var(--space-24)' }}>
-          <QuestionIntro layout="stacked" title={introTitre} text={introTexte} {...introAide} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />
+          <QuestionIntro layout="stacked" title={introTitre} text={introTexte} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />
           {/* La première question est déjà là, sous l'introduction : on peut y répondre tout de suite. */}
           <Divider type="label" size="sm" label={<span className="text-text-secondary">{q.groupe}</span>} />
           {bloc}

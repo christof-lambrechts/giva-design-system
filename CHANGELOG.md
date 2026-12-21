@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.23.5 · 21/12/2026
+
+Ce qui change l'apparence
+- Mode sombre : les illustrations passent en trait blanc (`illustration/ink` → blanc, `illustration/paper` → bleu nuit en Dark, corrigé dans Figma puis régénéré).
+- Tunnel mobile : le bandeau d'aide jaune est retiré de l'écran d'introduction (l'aide reste accessible par le bouton du bandeau).
+
 ## v0.23.4 · 21/12/2026
 
 Ce qui change l'apparence
