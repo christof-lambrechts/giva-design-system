@@ -1,6 +1,7 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import { useRef, type HTMLAttributes, type ReactNode } from 'react';
 
 import { cx } from '../../../lib/cx';
+import { useNarrow } from '../../../lib/useNarrow';
 import { Button } from '../../atoms/Button';
 import { Illustration, type IllustrationType } from '../../atoms/Illustration';
 
@@ -22,7 +23,7 @@ export interface ActionBannerProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   onAction?: () => void;
   /** Remplace le bouton par défaut (une seule action par bandeau). */
   action?: ReactNode;
-  /** Figma `Size` : desktop (une ligne, bouton à droite) ou mobile (bouton en largeur pleine dessous). */
+  /** Figma `Size` : desktop (une ligne, bouton à droite) ou mobile (bouton en largeur pleine dessous). Passe d'office en mobile quand la colonne est étroite. */
   size?: 'desktop' | 'mobile';
 }
 
@@ -31,7 +32,10 @@ export interface ActionBannerProps extends Omit<HTMLAttributes<HTMLDivElement>, 
  * Figma : page « 🎯 Organismes / Action banner », set 17488:153.
  */
 export function ActionBanner({ title, keyword, showKeyword, showMascot = true, mascot = 'mascotte-point-haut', showHalo = true, actionLabel, onAction, action, size = 'desktop', className, ...rest }: ActionBannerProps) {
-  const mobile = size === 'mobile';
+  const ref = useRef<HTMLDivElement>(null);
+  // Colonne étroite (sous size/savings-hero/max/md) : le bandeau passe d'office en disposition mobile.
+  const narrow = useNarrow(ref, '--size-savings-hero-max-md');
+  const mobile = size === 'mobile' || narrow;
   const withKeyword = (showKeyword ?? true) && !!keyword;
   const button = action ?? <Button type="black" size="sm" iconChip fullWidth={mobile} onClick={onAction}>{actionLabel}</Button>;
   const phrase = (
@@ -44,7 +48,7 @@ export function ActionBanner({ title, keyword, showKeyword, showMascot = true, m
   );
   const mascotte = showMascot && <Illustration type={mascot} className="shrink-0" />;
   return (
-    <div className={cx('relative w-full font-[family-name:var(--font-family-body)]', className)} {...rest}>
+    <div ref={ref} className={cx('relative w-full font-[family-name:var(--font-family-body)]', className)} {...rest}>
       {showHalo && <span aria-hidden className="pointer-events-none absolute bottom-0 left-[20%] h-[var(--space-40)] w-[60%] translate-y-1/2 rounded-full bg-[color:var(--surface-action-banner-halo)] opacity-60 blur-[var(--space-24)]" />}
       <div
         className={cx('relative box-border flex bg-[color:var(--surface-action-banner-bg)] shadow-ds-md', mobile ? 'flex-col' : 'items-center')}

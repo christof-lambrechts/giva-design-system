@@ -19,3 +19,7 @@ La section porte un nom lisible (« Économies estimées : ~720 € /an »), la 
 
 ## Ce qui reste ouvert
 En sombre : le dégradé reste clair et l'illustration disparaît dans l'encart (jeton `illustration/ink` sans valeur Dark). Le grain du remplissage de la jauge n'est pas repris.
+
+## Mise à jour v0.12.0
+
+- L'illustration se masque d'office quand l'encart est trop étroit (sous `size/contract-gauge/dim/lg`), pour ne pas chevaucher le montant.

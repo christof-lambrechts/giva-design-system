@@ -16,3 +16,7 @@ Desktop : une ligne, bouton à droite. Mobile : mascotte et phrase, puis le bout
 
 ## Ce qui reste ouvert
 En sombre : la mascotte et le bouton noir se voient mal sur la carte (jetons sans valeur Dark adaptée). Le flou et l'opacité du halo sont réglés à l'œil, sans jeton.
+
+## Mise à jour v0.12.0
+
+- Le bandeau passe d'office en disposition mobile quand sa colonne est plus étroite que `size/savings-hero/max/md` (560).

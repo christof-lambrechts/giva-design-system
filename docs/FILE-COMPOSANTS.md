@@ -46,17 +46,20 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.10.0] Mobile screen · 17373:1120
 - [En cours v0.11.0] Savings hero · 17488:80
 - [En cours v0.11.0] Action banner · 17488:153
+- [En cours v0.12.0] Milestone · 16466:1300
+- [En cours v0.12.0] Milestone list · 128:351
+- [En cours v0.12.0] Help card · 16452:176 · écart en sombre
 
 ## Prototypes (Storybook, rubrique « Prototypes »)
 Objectif de Christof (18/12) : tester les composants sur des maquettes réelles. Écrans cliquables, données fictives.
 - 1 · Connexion
 - 2 · Mes contrats (ordinateur) : menu rétractable, détail en 3e colonne
 - 3 · Mes contrats et dépôt d'un contrat (mobile)
-- 4 · Accueil (ordinateur) et 5 · Accueil (mobile) : Savings hero et Action banner (v0.11.0) ; restent Milestone list et Help card
+- 4 · Accueil (ordinateur) et 5 · Accueil (mobile) : Savings hero, Action banner, Milestone list, Help card (v0.12.0)
 - À venir : Ma situation (Situation card, Drawer), saisie de contrat (Journey), parcours Zilo
 
 ## Ensuite (ordre proposé)
 - Atomes restants : Empty illustration (style en attente de validation), Divider type Logo (hauteurs sans jeton)
 - Molécules (ordre proposé) : Callout, Card, List row, Option, Option group, Option card, Segmented control, Tab, Recipient field, Message bubble, Thread card, Situation card, Input group, Detail list, puis les autres
-- Organismes : Tab bar, Top bar, Drawer, Dialog, Milestone list, Help card, Action card, Contract card, Header / Brand, Journey action bar
+- Organismes : Tab bar, Top bar, Drawer, Dialog, Action card, Contract card, Header / Brand, Journey action bar
 - Gabarits : Journey screen template, Mobile screen

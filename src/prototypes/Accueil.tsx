@@ -2,7 +2,9 @@ import { useState } from 'react';
 
 import { IconButton } from '../components/atoms/IconButton';
 import { SpaceSwitcher } from '../components/molecules/SpaceSwitcher';
+import { HelpCard } from '../components/molecules/HelpCard';
 import { ActionBanner } from '../components/organisms/ActionBanner';
+import { MilestoneList, type MilestoneListStep } from '../components/organisms/MilestoneList';
 import { BottomNav, type BottomNavItem } from '../components/organisms/BottomNav';
 import { SavingsHero } from '../components/organisms/SavingsHero';
 import { SideMenu, type SideMenuItem } from '../components/organisms/SideMenu';
@@ -17,6 +19,20 @@ const MENU: SideMenuItem[] = [
 ];
 const NAV: BottomNavItem[] = MENU.map(({ id, label, icon, activeIcon }) => ({ id, label, icon, activeIcon }));
 const MONTANTS = ['~0 €', '~120 €', '~240 €', '~360 €', '~480 €', '~600 €', '~720 €'];
+
+const etapes = (n: number, ajouter: () => void): MilestoneListStep[] => {
+  const fini = n >= 6;
+  return [
+    { id: 'foyer', state: 'done', title: 'Mon foyer', meta: 'Terminé', linkLabel: 'Modifier mes informations' },
+    fini
+      ? { id: 'contrats', state: 'done', title: 'Compléter mes contrats', meta: 'Terminé' }
+      : { id: 'contrats', state: 'current', number: 2, title: 'Compléter mes contrats', meta: `${6 - n} à ajouter`, actionLabel: 'Ajouter un contrat', onAction: ajouter },
+    fini
+      ? { id: 'donnees', state: 'current', number: 3, title: 'Vérifier mes données', meta: '10 min', description: 'Relisez les informations reprises de vos contrats.' }
+      : { id: 'donnees', state: 'upcoming', number: 3, title: 'Vérifier mes données', meta: '10 min', description: 'Relisez les informations reprises de vos contrats.' }
+  ];
+};
+const GIVA: MilestoneListStep[] = [{ id: 'compare', state: 'giva', title: 'Giva compare et négocie', meta: '5 jours ouvrés', note: 'Rien à faire de votre côté, Giva s\u2019en occupe.' }];
 
 /** Prototype de l'accueil : le bouton du bandeau simule l'ajout d'un contrat (données fictives). */
 export function Accueil({ mobile = false }: { mobile?: boolean }) {
@@ -35,15 +51,16 @@ export function Accueil({ mobile = false }: { mobile?: boolean }) {
         : <ActionBanner size={size} title="Préparez et ajoutez" keyword="vos contrats" actionLabel="Compléter mes contrats" onAction={() => setN(n + 1)} />}
     </div>
   );
+  const parcours = <MilestoneList size={size} density={mobile ? 'detailed' : 'compact'} counter={done ? '2 sur 4' : '1 sur 4'} subtitle={done ? 'Il vous reste 1 étape.' : 'Il vous reste 2 étapes.'} progress={Math.round(25 + (n / 6) * 25)} steps={etapes(n, () => setN(n + 1))} givaSteps={GIVA} />;
   if (mobile) {
     return (
       <MobileScreen style={{ height: '100%' }} header={<SpaceSwitcher size="sm" name="Claire" />} action={<IconButton type="secondary" icon="help-circle" label="Aide" />} bottomNav={<BottomNav items={NAV} activeId="accueil" />}>
-        {contenu}
+        <div style={{ display: 'grid', gap: 'var(--space-stack-lg)' }}>{contenu}{parcours}<HelpCard size="md" /></div>
       </MobileScreen>
     );
   }
   return (
-    <AppLayout style={{ height: '100vh' }} menu={<SideMenu items={MENU} activeId="accueil" header={(k) => <SpaceSwitcher name="Claire" compact={k} />} />}>
+    <AppLayout style={{ height: '100vh' }} asideWidth={360} aside={<>{parcours}<HelpCard /></>} menu={<SideMenu items={MENU} activeId="accueil" header={(k) => <SpaceSwitcher name="Claire" compact={k} />} />}>
       <AppSurface fill><div style={{ margin: '0 auto', maxWidth: 'var(--size-savings-hero-max-lg)' }}>{contenu}</div></AppSurface>
     </AppLayout>
   );

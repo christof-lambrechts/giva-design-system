@@ -1,5 +1,19 @@
 # Journal des versions
 
+## v0.12.0 · 21/12/2026
+
+Nouveaux composants (en cours, Figma ❌)
+- Milestone : une étape du parcours (faite, en cours, à venir, prise en charge par Giva).
+- Milestone list : la liste des étapes, Plain ou Outline, détaillée ou compacte, desktop et mobile.
+- Help card : la carte d'aide, avec la photo exportée de Figma.
+
+Ce qui change l'apparence
+- Savings hero : l'illustration se masque quand l'encart est trop étroit.
+- Action banner : passe en disposition mobile quand sa colonne est étroite.
+
+Prototypes
+- Accueil (ordinateur et mobile) : parcours et carte d'aide ajoutés ; « Ajouter un contrat » fait avancer la jauge, le montant et les étapes.
+
 ## v0.11.2 · 21/12/2026
 
 Ce qui change l'apparence

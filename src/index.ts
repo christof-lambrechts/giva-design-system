@@ -40,4 +40,7 @@ export * from './components/organisms/ContractCard';
 export * from './components/organisms/BottomNav';
 export * from './components/organisms/SavingsHero';
 export * from './components/organisms/ActionBanner';
+export * from './components/organisms/MilestoneList';
+export * from './components/molecules/Milestone';
+export * from './components/molecules/HelpCard';
 export * from './components/templates/MobileScreen';
