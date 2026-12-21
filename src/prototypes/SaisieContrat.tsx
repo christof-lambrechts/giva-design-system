@@ -244,7 +244,7 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
         <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-stack-lg)', justifyContent: 'center', minHeight: 0, overflowY: 'auto', padding: 'var(--space-24) var(--space-20)' }}>
           <QuestionIntro as="h1" layout="stacked" title={introTitre} text={introTexte} {...introAide} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />
         </div>
-        <JourneyActionBar size="sm" fullWidth continueLabel="Commencer" onContinue={() => setCommence(true)} />
+        <JourneyActionBar size="sm" buttonSize="md" fullWidth continueLabel="Commencer" onContinue={() => setCommence(true)} />
         {modale}
       </div>
     );
@@ -264,7 +264,7 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
             )}
           </QuestionTransition>
         </div>
-        {!fini && <JourneyActionBar size="sm" progress={progress} questionsLabel={`${repondues} / ${QUESTIONS.length}`} onQuestions={() => setSommaire(true)} continueDisabled={!ok} onContinue={suivant} />}
+        {!fini && <JourneyActionBar size="sm" buttonSize="md" progress={progress} questionsLabel={`${repondues} / ${QUESTIONS.length}`} onQuestions={() => setSommaire(true)} continueDisabled={!ok} onContinue={suivant} />}
         {sommaire && <Drawer contained size="mobile" title="Vos réponses" onClose={() => setSommaire(false)}>{resume}</Drawer>}
         {modale}
       </div>

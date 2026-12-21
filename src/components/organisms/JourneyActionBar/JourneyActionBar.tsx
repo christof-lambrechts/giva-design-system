@@ -26,13 +26,15 @@ export interface JourneyActionBarProps {
   placement?: 'footer' | 'inline';
   /** Figma `Size` : sm (mobile) · md · lg (desktop). Défaut : lg. */
   size?: 'sm' | 'md' | 'lg';
+  /** Taille des boutons, si elle doit différer de celle de la barre. Sur mobile (`size="sm"`), préférer md : 48 de haut, plus facile au doigt. Défaut : celle de `size`. */
+  buttonSize?: 'sm' | 'md' | 'lg';
   className?: string;
 }
 
 /** Actions d'un écran de parcours : progression, retour ou sommaire, poursuite. Figma : page « 🧭 Organismes / Journey action bar », set 311:63. */
-export function JourneyActionBar({ continueLabel = 'Continuer', onContinue, continueDisabled = false, onBack, backLabel = 'Retour', questionsLabel, onQuestions, progress, fullWidth = false, secondary, placement = 'footer', size = 'lg', className }: JourneyActionBarProps) {
+export function JourneyActionBar({ continueLabel = 'Continuer', onContinue, continueDisabled = false, onBack, backLabel = 'Retour', questionsLabel, onQuestions, progress, fullWidth = false, secondary, placement = 'footer', size = 'lg', className, buttonSize }: JourneyActionBarProps) {
   const footer = placement === 'footer';
-  const b = size === 'sm' ? 'sm' : size === 'md' ? 'md' : 'lg';
+  const b = buttonSize ?? (size === 'sm' ? 'sm' : size === 'md' ? 'md' : 'lg');
   return (
     <div className={cx('box-border flex w-full shrink-0 flex-col font-[family-name:var(--font-family-body)]', footer && 'bg-surface-raised', className)} style={{ gap: footer ? `var(--space-journey-bar-gap-${size})` : undefined, paddingBottom: footer ? `var(--space-journey-bar-pad-y-${size})` : undefined }}>
       {footer && progress != null && <ProgressBar value={progress} size="sm" label="Avancement du parcours" />}

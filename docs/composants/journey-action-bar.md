@@ -20,3 +20,7 @@ Continuer reste visible et désactivé tant qu'il n'y a pas de réponse.
 ## Mise à jour v0.17.0
 
 - `fullWidth` : Continuer sur toute la largeur (écran d'introduction mobile, « Commencer »). Seul dans un pied, le bouton est sinon calé à droite.
+
+## Mise à jour v0.23.3
+
+- `buttonSize` : taille des boutons indépendante de celle de la barre. Sur mobile, employer md (48 de haut) : le Sm de Figma (40) est petit au doigt pour l'action principale. Écart à reporter dans Figma.

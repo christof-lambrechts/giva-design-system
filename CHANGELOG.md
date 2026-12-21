@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.23.3 · 21/12/2026
+
+Ce qui change l'apparence
+- Journey action bar : `buttonSize`. Dans le tunnel mobile, « Commencer », « Continuer » et le bouton du sommaire passent de Sm (40) à Md (48).
+
 ## v0.23.2 · 21/12/2026
 
 Ce qui change l'apparence
