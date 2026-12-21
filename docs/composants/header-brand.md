@@ -49,3 +49,7 @@ Bandeau de marque des parcours : logo, retour vers la liste, action d'aide.
 ## Mise à jour v0.19.1 · bandeau flottant
 
 - `floating` : fond `surface/raised`, `radius/surface`, contour `border/subtle`, pas d'ombre ; marge intérieure 28 (`space/stack/md` + `space/stack/sm`) pour que son contenu tombe à l'aplomb du contenu d'un bloc placé dessous. La marge autour du bandeau est portée par l'écran. Essai du 21/12, absent de Figma.
+
+## Mise à jour v0.19.3
+
+- `floating` : marge intérieure 16 (`space/stack/md`). Avec un bouton retour Sm (marge 12), la flèche tombe à 28 du bord du bloc, à l'aplomb du contenu d'un bloc de sommaire placé dessous.

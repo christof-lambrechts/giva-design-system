@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.19.3 · 21/12/2026
+
+Ce qui change l'apparence
+- Header / Brand `floating` : marge intérieure réduite de 28 à 16. Dans le tunnel, c'est la flèche du bouton retour (et non le bord du bouton) qui s'aligne sur le titre du bloc d'état.
+- Tunnel mobile : « Être rappelé » en icône seule.
+
 ## v0.19.2 · 21/12/2026
 
 Ce qui change l'apparence
