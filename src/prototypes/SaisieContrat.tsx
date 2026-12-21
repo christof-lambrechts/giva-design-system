@@ -161,7 +161,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   const introTitre = `Renseignons votre contrat ${contrat.type}`;
   const introTexte = 'Répondez à quelques questions sur votre contrat. Vous l\u2019avez sous la main ? Déposez-le, Giva remplit les réponses pour vous.';
   const introAide = { helpText: 'Une question ? L\u2019équipe Giva vous aide à remplir votre contrat.', helpActionLabel: 'Être rappelé' };
-  const rappel = <Button type="secondary" size="sm" leadingIcon="customer-support">{mobile ? 'Être rappelé' : 'Je veux être rappelé'}</Button>;
+  const rappel = <Button type="ghost" size="sm" leadingIcon="customer-support" style={{ background: 'var(--gradient-jaune)', color: 'var(--color-blue-950)' }}>{mobile ? 'Être rappelé' : 'Je veux être rappelé'}</Button>;
   const precedente = index > 0 && !fini ? QUESTIONS[index - 1] : null;
 
   if (mobile && !commence) {
@@ -199,8 +199,10 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   }
   return (
     <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100vh', minHeight: 720 }}>
-      <HeaderBrand size="lg" compact showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" backText="Mes contrats" action={rappel} />
-      <div style={{ display: 'flex', flex: 1, gap: 'var(--space-40)', minHeight: 0, padding: 'var(--space-40) var(--space-header-lg-pad-x)' }}>
+      <div style={{ flexShrink: 0, padding: 'var(--space-stack-md) var(--space-header-lg-pad-x) 0', position: 'relative', zIndex: 2 }}>
+        <HeaderBrand size="lg" compact floating showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" backText="Mes contrats" action={rappel} />
+      </div>
+      <div style={{ display: 'flex', flex: 1, gap: 'var(--space-40)', minHeight: 0, padding: 'var(--space-stack-md) var(--space-header-lg-pad-x) var(--space-40)' }}>
         <div style={{ flexShrink: 0, width: 328 }}>{resume}</div>
         <main style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-48)', minWidth: 0, overflowY: 'auto' }}>
           <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-stack-lg)', maxWidth: 760 }}>

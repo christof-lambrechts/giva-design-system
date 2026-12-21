@@ -1,5 +1,15 @@
 # Journal des versions
 
+## v0.19.2 · 21/12/2026
+
+Ce qui change l'apparence
+- Tunnel : « Je veux être rappelé » sur le dégradé jaune, comme le bandeau d'aide (essai dans le prototype, pas encore un type de bouton).
+
+## v0.19.1 · 21/12/2026
+
+Ce qui change l'apparence
+- Header / Brand : `floating`, le bandeau dans un bloc blanc arrondi, sans ombre (essai). Dans le tunnel sur ordinateur, « Mes contrats » s'aligne sur le titre du bloc d'état des questions.
+
 ## v0.19.0 · 21/12/2026
 
 Nouveau

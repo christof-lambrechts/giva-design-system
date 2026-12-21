@@ -45,3 +45,7 @@ Bandeau de marque des parcours : logo, retour vers la liste, action d'aide.
 - Comportement : le bloc ouvre une liste sous lui (4 d'écart), le contrat en cours est coché ; clic dehors ou Échap referme ; flèches haut et bas pour parcourir ; le focus revient sur le bloc.
 - Jetons : `radius/card`, `radius/dropdown/item`, `space/dropdown/md/*`, `surface/raised`, `surface/soft-blue`, `action/veil/bg`, `Shadow/MD`, largeur minimale `size/tooltip/width/md`.
 - Reste ouvert : pas de composant Dropdown menu codé, la liste est propre à ce bloc ; à dessiner dans Figma si l'essai est gardé.
+
+## Mise à jour v0.19.1 · bandeau flottant
+
+- `floating` : fond `surface/raised`, `radius/surface`, contour `border/subtle`, pas d'ombre ; marge intérieure 28 (`space/stack/md` + `space/stack/sm`) pour que son contenu tombe à l'aplomb du contenu d'un bloc placé dessous. La marge autour du bandeau est portée par l'écran. Essai du 21/12, absent de Figma.
