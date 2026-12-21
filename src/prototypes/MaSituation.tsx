@@ -71,7 +71,7 @@ export function MaSituation({ mobile = false }: { mobile?: boolean }) {
       onClose={() => ouvrir(null)}
       footer={<><Button type="secondary" size={mobile ? 'sm' : 'md'}>{fiche.type === 'person' ? 'Retirer du foyer' : 'Retirer'}</Button><Button size={mobile ? 'sm' : 'md'}>Modifier la fiche</Button></>}
     >
-      <DrawerSection title="Informations"><DetailList items={fiche.infos} /></DrawerSection>
+      <DrawerSection title="Informations"><DetailList layout="inline" divided items={fiche.infos} /></DrawerSection>
       <DrawerSection title={`Contrats rattachés · ${fiche.contrats.length}`}>
         {fiche.contrats.length === 0
           ? <p className="type-body-14-regular" style={{ color: 'var(--text-secondary)', margin: 0 }}>Aucun contrat n'est encore rattaché à cette fiche.</p>

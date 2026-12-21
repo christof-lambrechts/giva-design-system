@@ -11,7 +11,7 @@ import { Drawer, DrawerSection } from './Drawer';
 const INFOS = [{ label: 'Lien avec vous', value: 'Conjointe' }, { label: 'Date de naissance', value: '12 mars 1988' }, { label: 'E-mail', value: 'claire.lefevre@email.fr' }];
 const corps = (
   <>
-    <DrawerSection title="Informations"><DetailList items={INFOS} /></DrawerSection>
+    <DrawerSection title="Informations"><DetailList layout="inline" divided items={INFOS} /></DrawerSection>
     <DrawerSection title="Contrats rattachés · 1"><ContractCardCompact title="Complémentaire santé" subtitle="Santé · MMA" state="complete" saving="≈ 120 €/an" visual={<InsurerIcon type="mma" />} /></DrawerSection>
   </>
 );

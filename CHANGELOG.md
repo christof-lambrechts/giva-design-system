@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.16.2 · 21/12/2026
+
+Ce qui change l'apparence
+- Detail list : `divided`, un filet entre les lignes. Avec `layout="inline"`, le libellé est à gauche et la valeur à droite sur la même ligne, comme dans les réglages d'un téléphone. Employé dans le Drawer de « Ma situation ».
+
 ## v0.16.1 · 21/12/2026
 
 Ce qui change l'apparence

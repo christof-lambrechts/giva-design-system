@@ -256,6 +256,7 @@ const ecarts = [
   '- 21/12 · Tunnel de questions : « À vérifier » du sommaire en `color/orange/500` sans jeton sémantique ; fond de l\'aide ouverte de la Question bubble non relevé ; pas de survol dessiné pour Option.',
   '- 21/12 · Retours de Christof à reporter dans Figma : Milestone, bouton d\'action en Md (Figma : Lg) ; Action banner, mascotte à 80 (Figma : 64), mot clé en Phudu 600 (Figma : Heading/H4 en 700), bouton calé en bas (Figma : centré).',
   '- 21/12 · Tunnel, retours de Christof à reporter dans Figma : bandeau sans logo avec avatar de l\'assureur et type de contrat (Header / Brand n\'a pas cette option) ; transition entre questions sans jeton de durée ni de distance.',
+  '- 21/12 · Detail list : version en ligne avec filets entre les lignes (codée, `divided`), absente de Figma. Header / Brand : retour avec libellé (« Mes contrats »), absent de Figma.',
   '- 18/12 · Gradient/Journey en sombre : l\'arrêt bas (`brand/primary/100`) reste clair en Dark (vu sur la colonne de connexion).',
   '',
 ].join('\n');

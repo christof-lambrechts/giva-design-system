@@ -45,11 +45,11 @@ export const Etats: Story = {
           <SituationCard size="lg" name="Claire Lefèvre" role="Vous" details={naissance} contractsLabel="2 contrats rattachés" />
         </div>
       </Section>
-      <Section title="Detail list : Stacked et Inline, Sm et Md">
+      <Section title="Detail list : Stacked Sm, Stacked Md, Inline avec filets">
         <div style={grid}>
           <DetailList size="sm" items={[{ label: 'SIRET', value: '812 345 678 00019' }, { label: 'Code APE', value: '6201Z' }]} />
           <DetailList items={[{ label: 'SIRET', value: '812 345 678 00019' }, { label: 'Code APE', value: '6201Z' }]} />
-          <DetailList layout="inline" items={[{ label: 'SIRET', value: '812 345 678 00019' }, { label: 'Code APE', value: '6201Z' }]} />
+          <DetailList layout="inline" divided items={[{ label: 'SIRET', value: '812 345 678 00019' }, { label: 'Code APE', value: '6201Z' }, { label: 'Adresse', value: '12 rue de la Loge, 34000 Montpellier' }]} />
         </div>
       </Section>
     </Page>

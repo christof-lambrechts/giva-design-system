@@ -16,3 +16,7 @@ Rendu en liste de définitions (`dl`), lue « libellé, valeur ».
 
 ## Ce qui reste ouvert
 Rien.
+
+## Mise à jour v0.16.2
+
+- `divided` : filet (`border/subtle`) entre les lignes, marge verticale de 12. Avec `layout="inline"`, libellé à gauche en `text/secondary`, valeur à droite en Medium, sur la même ligne ; une valeur longue passe à la ligne, alignée à droite. Demande de Christof pour le détail d'une fiche (« ça flotte »). À reporter dans Figma : le Detail list Inline n'a pas de filets.
