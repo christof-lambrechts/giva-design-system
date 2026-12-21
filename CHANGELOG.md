@@ -1,5 +1,16 @@
 # Journal des versions
 
+## v0.18.0 · 21/12/2026
+
+Tunnel de questions (prototypes 8 et 9)
+- Introduction refaite : bloc blanc avec ombre, illustration sur une tuile, titre, repères (« 8 questions », « Environ 3 min ») et bouton de dépôt. Plus de pointillé.
+- Rail : fond du bloc allégé (3 %), traits plus contrastés, bloc à la largeur des traits au repos (les traits s'allongent hors du bloc au survol).
+- Bandeau moins haut (56 au lieu de 108 sur ordinateur).
+- Un filet entre la question précédente et la question en cours, et moins d'écart entre les deux.
+
+Composants
+- Question intro (nouveau, à l'essai). Header / Brand : `compact`.
+
 ## v0.17.1 · 21/12/2026
 
 Tunnel de questions (prototypes 8 et 9)

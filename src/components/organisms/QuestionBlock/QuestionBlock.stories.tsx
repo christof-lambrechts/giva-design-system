@@ -6,6 +6,7 @@ import { Button } from '../../atoms/Button';
 import { Input } from '../../atoms/Input';
 import { DepositCard } from '../../molecules/DepositCard';
 import { Option } from '../../molecules/Option';
+import { QuestionIntro } from '../../molecules/QuestionIntro';
 import { QuestionRail } from '../../molecules/QuestionRail';
 import { QuestionBubble } from '../../molecules/QuestionBubble';
 import { SaveStatus } from '../../molecules/SaveStatus';
@@ -58,6 +59,12 @@ export const Etats: Story = {
         </div>
       </Section>
       <Section title="Question summary"><div style={{ height: 560, width: 328 }}><Sommaire /></div></Section>
+      <Section title="Question intro : en ligne (ordinateur) et empilée (mobile)">
+        <div style={{ alignItems: 'start', background: 'var(--surface-app)', borderRadius: 16, display: 'flex', flexWrap: 'wrap', gap: 24, padding: 24 }}>
+          <div style={{ width: 760 }}><QuestionIntro title="Renseignons votre contrat auto" text="Répondez à quelques questions sur votre contrat. Vous l’avez sous la main ? Déposez-le, Giva remplit les réponses pour vous." facts={['8 questions', 'Environ 3 min']} actionLabel="Déposer mon contrat" /></div>
+          <div style={{ width: 350 }}><QuestionIntro layout="stacked" title="Renseignons votre contrat auto" text="Répondez à quelques questions sur votre contrat. Vous l’avez sous la main ? Déposez-le, Giva remplit les réponses pour vous." facts={['8 questions', 'Environ 3 min']} actionLabel="Déposer mon contrat" /></div>
+        </div>
+      </Section>
       <Section title="Deposit card et Question rail" hint="Survolez les traits du rail : effet de loupe et aperçu de la question.">
         <div style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 48 }}>
           <div style={{ width: 294 }}><DepositCard insurer="axa" text="Déposez votre contrat AXA, nous préremplissons jusqu’à 29 réponses." /></div>

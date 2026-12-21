@@ -1,0 +1,50 @@
+import type { ReactNode } from 'react';
+
+import { cx } from '../../../lib/cx';
+import { Button } from '../../atoms/Button';
+import { Illustration, type IllustrationType } from '../../atoms/Illustration';
+import { Marker } from '../../atoms/Marker';
+
+export interface QuestionIntroProps {
+  /** Titre de l'introduction (« Renseignons votre contrat auto »). */
+  title: string;
+  /** Une ou deux phrases : ce qu'on va faire, et le raccourci possible. */
+  text: ReactNode;
+  /** Repères courts sous le titre (« 8 questions », « Environ 3 min »). */
+  facts?: string[];
+  /** Illustration de marque. Défaut : contrat. */
+  illustration?: IllustrationType;
+  /** Action secondaire : déposer le contrat pour aller plus vite. */
+  actionLabel?: string;
+  onAction?: () => void;
+  /** inline : bloc compact au-dessus de la première question (ordinateur). stacked : écran d'introduction (mobile). Défaut : inline. */
+  layout?: 'inline' | 'stacked';
+  /** Niveau du titre. Défaut : h2. */
+  as?: 'h1' | 'h2';
+  className?: string;
+}
+
+/**
+ * Introduction d'un parcours de saisie : ce qu'on va demander, combien de temps, et le raccourci du dépôt de contrat.
+ * Pas de composant Figma : essai du 21/12, monté avec Illustration, Marker et Button.
+ */
+export function QuestionIntro({ title, text, facts = [], illustration = 'contrat', actionLabel, onAction, layout = 'inline', as: H = 'h2', className }: QuestionIntroProps) {
+  const stacked = layout === 'stacked';
+  const tuile = (
+    <span aria-hidden className="inline-flex shrink-0 items-center justify-center bg-surface-soft-blue" style={{ borderRadius: 'var(--radius-card)', height: stacked ? 'var(--space-96)' : 'var(--space-80)', width: stacked ? 'var(--space-96)' : 'var(--space-80)' }}>
+      <Illustration type={illustration} size={stacked ? 'var(--space-72)' : 'var(--space-56)'} />
+    </span>
+  );
+  const bouton = actionLabel && <Button type="secondary" size={stacked ? 'md' : 'sm'} leadingIcon="upload" fullWidth={stacked} onClick={onAction}>{actionLabel}</Button>;
+  return (
+    <section className={cx('box-border flex w-full bg-surface-raised font-[family-name:var(--font-family-body)] shadow-ds-sm', stacked ? 'flex-col items-start' : 'items-center', className)} style={{ borderRadius: 'var(--radius-surface)', gap: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)', padding: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)' }}>
+      {tuile}
+      <div className="flex min-w-0 flex-1 flex-col items-start" style={{ gap: 'var(--space-stack-xs)' }}>
+        <H className={cx(stacked ? 'type-h4' : 'type-h6', 'm-0 text-text-heading')}>{title}</H>
+        <p className={cx(stacked ? 'type-body-16-regular' : 'type-body-14-regular', 'm-0 text-text-secondary')}>{text}</p>
+        {facts.length > 0 && <div className="flex flex-wrap" style={{ gap: 'var(--space-stack-xs)', paddingTop: 'var(--space-4)' }}>{facts.map((f) => <Marker key={f} size="sm" tone="blue" showDot={false}>{f}</Marker>)}</div>}
+      </div>
+      {bouton && <div className={cx(stacked ? 'w-full' : 'shrink-0')}>{bouton}</div>}
+    </section>
+  );
+}

@@ -10,6 +10,7 @@ import { Textarea } from '../components/atoms/Textarea';
 import { InsurerIcon } from '../components/atoms/InsurerIcon';
 import { DepositCard } from '../components/molecules/DepositCard';
 import { Option } from '../components/molecules/Option';
+import { QuestionIntro } from '../components/molecules/QuestionIntro';
 import { QuestionRail } from '../components/molecules/QuestionRail';
 import { QuestionTransition } from '../components/molecules/QuestionTransition';
 import { UploadZone } from '../components/molecules/UploadZone';
@@ -147,21 +148,17 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
     </Drawer>
   );
   const introTitre = 'Renseignons votre contrat auto';
-  const introTexte = `${QUESTIONS.length} questions, environ 3 minutes. Vous avez le contrat sous la main ? Déposez-le, Giva remplit les réponses pour vous.`;
+  const introTexte = 'Répondez à quelques questions sur votre contrat. Vous l\u2019avez sous la main ? Déposez-le, Giva remplit les réponses pour vous.';
+  const introFaits = [`${QUESTIONS.length} questions`, 'Environ 3 min', 'Enregistré au fur et à mesure'];
   const rappel = <Button type="secondary" size="sm" leadingIcon="customer-support">{mobile ? 'Être rappelé' : 'Je veux être rappelé'}</Button>;
   const precedente = index > 0 && !fini ? QUESTIONS[index - 1] : null;
 
   if (mobile && !commence) {
     return (
       <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
-        <HeaderBrand size="sm" showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
+        <HeaderBrand size="sm" compact showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
         <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-stack-lg)', justifyContent: 'center', minHeight: 0, overflowY: 'auto', padding: 'var(--space-24) var(--space-20)' }}>
-          <Illustration type="contrat" size={96} />
-          <div>
-            <h1 className="type-h4" style={{ color: 'var(--text-heading)', margin: 0 }}>{introTitre}</h1>
-            <p className="type-body-16-regular" style={{ color: 'var(--text-secondary)', margin: 'var(--space-8) 0 0' }}>{introTexte}</p>
-          </div>
-          <Button type="secondary" size="md" leadingIcon="upload" fullWidth onClick={() => setDepot(true)}>Déposer mon contrat</Button>
+          <QuestionIntro as="h1" layout="stacked" title={introTitre} text={introTexte} facts={introFaits} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />
         </div>
         <JourneyActionBar size="sm" fullWidth continueLabel="Commencer" onContinue={() => setCommence(true)} />
         {modale}
@@ -171,7 +168,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   if (mobile) {
     return (
       <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
-        <HeaderBrand size="sm" showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
+        <HeaderBrand size="sm" compact showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
         <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-16)', minHeight: 0, overflowY: 'auto', padding: 'var(--space-20) var(--space-20) var(--space-24)' }}>
           <QuestionTransition id={fini ? 'fin' : q.id} direction={sens}>
             {fini ? fin : (
@@ -191,11 +188,11 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   }
   return (
     <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100vh', minHeight: 720 }}>
-      <HeaderBrand size="lg" showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" backText="Mes contrats" action={rappel} />
+      <HeaderBrand size="lg" compact showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" backText="Mes contrats" action={rappel} />
       <div style={{ display: 'flex', flex: 1, gap: 'var(--space-40)', minHeight: 0, padding: 'var(--space-40) var(--space-56)' }}>
         <div style={{ flexShrink: 0, width: 328 }}>{resume}</div>
         <main style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-48)', minWidth: 0, overflowY: 'auto' }}>
-          <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-48)', maxWidth: 760 }}>
+          <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-stack-lg)', maxWidth: 760 }}>
             {precedente && (
               <div style={{ alignItems: 'center', display: 'flex', gap: 'var(--space-16)', justifyContent: 'space-between' }}>
                 <QuestionBubble state="previous" statusSlot={<QuestionStatusDot status={aVerifier.includes(precedente.id) ? 'to-check' : rempli(precedente, reponses[precedente.id]) ? 'answered' : inconnues.includes(precedente.id) ? 'unknown' : 'empty'} />} question={precedente.question} answer={lisible(precedente, reponses[precedente.id]) || (inconnues.includes(precedente.id) ? 'Je ne sais pas' : 'Pas encore répondu')} />
@@ -205,8 +202,8 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
             <QuestionTransition id={fini ? 'fin' : q.id} direction={sens}>
             {fini ? fin : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack-xl)' }}>
-                {index === 0 && !depose && <DepositCard layout="inline" illustration="contrat" title={introTitre} text={introTexte} actionType="secondary" onDeposit={() => setDepot(true)} />}
-                {dansGroupe.indexOf(q) === 0 && <Divider type="label" size="sm" label={q.groupe} />}
+                {index === 0 && !depose && <QuestionIntro title={introTitre} text={introTexte} facts={introFaits} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />}
+                {dansGroupe.indexOf(q) === 0 ? <Divider type="label" size="sm" label={q.groupe} /> : precedente && <Divider />}
                 {bloc}
                 <div style={{ display: 'flex', gap: 'var(--space-stack-sm)' }}>
                   <div style={{ flex: 1, minWidth: 0 }}><JourneyActionBar placement="inline" secondary={<Button type="secondary" size="lg" onClick={passer}>Je ne sais pas, passer</Button>} continueDisabled={!ok} onContinue={suivant} /></div>

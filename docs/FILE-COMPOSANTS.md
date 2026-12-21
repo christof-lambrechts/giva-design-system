@@ -65,6 +65,7 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.16.0] Deposit card · 16837:18544
 - [En cours v0.16.0] Question rail · 17098:32027
 - [En cours v0.16.0] Question transition · pas dans Figma, comportement
+- [Essai v0.18.0] Question intro · pas dans Figma
 - [En cours v0.15.0] Formats de saisie (FormattedInput) · comportement ajouté sur Input 56:402, rien à dessiner
 
 ## Prototypes (Storybook, rubrique « Prototypes »)

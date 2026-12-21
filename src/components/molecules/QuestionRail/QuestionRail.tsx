@@ -33,8 +33,10 @@ const LONGUEUR = ['var(--size-rail-tick-active)', 'var(--size-rail-tick-near-1)'
  */
 export function QuestionRail({ items, activeId, onSelect, framed = false, className }: QuestionRailProps) {
   const [vise, setVise] = useState<number | null>(null);
+  // Encadré : le bloc a la largeur des traits au repos ; au survol, les traits s'allongent vers la gauche, hors du bloc.
+  const repos = framed ? { empty: 'var(--border-subtle-strong)', answered: 'var(--text-muted)', 'to-check': 'var(--rail-tick-to-check)' } : COULEUR;
   return (
-    <nav aria-label="Aller à une question" className={cx('relative box-border flex flex-col items-end font-[family-name:var(--font-family-body)]', framed && 'bg-[color:var(--action-veil-bg)]', className)} style={{ borderRadius: framed ? 'var(--radius-sm)' : undefined, gap: 'var(--space-rail-gap)', padding: framed ? 'var(--space-12) var(--space-rail-pad)' : 'var(--space-rail-pad)' }} onMouseLeave={() => setVise(null)}>
+    <nav aria-label="Aller à une question" className={cx('relative box-border flex flex-col items-end font-[family-name:var(--font-family-body)]', className)} style={{ background: framed ? 'color-mix(in srgb, var(--text-heading) 3%, transparent)' : undefined, borderRadius: framed ? 'var(--radius-sm)' : undefined, gap: 'var(--space-rail-gap)', padding: 'var(--space-rail-pad)' }} onMouseLeave={() => setVise(null)}>
       {items.map((it, i) => {
         const courant = it.id === activeId;
         const ecart = vise == null ? null : Math.abs(vise - i);
@@ -50,9 +52,9 @@ export function QuestionRail({ items, activeId, onSelect, framed = false, classN
             onBlur={() => setVise(null)}
             onClick={() => onSelect?.(it.id)}
             className="group relative flex cursor-pointer items-center justify-end border-0 bg-transparent p-0 outline-none"
-            style={{ height: 'var(--size-rail-hit-h)', width: 'var(--size-rail-hit-w)' }}
+            style={{ height: 'var(--size-rail-hit-h)', width: framed ? 'var(--size-rail-tick)' : 'var(--size-rail-hit-w)' }}
           >
-            <span className="transition-[width,background-color] duration-[var(--motion-duration-fast)] ease-[var(--motion-easing-standard)] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[color:var(--border-focus)] motion-reduce:transition-none" style={{ background: vise === i ? 'var(--border-focus)' : courant ? 'var(--rail-tick-current)' : COULEUR[it.status], borderRadius: 'var(--radius-rail-tick)', height: 'var(--size-rail-thickness)', width: longueur }} />
+            <span className="absolute right-0 top-1/2 -translate-y-1/2 transition-[width,background-color] duration-[var(--motion-duration-fast)] ease-[var(--motion-easing-standard)] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[color:var(--border-focus)] motion-reduce:transition-none" style={{ background: vise === i ? 'var(--border-focus)' : courant ? 'var(--rail-tick-current)' : repos[it.status], borderRadius: 'var(--radius-rail-tick)', height: 'var(--size-rail-thickness)', width: longueur }} />
             {vise === i && (
               <span role="tooltip" className="pointer-events-none absolute right-full top-1/2 z-10 box-border flex -translate-y-1/2 flex-col border border-solid border-border-subtle bg-surface-raised text-left shadow-ds-md" style={{ borderRadius: 'var(--radius-rail-preview)', gap: 'var(--space-rail-preview-gap)', marginRight: 'var(--space-rail-offset)', padding: 'var(--space-rail-preview-pad)', width: 'var(--size-rail-preview-width)' }}>
                 {it.status === 'to-check' && <span className="type-body-12-semibold text-accent-nouveaute-text">À vérifier</span>}

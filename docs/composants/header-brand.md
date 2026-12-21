@@ -24,3 +24,7 @@ Bandeau de marque des parcours : logo, retour vers la liste, action d'aide.
 ## Mise à jour v0.16.1
 
 - `backText` : libellé affiché à côté de la flèche de retour (« Mes contrats » sur ordinateur). Sur mobile, le retour reste une flèche seule. Absent de Figma (le retour y est un bouton icône), à y reporter.
+
+## Mise à jour v0.18.0
+
+- `compact` : bandeau de 56 de haut (`size/nav/height/sm`) pour l'écran de saisie. Figma : 108 en Lg, 72 en Md et Sm.

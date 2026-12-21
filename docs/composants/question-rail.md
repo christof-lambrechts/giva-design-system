@@ -20,3 +20,7 @@ Seul le thème Light de l'aperçu est codé. Sur un écran de 1440, l'aperçu pe
 ## Mise à jour v0.17.0
 
 - `framed` : à l'essai, le rail dans un bloc arrondi (`radius/sm`) à fond léger (`action/veil/bg`, noir à 5 % en clair). Christof demandait environ 2 % : il n'existe pas de jeton à cette valeur, à créer dans Figma si l'essai est retenu.
+
+## Mise à jour v0.18.0
+
+- `framed` revu : fond à 3 % de la couleur des titres (mélange calculé, pas de jeton), traits au repos en `border/subtle-strong` (pas répondu) et `text/muted` (répondu) pour le contraste, bloc à la largeur des traits au repos. Au survol, les traits s'allongent vers la gauche, hors du bloc.

@@ -62,3 +62,4 @@ export { INPUT_FORMATS, applyFormat, isFormatFilled, isFormatValid, type InputFo
 export * from './components/molecules/DepositCard';
 export * from './components/molecules/QuestionRail';
 export * from './components/molecules/QuestionTransition';
+export * from './components/molecules/QuestionIntro';
