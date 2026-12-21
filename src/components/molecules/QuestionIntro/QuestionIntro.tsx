@@ -48,15 +48,15 @@ export function QuestionIntroHelp({ text, actionLabel, onAction }: { text?: Reac
 export function QuestionIntro({ title, text, facts = [], helpText, helpActionLabel, onHelp, illustration = 'contrat', actionLabel, onAction, layout = 'inline', as: H = 'h2', className }: QuestionIntroProps) {
   const stacked = layout === 'stacked';
   const tuile = (
-    <span aria-hidden className="inline-flex shrink-0 items-center justify-center bg-surface-soft-blue" style={{ borderRadius: 'var(--radius-card)', height: stacked ? 'var(--space-96)' : 'var(--space-80)', width: stacked ? 'var(--space-96)' : 'var(--space-80)' }}>
-      <Illustration type={illustration} size={stacked ? 'var(--space-72)' : 'var(--space-56)'} />
+    <span aria-hidden className="inline-flex shrink-0 items-center justify-center bg-surface-soft-blue" style={{ borderRadius: 'var(--radius-card)', height: stacked ? 'var(--space-64)' : 'var(--space-80)', width: stacked ? 'var(--space-64)' : 'var(--space-80)' }}>
+      <Illustration type={illustration} size={stacked ? 'var(--space-48)' : 'var(--space-56)'} />
     </span>
   );
   const bouton = actionLabel && <Button type="secondary" size={stacked ? 'md' : 'xs'} leadingIcon="upload" fullWidth={stacked} onClick={onAction}>{actionLabel}</Button>;
   const aide = (helpText != null || helpActionLabel) && <QuestionIntroHelp text={helpText} actionLabel={helpActionLabel} onAction={onHelp} />;
   return (
     <div className={cx('flex w-full flex-col', className)} style={{ gap: 'var(--space-stack-sm)' }}>
-    <section className={cx('box-border flex w-full items-start bg-surface-raised font-[family-name:var(--font-family-body)]', stacked && 'flex-col')} style={{ borderRadius: 'var(--radius-surface)', gap: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)', padding: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)' }}>
+    <section className={cx('box-border flex w-full items-start bg-surface-raised font-[family-name:var(--font-family-body)]', stacked && 'flex-col')} style={{ borderRadius: 'var(--radius-surface)', gap: 'var(--space-stack-md)', padding: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)' }}>
       {tuile}
       <div className={cx('flex min-w-0 flex-col items-start', stacked ? 'w-full' : 'flex-1')} style={{ gap: 'var(--space-stack-xs)' }}>
         <H className={cx(stacked ? 'type-h4' : 'type-h6', 'm-0 text-text-heading')}>{title}</H>

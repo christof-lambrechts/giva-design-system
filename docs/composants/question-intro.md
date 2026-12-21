@@ -29,3 +29,7 @@ Bloc blanc `surface/raised`, `radius/surface`, sans ombre (depuis v0.18.2). La t
 ## Mise à jour v0.19.5
 
 - Description : largeur maximale `size/journey/head/max/sm` (480), retours à la ligne équilibrés (`text-wrap: balance`). Le bloc garde sa largeur. Bouton Xs en disposition `inline` (Md en `stacked`).
+
+## Mise à jour v0.23.4
+
+- Disposition `stacked` : tuile 64 et dessin 48 (au lieu de 96 et 72), écart `space/stack/md`. `QuestionIntroHelp` est exporté pour poser le bandeau d'aide seul.

@@ -14,7 +14,7 @@ import { SegmentedControl } from '../components/molecules/SegmentedControl';
 import { InputGroup } from '../components/molecules/InputGroup';
 import { NumberPicker } from '../components/molecules/NumberPicker';
 import { Option } from '../components/molecules/Option';
-import { QuestionIntro, QuestionIntroHelp } from '../components/molecules/QuestionIntro';
+import { QuestionIntro } from '../components/molecules/QuestionIntro';
 import { QuestionRail } from '../components/molecules/QuestionRail';
 import { QuestionTransition } from '../components/molecules/QuestionTransition';
 import { UploadZone } from '../components/molecules/UploadZone';
@@ -207,7 +207,7 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
 
   const bloc = (
     <div ref={zone} key={q.id}>
-      <QuestionBlock as="h1" showAvatar={false} size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide} helpLabel={q.aideTitre} helpPlacement="aside" helpTarget={colAide}>{reponse()}</QuestionBlock>
+      <QuestionBlock as="h1" showAvatar={false} size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={`${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide} helpLabel={q.aideTitre} helpPlacement="aside" helpTarget={colAide}>{reponse()}</QuestionBlock>
     </div>
   );
   const fin = (
@@ -243,11 +243,10 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
       <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
         <HeaderBrand size="sm" compact showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
         <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-stack-lg)', minHeight: 0, overflowY: 'auto', padding: 'var(--space-16) var(--space-20) var(--space-24)' }}>
-          <QuestionIntro layout="stacked" title={introTitre} text={introTexte} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />
+          <QuestionIntro layout="stacked" title={introTitre} text={introTexte} {...introAide} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />
           {/* La première question est déjà là, sous l'introduction : on peut y répondre tout de suite. */}
-          <p className="type-body-12-regular" style={{ color: 'var(--text-secondary)', margin: 0 }}>Première question · {q.groupe}</p>
+          <Divider type="label" size="sm" label={<span className="text-text-secondary">{q.groupe}</span>} />
           {bloc}
-          <QuestionIntroHelp text={introAide.helpText} actionLabel={introAide.helpActionLabel} />
         </div>
         <JourneyActionBar size="sm" buttonSize="md" fullWidth continueLabel={ok ? 'Continuer' : 'Commencer'} onContinue={() => { setCommence(true); if (ok) suivant(); }} />
         {modale}
@@ -262,7 +261,7 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
           <QuestionTransition id={fini ? 'fin' : q.id} direction={sens}>
             {fini ? fin : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-16)' }}>
-                <p className="type-body-12-regular" style={{ color: 'var(--text-secondary)', margin: 0 }}>{q.groupe} · question {dansGroupe.indexOf(q) + 1} sur {dansGroupe.length}</p>
+                <Divider type="label" size="sm" label={<span className="text-text-secondary">{q.groupe}</span>} />
                 {bloc}
                 <Button type="tertiary" size="md" onClick={passer} style={{ alignSelf: 'flex-start' }}>Je ne sais pas, passer</Button>
               </div>

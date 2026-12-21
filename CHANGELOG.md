@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.23.4 · 21/12/2026
+
+Ce qui change l'apparence
+- Tunnel mobile : comme sur ordinateur, le thème est un filet avec son libellé, et le badge « 1 sur 14 » se place à côté de « Obligatoire ». Sur l'écran d'introduction, l'aide revient sous le bloc de dépôt.
+- Question intro, disposition `stacked` : dessin du contrat plus petit (tuile 64, dessin 48).
+
 ## v0.23.3 · 21/12/2026
 
 Ce qui change l'apparence
