@@ -22,3 +22,7 @@ Pastille 32 (desktop) ou 28 (mobile), sans jeton de taille dans Figma. Couleurs 
 ## Mise à jour v0.14.1
 
 - Bouton de l'étape en cours : Md sur ordinateur, Sm sur mobile (Figma : Lg). À reporter dans Figma.
+
+## Mise à jour v0.19.6
+
+- L'action (`actionLabel`) est un lien souligné, bouton Tertiary Sm, plus discret que le bouton plein de Figma. Écart à reporter dans Figma si gardé.

@@ -24,7 +24,7 @@ export interface MilestoneProps {
   /** Figma `Link` et `Show link`. */
   linkLabel?: string;
   onLink?: () => void;
-  /** Figma `Show action` : bouton principal de l'étape en cours. */
+  /** Figma `Show action` : action de l'étape en cours, en lien souligné (bouton Tertiary Sm) depuis la v0.19.6 ; Figma montre un bouton plein. */
   actionLabel?: string;
   onAction?: () => void;
   /** Figma `Show edit` : bouton icône « Modifier » en bout de ligne. Il prend la place du badge : `meta` n'est alors pas affiché. */
@@ -76,7 +76,7 @@ export function Milestone({ state, number, title, meta, description, note, linkL
         {description != null && <p className={cx('type-body-14-regular m-0', state === 'upcoming' ? 'text-text-muted' : 'text-text-secondary')}>{description}</p>}
         {note != null && <p className="type-body-14-semibold m-0 text-text-heading">{note}</p>}
         {linkLabel && <button type="button" onClick={onLink} className="type-body-14-semibold cursor-pointer border-0 bg-transparent p-0 text-[color:var(--text-link)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)]">{linkLabel}</button>}
-        {actionLabel && <div className="w-full" style={{ paddingTop: 'var(--space-6)' }}><Button size={d ? 'md' : 'sm'} iconChip fullWidth onClick={onAction}>{actionLabel}</Button></div>}
+        {actionLabel && <span style={{ marginLeft: 'calc(-1 * var(--space-button-sm-pad-x))' }}><Button type="tertiary" size="sm" onClick={onAction}>{actionLabel}</Button></span>}
       </div>
     </li>
   );

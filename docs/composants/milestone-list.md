@@ -18,3 +18,7 @@ La liste des étapes du parcours : celles du client, un séparateur, puis ce que
 
 ## Ce qui reste ouvert
 « Progress / Labelled » (libellé, valeur, barre) est monté dans la liste : il n'est pas encore codé comme composant à part. Le bouton de pied a sa flèche au bord droit ; dans Figma elle suit le libellé.
+
+## Mise à jour v0.19.6
+
+- Le séparateur porte l'icône `giva-star` (16) devant son libellé.

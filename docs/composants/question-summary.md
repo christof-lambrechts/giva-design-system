@@ -16,3 +16,7 @@ Navigation nommée, groupes repliables (`aria-expanded`), question affichée en 
 
 ## Ce qui reste ouvert
 La Deposit card du pied n'est pas codée (emplacement `footer`). « À vérifier » utilise `color/orange/500`, une couleur de base sans jeton sémantique.
+
+## Mise à jour v0.19.6
+
+- `bordered` (défaut true) : à false, le bloc sur ordinateur n'a plus de contour, seulement son fond `surface/raised`, pour un écran teinté.

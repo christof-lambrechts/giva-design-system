@@ -53,3 +53,7 @@ Bandeau de marque des parcours : logo, retour vers la liste, action d'aide.
 ## Mise à jour v0.19.3
 
 - `floating` : marge intérieure 16 (`space/stack/md`). Avec un bouton retour Sm (marge 12), la flèche tombe à 28 du bord du bloc, à l'aplomb du contenu d'un bloc de sommaire placé dessous.
+
+## Mise à jour v0.19.6
+
+- `floating` : plus de contour, le fond seul.

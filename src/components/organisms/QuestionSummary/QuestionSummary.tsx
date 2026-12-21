@@ -24,6 +24,8 @@ export interface QuestionSummaryGroup {
 }
 
 export interface QuestionSummaryProps {
+  /** Contour du bloc sur ordinateur. Défaut : true. false : le fond blanc seul, sur un écran teinté. */
+  bordered?: boolean;
   /** Figma `Title` (« Contrat auto »). */
   title: string;
   /** Figma `Subtitle`. */
@@ -60,13 +62,13 @@ export function QuestionStatusDot({ status }: { status: QuestionStatus }) {
  * Sommaire des questions : en-tête du contrat, avancement, puis les blocs repliables et leurs questions.
  * Figma : page « 🧭 Organismes / Question summary », set 17046:27702 (lignes : Question list row 16788:73, groupes : 16788:84).
  */
-export function QuestionSummary({ title, subtitle, progress, progressText, groups, activeId, onSelect, footer, size = 'desktop', className }: QuestionSummaryProps) {
+export function QuestionSummary({ title, subtitle, progress, progressText, groups, activeId, onSelect, footer, size = 'desktop', className, bordered = true }: QuestionSummaryProps) {
   const activeGroup = groups.find((g) => g.items.some((i) => i.id === activeId))?.id;
   const [opened, setOpened] = useState<Record<string, boolean>>({});
   const isOpen = (id: string) => opened[id] ?? id === activeGroup;
   const desktop = size === 'desktop';
   return (
-    <nav aria-label={`Sommaire : ${title}`} className={cx('box-border flex min-h-0 w-full flex-col font-[family-name:var(--font-family-body)]', desktop && 'h-full border border-solid border-border-subtle bg-surface-raised', className)} style={{ borderRadius: desktop ? 'var(--radius-surface)' : undefined, gap: 'var(--space-stack-md)', padding: desktop ? 'var(--space-stack-md)' : undefined }}>
+    <nav aria-label={`Sommaire : ${title}`} className={cx('box-border flex min-h-0 w-full flex-col font-[family-name:var(--font-family-body)]', desktop && 'h-full bg-surface-raised', desktop && bordered && 'border border-solid border-border-subtle', className)} style={{ borderRadius: desktop ? 'var(--radius-surface)' : undefined, gap: 'var(--space-stack-md)', padding: desktop ? 'var(--space-stack-md)' : undefined }}>
       <div className="flex shrink-0 flex-col" style={{ gap: 'var(--space-stack-xs)', padding: 'var(--space-stack-xs) var(--space-stack-sm)' }}>
         <p className="type-h5 m-0 text-text-heading">{title}</p>
         {subtitle != null && <p className="type-body-14-regular m-0 text-text-secondary">{subtitle}</p>}

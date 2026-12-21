@@ -4,6 +4,7 @@ import { cx } from '../../../lib/cx';
 import { Badge } from '../../atoms/Badge';
 import { Button } from '../../atoms/Button';
 import { Divider } from '../../atoms/Divider';
+import { Icon } from '../../atoms/Icon';
 import { ProgressBar } from '../../atoms/Progress';
 import { Milestone, type MilestoneProps } from '../../molecules/Milestone';
 
@@ -71,7 +72,7 @@ export function MilestoneList({ title = 'Votre parcours', subtitle, counter, pro
       </ol>
       {givaSteps.length > 0 && (
         <>
-          <Divider type="label" size={k} label={dividerLabel} />
+          <Divider type="label" size={k} label={<span className="inline-flex items-center" style={{ gap: 'var(--space-4)' }}><Icon name="giva-star" size={16} />{dividerLabel}</span>} />
           <ol className="m-0 flex list-none flex-col p-0">
             {givaSteps.map((s, i) => { const { id, ...p } = trim(s); return <Milestone key={id} size={size} {...p} last={i === givaSteps.length - 1} />; })}
           </ol>

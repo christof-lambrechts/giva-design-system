@@ -1,5 +1,12 @@
 # Journal des versions
 
+## v0.19.6 · 21/12/2026
+
+Ce qui change l'apparence
+- Milestone : l'action de l'étape en cours n'est plus un bouton plein mais un lien souligné (Tertiary Sm).
+- Milestone list : le séparateur « Giva » retrouve sa petite icône à côté du mot.
+- Question summary : `bordered` (défaut true). Dans le tunnel, le bloc d'état et le bandeau flottant n'ont plus de contour, seulement leur fond blanc.
+
 ## v0.19.5 · 21/12/2026
 
 Ce qui change l'apparence
