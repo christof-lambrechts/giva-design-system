@@ -16,3 +16,7 @@ Chaque trait est un bouton nommé (« Question 3 : …, répondu »). L'effet de
 
 ## Ce qui reste ouvert
 Seul le thème Light de l'aperçu est codé. Sur un écran de 1440, l'aperçu peut recouvrir le bord droit de la question en cours.
+
+## Mise à jour v0.17.0
+
+- `framed` : à l'essai, le rail dans un bloc arrondi (`radius/sm`) à fond léger (`action/veil/bg`, noir à 5 % en clair). Christof demandait environ 2 % : il n'existe pas de jeton à cette valeur, à créer dans Figma si l'essai est retenu.

@@ -12,6 +12,7 @@ import { DepositCard } from '../components/molecules/DepositCard';
 import { Option } from '../components/molecules/Option';
 import { QuestionRail } from '../components/molecules/QuestionRail';
 import { QuestionTransition } from '../components/molecules/QuestionTransition';
+import { UploadZone } from '../components/molecules/UploadZone';
 import { QuestionBubble } from '../components/molecules/QuestionBubble';
 import { SaveStatus } from '../components/molecules/SaveStatus';
 import { Drawer } from '../components/organisms/Drawer';
@@ -58,10 +59,23 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   const [sommaire, setSommaire] = useState(false);
   const [sens, setSens] = useState<'forward' | 'back'>('forward');
   const [depose, setDepose] = useState(false);
+  // Introduction : sur mobile, un écran avant la première question ; sur ordinateur, un bloc au-dessus de la première question.
+  const [commence, setCommence] = useState(!mobile);
+  // Modale de dépôt du contrat et avancement du téléversement simulé.
+  const [depot, setDepot] = useState(false);
+  const [fichier, setFichier] = useState<string | null>(null);
+  const [envoi, setEnvoi] = useState(0);
   // Réponses lues dans le contrat déposé : à vérifier tant que la personne ne les a pas confirmées.
   const [aVerifier, setAVerifier] = useState<string[]>([]);
   const deposer = () => { setDepose(true); setReponses((r) => ({ immat: 'FG-482-KL', usage: 'trajet', km: '12 000', naissance: '14 / 03 / 1990', ...r })); setAVerifier(['immat', 'usage', 'km', 'naissance'].filter((id) => reponses[id] === undefined)); enregistrer(); };
   const confirmer = (id: string) => setAVerifier((l) => l.filter((x) => x !== id));
+  useEffect(() => {
+    if (!fichier) return undefined;
+    if (envoi >= 100) { const t = setTimeout(() => { deposer(); setDepot(false); setFichier(null); setEnvoi(0); setCommence(true); }, 500); return () => clearTimeout(t); }
+    const t = setTimeout(() => setEnvoi((x) => Math.min(100, x + 12)), 120);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fichier, envoi]);
   const zone = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>();
   const q = QUESTIONS[index];
@@ -84,9 +98,9 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   const choisir = (id: string) => { repondre(id); clearTimeout(timer.current); timer.current = setTimeout(() => { setSauvegarde('saved'); suivant(); }, 450); };
 
   const groupes: QuestionSummaryGroup[] = GROUPES.map((g) => ({ id: g, title: g, items: QUESTIONS.filter((x) => x.groupe === g).map((x) => ({ id: x.id, label: x.court, answer: lisible(x, reponses[x.id]), status: aVerifier.includes(x.id) ? 'to-check' : rempli(x, reponses[x.id]) ? 'answered' : inconnues.includes(x.id) ? 'unknown' : 'empty' })) }));
-  const resume = <QuestionSummary size={mobile ? 'mobile' : 'desktop'} title="Contrat auto" subtitle="Peugeot 208 · assuré chez AXA" progress={progress} progressText={`${repondues} réponse${repondues > 1 ? 's' : ''} sur ${QUESTIONS.length} · environ ${Math.max(1, Math.ceil((QUESTIONS.length - repondues) / 3))} min`} groups={groupes} activeId={fini ? undefined : q.id} onSelect={(id) => aller(QUESTIONS.findIndex((x) => x.id === id))} footer={depose ? undefined : <DepositCard insurer="axa" text={`Déposez votre contrat AXA, nous préremplissons jusqu\u2019à ${QUESTIONS.length - 2} réponses.`} onDeposit={deposer} />} />;
+  const resume = <QuestionSummary size={mobile ? 'mobile' : 'desktop'} title="Contrat auto" subtitle="Peugeot 208 · assuré chez AXA" progress={progress} progressText={`${repondues} réponse${repondues > 1 ? 's' : ''} sur ${QUESTIONS.length} · environ ${Math.max(1, Math.ceil((QUESTIONS.length - repondues) / 3))} min`} groups={groupes} activeId={fini ? undefined : q.id} onSelect={(id) => aller(QUESTIONS.findIndex((x) => x.id === id))} footer={depose || (!mobile && index === 0 && !fini) ? undefined : <DepositCard illustration="depot" text={`Déposez votre contrat AXA, nous préremplissons jusqu\u2019à ${QUESTIONS.length - 4} réponses.`} onDeposit={() => { setSommaire(false); setDepot(true); }} />} />;
   const contexte = <HeaderContext visual={<InsurerIcon type="axa" size={mobile ? 'var(--size-avatar-dim-xs)' : 'var(--size-avatar-dim-sm)'} />} title="Contrat auto" subtitle="Peugeot 208 · AXA" />;
-  const rail = <QuestionRail items={QUESTIONS.map((x) => ({ id: x.id, question: x.question, answer: lisible(x, reponses[x.id]) || 'Je ne sais pas', status: aVerifier.includes(x.id) ? 'to-check' : rempli(x, reponses[x.id]) || inconnues.includes(x.id) ? 'answered' : 'empty' }))} activeId={fini ? undefined : q.id} onSelect={(id) => aller(QUESTIONS.findIndex((x) => x.id === id))} />;
+  const rail = <QuestionRail framed items={QUESTIONS.map((x) => ({ id: x.id, question: x.question, answer: lisible(x, reponses[x.id]) || 'Je ne sais pas', status: aVerifier.includes(x.id) ? 'to-check' : rempli(x, reponses[x.id]) || inconnues.includes(x.id) ? 'answered' : 'empty' }))} activeId={fini ? undefined : q.id} onSelect={(id) => aller(QUESTIONS.findIndex((x) => x.id === id))} />;
 
   const colonnes = !mobile && q.kind !== 'yesno' ? 'repeat(2, minmax(0, 1fr))' : q.kind === 'yesno' ? 'repeat(2, minmax(0, 1fr))' : '1fr';
   const reponse = () => {
@@ -125,9 +139,35 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
       </div>
     </div>
   );
+  const modale = depot && (
+    <Drawer contained={mobile} size={mobile ? 'mobile' : 'desktop'} title="Déposer mon contrat" description="Giva lit votre contrat et remplit les réponses qu'il y trouve. Vous les vérifiez ensuite." onClose={() => { setDepot(false); setFichier(null); setEnvoi(0); }}>
+      <UploadZone state={fichier ? 'loading' : 'idle'} fileName={fichier ?? undefined} progress={envoi} onFiles={(f) => setFichier(f[0].name)} />
+      {!fichier && <Button type="tertiary" size="sm" onClick={() => setFichier('contrat-auto-axa.pdf')} style={{ alignSelf: 'flex-start' }}>Essayer avec un contrat d'exemple</Button>}
+      <p className="type-body-12-regular" style={{ color: 'var(--text-secondary)', margin: 0 }}>PDF ou photo. Votre contrat sert uniquement à remplir ce questionnaire.</p>
+    </Drawer>
+  );
+  const introTitre = 'Renseignons votre contrat auto';
+  const introTexte = `${QUESTIONS.length} questions, environ 3 minutes. Vous avez le contrat sous la main ? Déposez-le, Giva remplit les réponses pour vous.`;
   const rappel = <Button type="secondary" size="sm" leadingIcon="customer-support">{mobile ? 'Être rappelé' : 'Je veux être rappelé'}</Button>;
   const precedente = index > 0 && !fini ? QUESTIONS[index - 1] : null;
 
+  if (mobile && !commence) {
+    return (
+      <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
+        <HeaderBrand size="sm" showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
+        <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-stack-lg)', justifyContent: 'center', minHeight: 0, overflowY: 'auto', padding: 'var(--space-24) var(--space-20)' }}>
+          <Illustration type="contrat" size={96} />
+          <div>
+            <h1 className="type-h4" style={{ color: 'var(--text-heading)', margin: 0 }}>{introTitre}</h1>
+            <p className="type-body-16-regular" style={{ color: 'var(--text-secondary)', margin: 'var(--space-8) 0 0' }}>{introTexte}</p>
+          </div>
+          <Button type="secondary" size="md" leadingIcon="upload" fullWidth onClick={() => setDepot(true)}>Déposer mon contrat</Button>
+        </div>
+        <JourneyActionBar size="sm" fullWidth continueLabel="Commencer" onContinue={() => setCommence(true)} />
+        {modale}
+      </div>
+    );
+  }
   if (mobile) {
     return (
       <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
@@ -145,6 +185,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
         </div>
         {!fini && <JourneyActionBar size="sm" progress={progress} questionsLabel={`${repondues} / ${QUESTIONS.length}`} onQuestions={() => setSommaire(true)} continueDisabled={!ok} onContinue={suivant} />}
         {sommaire && <Drawer contained size="mobile" title="Vos réponses" onClose={() => setSommaire(false)}>{resume}</Drawer>}
+        {modale}
       </div>
     );
   }
@@ -164,6 +205,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
             <QuestionTransition id={fini ? 'fin' : q.id} direction={sens}>
             {fini ? fin : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack-xl)' }}>
+                {index === 0 && !depose && <DepositCard layout="inline" illustration="contrat" title={introTitre} text={introTexte} actionType="secondary" onDeposit={() => setDepot(true)} />}
                 <Divider type="label" size="sm" label={q.groupe} />
                 {bloc}
                 <div style={{ display: 'flex', gap: 'var(--space-stack-sm)' }}>
@@ -174,12 +216,13 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
             )}
             </QuestionTransition>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'center', maxWidth: 760 }}>
+          <div style={{ display: 'flex', maxWidth: 760, paddingLeft: 'calc(var(--size-avatar-dim-sm) + var(--space-stack-sm) - var(--space-stack-md))' }}>
             <SaveStatus state={sauvegarde} label={sauvegarde === 'saved' ? (repondues ? 'Enregistré à l\u2019instant' : 'Vos réponses s\u2019enregistrent toutes seules') : undefined} action={<Button type="tertiary" size="xs" onClick={onExit}>Reprendre plus tard</Button>} />
           </div>
         </main>
         <div style={{ alignSelf: 'center', flexShrink: 0 }}>{rail}</div>
       </div>
+      {modale}
     </div>
   );
 }

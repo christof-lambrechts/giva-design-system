@@ -42,4 +42,5 @@ Fichier généré par scripts/build-tokens.mjs. Chaque ligne est à corriger dan
 - 21/12 · Retours de Christof à reporter dans Figma : Milestone, bouton d'action en Md (Figma : Lg) ; Action banner, mascotte à 80 (Figma : 64), mot clé en Phudu 600 (Figma : Heading/H4 en 700), bouton calé en bas (Figma : centré).
 - 21/12 · Tunnel, retours de Christof à reporter dans Figma : bandeau sans logo avec avatar de l'assureur et type de contrat (Header / Brand n'a pas cette option) ; transition entre questions sans jeton de durée ni de distance.
 - 21/12 · Detail list : version en ligne avec filets entre les lignes (codée, `divided`), absente de Figma. Header / Brand : retour avec libellé (« Mes contrats »), absent de Figma.
+- 21/12 · Tunnel, essais à trancher puis à reporter dans Figma : introduction (bloc sur ordinateur, écran sur mobile), modale de dépôt, illustration de marque dans la Deposit card, rail dans un bloc à fond léger (pas de jeton d'encre à 2 %).
 - 18/12 · Gradient/Journey en sombre : l'arrêt bas (`brand/primary/100`) reste clair en Dark (vu sur la colonne de connexion).

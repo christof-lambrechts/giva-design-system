@@ -1,5 +1,17 @@
 # Journal des versions
 
+## v0.17.0 · 21/12/2026
+
+Tunnel de questions (prototypes 8 et 9)
+- Introduction : sur ordinateur, un bloc compact au-dessus de la première question ; sur mobile, un écran d'introduction avec un bouton « Commencer ». Les deux proposent de déposer le contrat pour aller plus vite.
+- Modale de dépôt : zone de téléversement, puis réponses préremplies à vérifier. Sur mobile, elle monte depuis le bas.
+- Pastille d'enregistrement alignée à gauche sur les questions.
+
+Composants
+- Deposit card : `illustration` (une illustration de marque à la place de la miniature, à l'essai) et `actionType`.
+- Question rail : `framed`, le rail dans un bloc arrondi à fond léger (à l'essai).
+- Journey action bar : `fullWidth`.
+
 ## v0.16.2 · 21/12/2026
 
 Ce qui change l'apparence

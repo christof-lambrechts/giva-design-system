@@ -16,3 +16,7 @@ Continuer reste visible et désactivé tant qu'il n'y a pas de réponse.
 
 ## Ce qui reste ouvert
 `Show home indicator` (barre d'accueil iOS) n'est pas codé.
+
+## Mise à jour v0.17.0
+
+- `fullWidth` : Continuer sur toute la largeur (écran d'introduction mobile, « Commencer »). Seul dans un pied, le bouton est sinon calé à droite.

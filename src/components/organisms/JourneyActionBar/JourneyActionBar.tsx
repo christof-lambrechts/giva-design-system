@@ -18,6 +18,8 @@ export interface JourneyActionBarProps {
   onQuestions?: () => void;
   /** Figma `Show progress` : avancement de 0 à 100, sur le bord haut de la barre. */
   progress?: number;
+  /** Continuer prend toute la largeur (écran d'introduction sur mobile, sans autre action). */
+  fullWidth?: boolean;
   /** Actions supplémentaires à gauche de Continuer (« Je ne sais pas, passer »). */
   secondary?: ReactNode;
   /** Figma `Placement` : footer (pied d'écran) ou inline (dans le contenu, sans fond). Défaut : footer. */
@@ -28,7 +30,7 @@ export interface JourneyActionBarProps {
 }
 
 /** Actions d'un écran de parcours : progression, retour ou sommaire, poursuite. Figma : page « 🧭 Organismes / Journey action bar », set 311:63. */
-export function JourneyActionBar({ continueLabel = 'Continuer', onContinue, continueDisabled = false, onBack, backLabel = 'Retour', questionsLabel, onQuestions, progress, secondary, placement = 'footer', size = 'lg', className }: JourneyActionBarProps) {
+export function JourneyActionBar({ continueLabel = 'Continuer', onContinue, continueDisabled = false, onBack, backLabel = 'Retour', questionsLabel, onQuestions, progress, fullWidth = false, secondary, placement = 'footer', size = 'lg', className }: JourneyActionBarProps) {
   const footer = placement === 'footer';
   const b = size === 'sm' ? 'sm' : size === 'md' ? 'md' : 'lg';
   return (
@@ -41,9 +43,9 @@ export function JourneyActionBar({ continueLabel = 'Continuer', onContinue, cont
             {questionsLabel != null && <Button type="secondary" size={b} leadingIcon="contract-01" aria-label={`Sommaire des questions, ${typeof questionsLabel === 'string' ? questionsLabel : ''}`} onClick={onQuestions}>{questionsLabel}</Button>}
           </div>
         )}
-        <div className={cx('flex items-center', !footer && 'w-full')} style={{ gap: 'var(--space-stack-lg)' }}>
+        <div className={cx('flex items-center', (!footer || fullWidth) && 'w-full', footer && !fullWidth && 'ml-auto')} style={{ gap: 'var(--space-stack-lg)' }}>
           {secondary}
-          <span className={cx(!footer && 'flex-1')}><Button size={b} iconChip fullWidth={!footer} disabled={continueDisabled} onClick={onContinue}>{continueLabel}</Button></span>
+          <span className={cx((!footer || fullWidth) && 'flex-1')}><Button size={b} iconChip fullWidth={!footer || fullWidth} disabled={continueDisabled} onClick={onContinue}>{continueLabel}</Button></span>
         </div>
       </div>
     </div>

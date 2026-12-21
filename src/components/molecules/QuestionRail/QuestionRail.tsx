@@ -17,6 +17,8 @@ export interface QuestionRailProps {
   /** La question affichée : trait bleu foncé, sans changer de longueur. */
   activeId?: string;
   onSelect?: (id: string) => void;
+  /** Essai : le rail dans un bloc arrondi à fond très léger, pour mieux le repérer dans la page. */
+  framed?: boolean;
   className?: string;
 }
 
@@ -29,10 +31,10 @@ const LONGUEUR = ['var(--size-rail-tick-active)', 'var(--size-rail-tick-near-1)'
  * Effet de loupe au survol ou au clavier seulement, avec l'aperçu de la question qui s'ouvre vers la gauche. Un clic amène à la question.
  * Figma : page « 🧭 Molécules / Question rail », sets 17098:32027 (rail), 17098:28 (trait), 17098:35 (aperçu).
  */
-export function QuestionRail({ items, activeId, onSelect, className }: QuestionRailProps) {
+export function QuestionRail({ items, activeId, onSelect, framed = false, className }: QuestionRailProps) {
   const [vise, setVise] = useState<number | null>(null);
   return (
-    <nav aria-label="Aller à une question" className={cx('relative box-border flex flex-col items-end font-[family-name:var(--font-family-body)]', className)} style={{ gap: 'var(--space-rail-gap)', padding: 'var(--space-rail-pad)' }} onMouseLeave={() => setVise(null)}>
+    <nav aria-label="Aller à une question" className={cx('relative box-border flex flex-col items-end font-[family-name:var(--font-family-body)]', framed && 'bg-[color:var(--action-veil-bg)]', className)} style={{ borderRadius: framed ? 'var(--radius-sm)' : undefined, gap: 'var(--space-rail-gap)', padding: framed ? 'var(--space-12) var(--space-rail-pad)' : 'var(--space-rail-pad)' }} onMouseLeave={() => setVise(null)}>
       {items.map((it, i) => {
         const courant = it.id === activeId;
         const ecart = vise == null ? null : Math.abs(vise - i);

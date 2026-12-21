@@ -61,8 +61,10 @@ export const Etats: Story = {
       <Section title="Deposit card et Question rail" hint="Survolez les traits du rail : effet de loupe et aperçu de la question.">
         <div style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 48 }}>
           <div style={{ width: 294 }}><DepositCard insurer="axa" text="Déposez votre contrat AXA, nous préremplissons jusqu’à 29 réponses." /></div>
-          <div style={{ width: 520 }}><DepositCard layout="inline" insurer="axa" text="Déposez votre contrat AXA, nous préremplissons jusqu’à 29 réponses." /></div>
+          <div style={{ width: 294 }}><DepositCard illustration="depot" text="Déposez votre contrat AXA, nous préremplissons jusqu’à 29 réponses." /></div>
+          <div style={{ width: 620 }}><DepositCard layout="inline" illustration="contrat" title="Renseignons votre contrat auto" text="8 questions, environ 3 minutes. Vous avez le contrat sous la main ? Déposez-le, Giva remplit les réponses pour vous." actionType="secondary" /></div>
           <div style={{ paddingLeft: 260 }}><QuestionRail activeId="q6" items={Array.from({ length: 14 }, (_, i) => ({ id: `q${i}`, question: `Question ${i + 1} du parcours ?`, answer: 'Réponse donnée', status: i === 3 ? 'to-check' as const : i < 6 ? 'answered' as const : 'empty' as const }))} /></div>
+          <div style={{ paddingLeft: 260 }}><QuestionRail framed activeId="q6" items={Array.from({ length: 14 }, (_, i) => ({ id: `q${i}`, question: `Question ${i + 1} du parcours ?`, answer: 'Réponse donnée', status: i === 3 ? 'to-check' as const : i < 6 ? 'answered' as const : 'empty' as const }))} /></div>
         </div>
       </Section>
       <Section title="Header / Brand, Journey action bar, Save status">
