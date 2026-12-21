@@ -22,7 +22,7 @@ Celles de Input, plus `format`, `value` (valeur mise en forme) et `onValueChange
 
 ## Règles
 - Un séparateur n'apparaît que lorsqu'un caractère valable vient derrière : pas de tiret en attente au bout du champ.
-- Une lettre tapée là où il faut un chiffre est ignorée, et inversement.
+- Une lettre tapée là où il faut un chiffre est ignorée, et inversement. Une alerte le dit sous le champ au moment de la frappe : « Saisissez des chiffres ici (exemple : AB-123-CD). » ou « Saisissez des lettres ici… ». Elle est en `feedback/warning/text`, annoncée aux lecteurs d'écran, et s'efface à la frappe valable suivante ou à la sortie du champ. Le champ ne passe pas en rouge : ce n'est pas une erreur, la frappe a seulement été refusée.
 - Quand la saisie a toute sa longueur mais n'est pas plausible (31 / 02 / 2020), le champ passe en erreur avec le message du format.
 - Le curseur reste à sa place quand on corrige au milieu.
 - Sur mobile, le clavier proposé suit le format (chiffres, téléphone, texte).

@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.15.1 · 21/12/2026
+
+Ce qui change l'apparence
+- Formats de saisie : une lettre tapée là où il faut un chiffre (ou l'inverse) affiche une alerte sous le champ, « Saisissez des chiffres ici (exemple : AB-123-CD). ». Elle disparaît à la frappe valable suivante ou quand on quitte le champ.
+
 ## v0.15.0 · 21/12/2026
 
 Nouveau
