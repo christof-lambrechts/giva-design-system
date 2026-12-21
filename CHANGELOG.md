@@ -3,7 +3,7 @@
 ## v0.19.5 · 21/12/2026
 
 Ce qui change l'apparence
-- Question intro : la description est limitée à 480 de large (`size/journey/head/max/sm`) et ses retours à la ligne sont équilibrés ; le bloc garde sa largeur.
+- Question intro : la description est limitée à 480 de large (`size/journey/head/max/sm`) et ses retours à la ligne sont équilibrés ; le bloc garde sa largeur. Sur ordinateur, le bouton passe de Sm à Xs (32 de haut).
 
 ## v0.19.4 · 21/12/2026
 

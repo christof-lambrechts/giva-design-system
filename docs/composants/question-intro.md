@@ -28,4 +28,4 @@ Bloc blanc `surface/raised`, `radius/surface`, sans ombre (depuis v0.18.2). La t
 
 ## Mise à jour v0.19.5
 
-- Description : largeur maximale `size/journey/head/max/sm` (480), retours à la ligne équilibrés (`text-wrap: pretty`). Le bloc garde sa largeur.
+- Description : largeur maximale `size/journey/head/max/sm` (480), retours à la ligne équilibrés (`text-wrap: balance`). Le bloc garde sa largeur. Bouton Xs en disposition `inline` (Md en `stacked`).

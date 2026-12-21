@@ -41,7 +41,7 @@ export function QuestionIntro({ title, text, facts = [], helpText, helpActionLab
       <Illustration type={illustration} size={stacked ? 'var(--space-72)' : 'var(--space-56)'} />
     </span>
   );
-  const bouton = actionLabel && <Button type="secondary" size={stacked ? 'md' : 'sm'} leadingIcon="upload" fullWidth={stacked} onClick={onAction}>{actionLabel}</Button>;
+  const bouton = actionLabel && <Button type="secondary" size={stacked ? 'md' : 'xs'} leadingIcon="upload" fullWidth={stacked} onClick={onAction}>{actionLabel}</Button>;
   const aide = (helpText != null || helpActionLabel) && (
     <div className="box-border flex w-full flex-wrap items-center font-[family-name:var(--font-family-body)] text-[color:var(--color-blue-950)]" style={{ background: 'var(--gradient-jaune)', borderRadius: 'var(--radius-surface)', gap: 'var(--space-stack-xs) var(--space-stack-sm)', padding: 'var(--space-stack-sm) var(--space-stack-md)' }}>
       <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[color:var(--color-blue-950)] text-[color:var(--color-white)]" style={{ height: 'var(--space-32)', width: 'var(--space-32)' }}><Icon name="customer-support" size={16} /></span>
@@ -55,7 +55,7 @@ export function QuestionIntro({ title, text, facts = [], helpText, helpActionLab
       {tuile}
       <div className={cx('flex min-w-0 flex-col items-start', stacked ? 'w-full' : 'flex-1')} style={{ gap: 'var(--space-stack-xs)' }}>
         <H className={cx(stacked ? 'type-h4' : 'type-h6', 'm-0 text-text-heading')}>{title}</H>
-        <p className={cx(stacked ? 'type-body-16-regular' : 'type-body-14-regular', 'm-0 text-text-secondary')} style={{ maxWidth: 'var(--size-journey-head-max-sm)', textWrap: 'pretty' }}>{text}</p>
+        <p className={cx(stacked ? 'type-body-16-regular' : 'type-body-14-regular', 'm-0 text-text-secondary')} style={{ maxWidth: 'var(--size-journey-head-max-sm)', textWrap: 'balance' }}>{text}</p>
         {facts.length > 0 && <div className="flex flex-wrap" style={{ gap: 'var(--space-stack-xs)', paddingTop: 'var(--space-4)' }}>{facts.map((f) => <Marker key={f} size="sm" tone="blue" showDot={false}>{f}</Marker>)}</div>}
         {bouton && <div className={cx(stacked && 'w-full')} style={{ paddingTop: 'var(--space-stack-xs)' }}>{bouton}</div>}
       </div>
