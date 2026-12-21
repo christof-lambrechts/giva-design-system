@@ -50,7 +50,8 @@ Objectif de Christof (18/12) : tester les composants sur des maquettes réelles.
 - 1 · Connexion
 - 2 · Mes contrats (ordinateur) : menu rétractable, détail en 3e colonne
 - 3 · Mes contrats et dépôt d'un contrat (mobile)
-- À venir : Accueil (Savings hero, Action banner, Milestone list), Ma situation (Situation card, Drawer), saisie de contrat (Journey), parcours Zilo
+- 4 · Accueil (ordinateur) et 5 · Accueil (mobile) : Savings hero et Action banner (v0.11.0) ; restent Milestone list et Help card
+- À venir : Ma situation (Situation card, Drawer), saisie de contrat (Journey), parcours Zilo
 
 ## Ensuite (ordre proposé)
 - Atomes restants : Empty illustration (style en attente de validation), Divider type Logo (hauteurs sans jeton)

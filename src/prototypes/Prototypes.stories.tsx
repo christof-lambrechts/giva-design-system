@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EcranDeConnexion } from '../components/organisms/Auth/Auth.stories';
 import { MesContrats } from '../components/templates/AppLayout/AppLayout.stories';
+import { Accueil } from './Accueil';
 import { EspaceClientMobile } from './EspaceClientMobile';
 
 const meta: Meta = {
@@ -22,6 +23,18 @@ export const MesContratsMobile: Story = {
     <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
       <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
         <EspaceClientMobile />
+      </div>
+    </div>
+  )
+};
+
+export const AccueilDesktop: Story = { name: '4 · Accueil (ordinateur)', render: () => <Accueil /> };
+export const AccueilMobile: Story = {
+  name: '5 · Accueil (mobile)',
+  render: () => (
+    <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
+      <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
+        <Accueil mobile />
       </div>
     </div>
   )

@@ -1,5 +1,14 @@
 # Journal des versions
 
+## v0.11.0 · 21/12/2026
+
+Nouveaux composants (en cours, Figma ❌)
+- Savings hero : bandeau d'économies de l'accueil, desktop et mobile.
+- Action banner : bandeau d'action de l'accueil, desktop et mobile.
+
+Prototypes
+- 4 · Accueil (ordinateur) et 5 · Accueil (mobile) : le bouton du bandeau simule l'ajout d'un contrat, la jauge et le montant suivent.
+
 ## v0.10.2 · 21/12/2026
 
 Ce qui change l'apparence

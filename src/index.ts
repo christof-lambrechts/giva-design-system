@@ -38,4 +38,6 @@ export * from './components/templates/AppLayout';
 export * from './components/molecules/UploadZone';
 export * from './components/organisms/ContractCard';
 export * from './components/organisms/BottomNav';
+export * from './components/organisms/SavingsHero';
+export * from './components/organisms/ActionBanner';
 export * from './components/templates/MobileScreen';

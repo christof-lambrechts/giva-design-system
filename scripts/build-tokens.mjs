@@ -248,6 +248,7 @@ const ecarts = [
   '- 18/12 · Space switcher Floating Md : 52 de haut (10 au-dessus de l\'avatar, 12 sur les côtés), 56 x 52 en réduit ; codé à 56 avec 12 partout. Écart avatar-texte de 10 sans jeton.',
   '- 18/12 · Side menu : marge droite à 0 (`space/menu/pad-right`), le rail réduit touche le bord ; codé avec la même marge des deux côtés. Icon button : pas de jeton pour l\'échelle de l\'icône au clic (0,82).',
   '- 21/12 · Tab Surface = Tinted : compteur en `surface/subtle`, presque invisible sur le fond teinté du menu ; codé en bloc blanc (`surface/raised`).',
+  '- 21/12 · Savings hero et Action banner en sombre : dégradé du Savings hero clair en Dark, illustrations invisibles sur l\'encart (`illustration/ink`), bouton noir peu visible sur la carte. Halo de l\'Action banner : flou et opacité sans jeton.',
   '- 18/12 · Gradient/Journey en sombre : l\'arrêt bas (`brand/primary/100`) reste clair en Dark (vu sur la colonne de connexion).',
   '',
 ].join('\n');
