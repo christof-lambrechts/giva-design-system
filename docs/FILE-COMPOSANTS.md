@@ -49,6 +49,12 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.12.0] Milestone · 16466:1300
 - [En cours v0.12.0] Milestone list · 128:351
 - [En cours v0.12.0] Help card · 16452:176 · écart en sombre
+- [En cours v0.13.0] Detail list · 17313:942
+- [En cours v0.13.0] Situation card · 17345:441 · écart en sombre (carte d'ajout)
+- [En cours v0.13.0] Tab bar · 104:164 (Tab Underline, 85:83)
+- [En cours v0.13.0] Top bar · 110:68
+- [En cours v0.13.0] Surface header · 17333:26096
+- [En cours v0.13.0] Drawer · 17335:251
 
 ## Prototypes (Storybook, rubrique « Prototypes »)
 Objectif de Christof (18/12) : tester les composants sur des maquettes réelles. Écrans cliquables, données fictives.
@@ -56,10 +62,11 @@ Objectif de Christof (18/12) : tester les composants sur des maquettes réelles.
 - 2 · Mes contrats (ordinateur) : menu rétractable, détail en 3e colonne
 - 3 · Mes contrats et dépôt d'un contrat (mobile)
 - 4 · Accueil (ordinateur) et 5 · Accueil (mobile) : Savings hero, Action banner, Milestone list, Help card (v0.12.0)
-- À venir : Ma situation (Situation card, Drawer), saisie de contrat (Journey), parcours Zilo
+- 6 · Ma situation (ordinateur) et 7 · Ma situation (mobile) (v0.13.0)
+- À venir : saisie de contrat (Journey), Ma proposition, parcours Zilo
 
 ## Ensuite (ordre proposé)
 - Atomes restants : Empty illustration (style en attente de validation), Divider type Logo (hauteurs sans jeton)
-- Molécules (ordre proposé) : Callout, Card, List row, Option, Option group, Option card, Segmented control, Tab, Recipient field, Message bubble, Thread card, Situation card, Input group, Detail list, puis les autres
-- Organismes : Tab bar, Top bar, Drawer, Dialog, Action card, Contract card, Header / Brand, Journey action bar
+- Molécules (ordre proposé) : Callout, Card, List row, Option, Option group, Option card, Segmented control, Recipient field, Message bubble, Thread card, Input group, puis les autres
+- Organismes : Dialog, Sheet header, Action card, Contract card, Header / Brand, Journey action bar
 - Gabarits : Journey screen template, Mobile screen

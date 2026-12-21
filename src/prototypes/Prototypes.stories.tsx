@@ -4,6 +4,7 @@ import { EcranDeConnexion } from '../components/organisms/Auth/Auth.stories';
 import { MesContrats } from '../components/templates/AppLayout/AppLayout.stories';
 import { Accueil } from './Accueil';
 import { EspaceClientMobile } from './EspaceClientMobile';
+import { MaSituation } from './MaSituation';
 
 const meta: Meta = {
   title: 'Prototypes/Espace client',
@@ -35,6 +36,18 @@ export const AccueilMobile: Story = {
     <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
       <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
         <Accueil mobile />
+      </div>
+    </div>
+  )
+};
+
+export const MaSituationDesktop: Story = { name: '6 · Ma situation (ordinateur)', render: () => <MaSituation /> };
+export const MaSituationMobile: Story = {
+  name: '7 · Ma situation (mobile)',
+  render: () => (
+    <div style={{ background: 'var(--surface-subtle)', display: 'grid', minHeight: '100vh', placeItems: 'center' }}>
+      <div data-typography="mobile" style={{ border: '10px solid var(--surface-inverse)', borderRadius: 48, height: 844, overflow: 'hidden', width: 390 }}>
+        <MaSituation mobile />
       </div>
     </div>
   )

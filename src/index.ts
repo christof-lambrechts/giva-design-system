@@ -44,3 +44,10 @@ export * from './components/organisms/MilestoneList';
 export * from './components/molecules/Milestone';
 export * from './components/molecules/HelpCard';
 export * from './components/templates/MobileScreen';
+
+export * from './components/molecules/DetailList';
+export * from './components/molecules/SituationCard';
+export * from './components/organisms/TabBar';
+export * from './components/organisms/TopBar';
+export * from './components/organisms/SurfaceHeader';
+export * from './components/organisms/Drawer';

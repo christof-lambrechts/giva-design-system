@@ -1,5 +1,16 @@
 # Journal des versions
 
+## v0.13.0 · 21/12/2026
+
+Nouveaux composants (en cours, Figma ❌)
+- Situation card (et sa carte d'ajout), Detail list.
+- Tab bar (onglets soulignés), Top bar, Surface header.
+- Drawer : Overlay ou Inline, desktop ou mobile.
+
+Prototypes
+- 6 · Ma situation (ordinateur) : onglets foyer et entreprises, détail en colonne, le menu se réduit.
+- 7 · Ma situation (mobile) : le détail monte en feuille depuis le bas.
+
 ## v0.12.0 · 21/12/2026
 
 Nouveaux composants (en cours, Figma ❌)
