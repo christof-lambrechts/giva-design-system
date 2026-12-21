@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.18.7 · 21/12/2026
+
+Ce qui change l'apparence
+- Question intro : l'aide sort du bloc blanc et devient un bandeau à part, dessous, sur le dégradé jaune (`gradient/jaune`).
+
 ## v0.18.6 · 21/12/2026
 
 Ce qui change l'apparence

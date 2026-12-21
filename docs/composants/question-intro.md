@@ -21,3 +21,7 @@ Bloc blanc `surface/raised`, `radius/surface`, sans ombre (depuis v0.18.2). La t
 ## Mise à jour v0.18.3
 
 - Bloc d'aide (`helpText`, `helpActionLabel`, `onHelp`) : pastille du support, une phrase et un lien pour contacter le service, sur un fond `surface/subtle`. Dans le tunnel, il remplace les repères (`facts` reste disponible mais n'est plus employé).
+
+## Mise à jour v0.18.7
+
+- L'aide n'est plus dans le bloc blanc : bandeau séparé sous le bloc, fond `gradient/jaune`, `radius/surface`, texte et pastille en `color/blue/950` dans les deux modes (le dégradé reste clair en sombre). Lien souligné.

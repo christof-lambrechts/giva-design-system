@@ -13,7 +13,7 @@ export interface QuestionIntroProps {
   text: ReactNode;
   /** Repères courts sous le titre (« 8 questions », « Environ 3 min »). */
   facts?: string[];
-  /** Bloc d'aide sous l'introduction : phrase courte et lien pour contacter le service (« Être rappelé par Giva »). */
+  /** Bandeau d'aide sous le bloc d'introduction, sur le dégradé jaune : phrase courte et lien pour contacter le service (« Être rappelé par Giva »). */
   helpText?: ReactNode;
   helpActionLabel?: string;
   onHelp?: () => void;
@@ -42,22 +42,25 @@ export function QuestionIntro({ title, text, facts = [], helpText, helpActionLab
     </span>
   );
   const bouton = actionLabel && <Button type="secondary" size={stacked ? 'md' : 'sm'} leadingIcon="upload" fullWidth={stacked} onClick={onAction}>{actionLabel}</Button>;
+  const aide = (helpText != null || helpActionLabel) && (
+    <div className="box-border flex w-full flex-wrap items-center font-[family-name:var(--font-family-body)] text-[color:var(--color-blue-950)]" style={{ background: 'var(--gradient-jaune)', borderRadius: 'var(--radius-surface)', gap: 'var(--space-stack-xs) var(--space-stack-sm)', padding: 'var(--space-stack-sm) var(--space-stack-md)' }}>
+      <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-[color:var(--color-blue-950)] text-[color:var(--color-white)]" style={{ height: 'var(--space-32)', width: 'var(--space-32)' }}><Icon name="customer-support" size={16} /></span>
+      {helpText != null && <span className="type-body-14-medium min-w-0 flex-1">{helpText}</span>}
+      {helpActionLabel && <button type="button" onClick={onHelp} className="type-body-14-semibold cursor-pointer border-0 bg-transparent p-0 text-inherit underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)]">{helpActionLabel}</button>}
+    </div>
+  );
   return (
-    <section className={cx('box-border flex w-full items-start bg-surface-raised font-[family-name:var(--font-family-body)]', stacked && 'flex-col', className)} style={{ borderRadius: 'var(--radius-surface)', gap: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)', padding: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)' }}>
+    <div className={cx('flex w-full flex-col', className)} style={{ gap: 'var(--space-stack-sm)' }}>
+    <section className={cx('box-border flex w-full items-start bg-surface-raised font-[family-name:var(--font-family-body)]', stacked && 'flex-col')} style={{ borderRadius: 'var(--radius-surface)', gap: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)', padding: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)' }}>
       {tuile}
       <div className={cx('flex min-w-0 flex-col items-start', stacked ? 'w-full' : 'flex-1')} style={{ gap: 'var(--space-stack-xs)' }}>
         <H className={cx(stacked ? 'type-h4' : 'type-h6', 'm-0 text-text-heading')}>{title}</H>
         <p className={cx(stacked ? 'type-body-16-regular' : 'type-body-14-regular', 'm-0 text-text-secondary')}>{text}</p>
         {facts.length > 0 && <div className="flex flex-wrap" style={{ gap: 'var(--space-stack-xs)', paddingTop: 'var(--space-4)' }}>{facts.map((f) => <Marker key={f} size="sm" tone="blue" showDot={false}>{f}</Marker>)}</div>}
         {bouton && <div className={cx(stacked && 'w-full')} style={{ paddingTop: 'var(--space-stack-xs)' }}>{bouton}</div>}
-        {(helpText != null || helpActionLabel) && (
-          <div className="box-border flex w-full flex-wrap items-center bg-surface-subtle" style={{ borderRadius: 'var(--radius-card)', gap: 'var(--space-stack-xs) var(--space-stack-sm)', marginTop: 'var(--space-stack-xs)', padding: 'var(--space-stack-sm) var(--space-stack-md)' }}>
-            <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-[var(--radius-pill)] bg-action-black-bg text-[color:var(--text-on-accent)]" style={{ height: 'var(--space-32)', width: 'var(--space-32)' }}><Icon name="customer-support" size={16} /></span>
-            {helpText != null && <span className="type-body-14-regular min-w-0 flex-1 text-text-body">{helpText}</span>}
-            {helpActionLabel && <button type="button" onClick={onHelp} className="type-body-14-semibold cursor-pointer border-0 bg-transparent p-0 text-[color:var(--text-link)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)]">{helpActionLabel}</button>}
-          </div>
-        )}
       </div>
     </section>
+    {aide}
+    </div>
   );
 }
