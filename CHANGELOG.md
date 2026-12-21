@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.18.2 · 21/12/2026
+
+Ce qui change l'apparence
+- Question intro : plus d'ombre, bouton sous le texte, tuile de l'illustration calée en haut à gauche à égale distance des deux bords.
+
 ## v0.18.1 · 21/12/2026
 
 Ce qui change l'apparence

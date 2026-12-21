@@ -27,6 +27,7 @@ export interface QuestionIntroProps {
 /**
  * Introduction d'un parcours de saisie : ce qu'on va demander, combien de temps, et le raccourci du dépôt de contrat.
  * Pas de composant Figma : essai du 21/12, monté avec Illustration, Marker et Button.
+ * Bloc blanc sans ombre ; la tuile est calée en haut à gauche, à la même distance des deux bords ; le bouton est sous le texte.
  */
 export function QuestionIntro({ title, text, facts = [], illustration = 'contrat', actionLabel, onAction, layout = 'inline', as: H = 'h2', className }: QuestionIntroProps) {
   const stacked = layout === 'stacked';
@@ -37,14 +38,14 @@ export function QuestionIntro({ title, text, facts = [], illustration = 'contrat
   );
   const bouton = actionLabel && <Button type="secondary" size={stacked ? 'md' : 'sm'} leadingIcon="upload" fullWidth={stacked} onClick={onAction}>{actionLabel}</Button>;
   return (
-    <section className={cx('box-border flex w-full bg-surface-raised font-[family-name:var(--font-family-body)] shadow-ds-sm', stacked ? 'flex-col items-start' : 'items-center', className)} style={{ borderRadius: 'var(--radius-surface)', gap: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)', padding: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)' }}>
+    <section className={cx('box-border flex w-full items-start bg-surface-raised font-[family-name:var(--font-family-body)]', stacked && 'flex-col', className)} style={{ borderRadius: 'var(--radius-surface)', gap: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)', padding: stacked ? 'var(--space-stack-lg)' : 'var(--space-stack-md)' }}>
       {tuile}
-      <div className="flex min-w-0 flex-1 flex-col items-start" style={{ gap: 'var(--space-stack-xs)' }}>
+      <div className={cx('flex min-w-0 flex-col items-start', stacked ? 'w-full' : 'flex-1')} style={{ gap: 'var(--space-stack-xs)' }}>
         <H className={cx(stacked ? 'type-h4' : 'type-h6', 'm-0 text-text-heading')}>{title}</H>
         <p className={cx(stacked ? 'type-body-16-regular' : 'type-body-14-regular', 'm-0 text-text-secondary')}>{text}</p>
         {facts.length > 0 && <div className="flex flex-wrap" style={{ gap: 'var(--space-stack-xs)', paddingTop: 'var(--space-4)' }}>{facts.map((f) => <Marker key={f} size="sm" tone="blue" showDot={false}>{f}</Marker>)}</div>}
+        {bouton && <div className={cx(stacked && 'w-full')} style={{ paddingTop: 'var(--space-stack-xs)' }}>{bouton}</div>}
       </div>
-      {bouton && <div className={cx(stacked ? 'w-full' : 'shrink-0')}>{bouton}</div>}
     </section>
   );
 }

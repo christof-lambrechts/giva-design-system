@@ -9,7 +9,7 @@ Introduction d'un parcours de saisie : ce qu'on va demander, combien de temps ç
 `title`, `text`, `facts` (repères courts : « 8 questions », « Environ 3 min »), `illustration` (défaut : contrat), `actionLabel` et `onAction` (bouton Secondary, « Déposer mon contrat »), `layout` inline · stacked, `as`.
 
 ## Jetons
-Bloc blanc `surface/raised`, `radius/surface`, ombre Shadow/SM. Tuile de l'illustration : `surface/soft-blue`, `radius/card`, 80 (inline) ou 96 (stacked). Repères : Marker Sm Blue sans point. Écarts `space/stack/lg · md · xs`.
+Bloc blanc `surface/raised`, `radius/surface`, sans ombre (depuis v0.18.2). La tuile est calée en haut à gauche, le bouton est sous le texte. Tuile de l'illustration : `surface/soft-blue`, `radius/card`, 80 (inline) ou 96 (stacked). Repères : Marker Sm Blue sans point. Écarts `space/stack/lg · md · xs`.
 
 ## Règles
 - Une seule action dans le bloc, en Secondary : l'action principale de l'écran reste « Continuer » ou « Commencer ».
