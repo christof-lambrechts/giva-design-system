@@ -10,6 +10,8 @@ export interface HeaderBrandProps {
   backLabel?: string;
   /** Figma `Show logo`. Défaut : true. */
   showLogo?: boolean;
+  /** Rappel du contexte à la place du logo : avatar de l'assureur et type de contrat (`HeaderContext`). Absent de Figma. */
+  context?: ReactNode;
   /** Figma `Show partner logo` : logo du partenaire à côté de celui de Giva. */
   partnerLogo?: ReactNode;
   /** Figma `Show action` : action à droite (Button Sm Secondary, « Je veux être rappelé »). */
@@ -28,15 +30,38 @@ export interface HeaderBrandProps {
 const LOGO = { sm: 'sm', md: 'lg', lg: 'lg' } as const;
 
 /** Bandeau de marque des parcours : logo, retour, action d'aide. Figma : page « 🧭 Organismes / Header / Brand », set 16556:418. */
-export function HeaderBrand({ onBack, backLabel = 'Retour', showLogo = true, partnerLogo, action, exit, showBorder = false, size = 'md', surface = 'transparent', className }: HeaderBrandProps) {
+export function HeaderBrand({ onBack, backLabel = 'Retour', showLogo = true, context, partnerLogo, action, exit, showBorder = false, size = 'md', surface = 'transparent', className }: HeaderBrandProps) {
   return (
     <header className={cx('box-border flex w-full shrink-0 items-center justify-between font-[family-name:var(--font-family-body)]', surface === 'raised' && 'bg-surface-raised', showBorder && 'border-0 border-b border-solid border-border-subtle', className)} style={{ minHeight: `var(--size-header-${size})`, padding: `0 var(--space-header-${size}-pad-x)` }}>
       <div className="flex items-center" style={{ gap: `var(--space-header-${size}-gap)` }}>
         {onBack && <IconButton type="secondary" size={size === 'sm' ? 'sm' : 'md'} icon="arrow-left" label={backLabel} onClick={onBack} />}
         {showLogo && <Logo size={LOGO[size]} />}
+        {context}
         {partnerLogo}
       </div>
       {(action || exit) && <div className="flex items-center" style={{ gap: 'var(--space-header-brand-actions-gap)' }}>{action}{exit}</div>}
     </header>
+  );
+}
+
+export interface HeaderContextProps {
+  /** Avatar : l'`InsurerIcon` de la carte du contrat. */
+  visual: ReactNode;
+  /** Type de contrat (« Contrat auto »). */
+  title: string;
+  /** Précision (« Peugeot 208 · AXA »). */
+  subtitle?: ReactNode;
+}
+
+/** Rappel du contrat en cours dans le bandeau : avatar de l'assureur, type de contrat, précision. */
+export function HeaderContext({ visual, title, subtitle }: HeaderContextProps) {
+  return (
+    <div className="flex min-w-0 items-center" style={{ gap: 'var(--space-stack-sm)' }}>
+      {visual}
+      <div className="flex min-w-0 flex-col">
+        <p className="type-body-16-semibold m-0 overflow-hidden text-ellipsis whitespace-nowrap text-text-heading">{title}</p>
+        {subtitle != null && <p className="type-body-12-regular m-0 overflow-hidden text-ellipsis whitespace-nowrap text-text-secondary">{subtitle}</p>}
+      </div>
+    </div>
   );
 }

@@ -40,4 +40,5 @@ Fichier généré par scripts/build-tokens.mjs. Chaque ligne est à corriger dan
 - 21/12 · Situation card Add en sombre : `surface/situation-card/add` vaut `color/blue/50` en Dark, la carte reste claire et son texte disparaît. Drawer : titre de section (11, capitales) sans style de texte ; pas de jeton de durée pour l'entrée du panneau.
 - 21/12 · Tunnel de questions : « À vérifier » du sommaire en `color/orange/500` sans jeton sémantique ; fond de l'aide ouverte de la Question bubble non relevé ; pas de survol dessiné pour Option.
 - 21/12 · Retours de Christof à reporter dans Figma : Milestone, bouton d'action en Md (Figma : Lg) ; Action banner, mascotte à 80 (Figma : 64), mot clé en Phudu 600 (Figma : Heading/H4 en 700), bouton calé en bas (Figma : centré).
+- 21/12 · Tunnel, retours de Christof à reporter dans Figma : bandeau sans logo avec avatar de l'assureur et type de contrat (Header / Brand n'a pas cette option) ; transition entre questions sans jeton de durée ni de distance.
 - 18/12 · Gradient/Journey en sombre : l'arrêt bas (`brand/primary/100`) reste clair en Dark (vu sur la colonne de connexion).

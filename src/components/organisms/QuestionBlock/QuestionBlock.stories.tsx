@@ -4,7 +4,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EnCours, Page, Section } from '../../../stories/helpers';
 import { Button } from '../../atoms/Button';
 import { Input } from '../../atoms/Input';
+import { DepositCard } from '../../molecules/DepositCard';
 import { Option } from '../../molecules/Option';
+import { QuestionRail } from '../../molecules/QuestionRail';
 import { QuestionBubble } from '../../molecules/QuestionBubble';
 import { SaveStatus } from '../../molecules/SaveStatus';
 import { HeaderBrand } from '../HeaderBrand';
@@ -56,6 +58,13 @@ export const Etats: Story = {
         </div>
       </Section>
       <Section title="Question summary"><div style={{ height: 560, width: 328 }}><Sommaire /></div></Section>
+      <Section title="Deposit card et Question rail" hint="Survolez les traits du rail : effet de loupe et aperçu de la question.">
+        <div style={{ alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 48 }}>
+          <div style={{ width: 294 }}><DepositCard insurer="axa" text="Déposez votre contrat AXA, nous préremplissons jusqu’à 29 réponses." /></div>
+          <div style={{ width: 520 }}><DepositCard layout="inline" insurer="axa" text="Déposez votre contrat AXA, nous préremplissons jusqu’à 29 réponses." /></div>
+          <div style={{ paddingLeft: 260 }}><QuestionRail activeId="q6" items={Array.from({ length: 14 }, (_, i) => ({ id: `q${i}`, question: `Question ${i + 1} du parcours ?`, answer: 'Réponse donnée', status: i === 3 ? 'to-check' as const : i < 6 ? 'answered' as const : 'empty' as const }))} /></div>
+        </div>
+      </Section>
       <Section title="Header / Brand, Journey action bar, Save status">
         <div style={{ background: 'var(--surface-app)', borderRadius: 16, display: 'grid', gap: 24, padding: 16 }}>
           <HeaderBrand showBorder onBack={() => undefined} action={<Button type="secondary" size="sm" leadingIcon="customer-support">Je veux être rappelé</Button>} />

@@ -7,11 +7,15 @@ import { Illustration } from '../components/atoms/Illustration';
 import { FormattedInput, Input } from '../components/atoms/Input';
 import { isFormatValid, type InputFormatName } from '../lib/formats';
 import { Textarea } from '../components/atoms/Textarea';
+import { InsurerIcon } from '../components/atoms/InsurerIcon';
+import { DepositCard } from '../components/molecules/DepositCard';
 import { Option } from '../components/molecules/Option';
+import { QuestionRail } from '../components/molecules/QuestionRail';
+import { QuestionTransition } from '../components/molecules/QuestionTransition';
 import { QuestionBubble } from '../components/molecules/QuestionBubble';
 import { SaveStatus } from '../components/molecules/SaveStatus';
 import { Drawer } from '../components/organisms/Drawer';
-import { HeaderBrand } from '../components/organisms/HeaderBrand';
+import { HeaderBrand, HeaderContext } from '../components/organisms/HeaderBrand';
 import { JourneyActionBar } from '../components/organisms/JourneyActionBar';
 import { QuestionBlock } from '../components/organisms/QuestionBlock';
 import { QuestionSummary, type QuestionSummaryGroup } from '../components/organisms/QuestionSummary';
@@ -52,6 +56,12 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   const [fini, setFini] = useState(false);
   const [sauvegarde, setSauvegarde] = useState<'saved' | 'saving'>('saved');
   const [sommaire, setSommaire] = useState(false);
+  const [sens, setSens] = useState<'forward' | 'back'>('forward');
+  const [depose, setDepose] = useState(false);
+  // Réponses lues dans le contrat déposé : à vérifier tant que la personne ne les a pas confirmées.
+  const [aVerifier, setAVerifier] = useState<string[]>([]);
+  const deposer = () => { setDepose(true); setReponses((r) => ({ immat: 'FG-482-KL', usage: 'trajet', km: '12 000', naissance: '14 / 03 / 1990', ...r })); setAVerifier(['immat', 'usage', 'km', 'naissance'].filter((id) => reponses[id] === undefined)); enregistrer(); };
+  const confirmer = (id: string) => setAVerifier((l) => l.filter((x) => x !== id));
   const zone = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>();
   const q = QUESTIONS[index];
@@ -66,15 +76,17 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const enregistrer = () => { setSauvegarde('saving'); clearTimeout(timer.current); timer.current = setTimeout(() => setSauvegarde('saved'), 700); };
-  const repondre = (val: Valeur) => { setReponses((r) => ({ ...r, [q.id]: val })); setInconnues((l) => l.filter((id) => id !== q.id)); enregistrer(); };
-  const aller = (i: number) => { if (i >= QUESTIONS.length) setFini(true); else { setFini(false); setIndex(Math.max(0, i)); } setSommaire(false); };
-  const suivant = () => aller(index + 1);
+  const repondre = (val: Valeur) => { confirmer(q.id); setReponses((r) => ({ ...r, [q.id]: val })); setInconnues((l) => l.filter((id) => id !== q.id)); enregistrer(); };
+  const aller = (i: number) => { setSens(fini || i < index ? 'back' : 'forward'); if (i >= QUESTIONS.length) { setSens('forward'); setFini(true); } else { setFini(false); setIndex(Math.max(0, i)); } setSommaire(false); };
+  const suivant = () => { confirmer(q.id); aller(index + 1); };
   const passer = () => { setInconnues((l) => [...new Set([...l, q.id])]); setReponses((r) => ({ ...r, [q.id]: undefined })); enregistrer(); suivant(); };
   // Choix unique : le clic enregistre et passe à la question suivante, après un court délai pour voir la sélection.
   const choisir = (id: string) => { repondre(id); clearTimeout(timer.current); timer.current = setTimeout(() => { setSauvegarde('saved'); suivant(); }, 450); };
 
-  const groupes: QuestionSummaryGroup[] = GROUPES.map((g) => ({ id: g, title: g, items: QUESTIONS.filter((x) => x.groupe === g).map((x) => ({ id: x.id, label: x.court, answer: lisible(x, reponses[x.id]), status: rempli(x, reponses[x.id]) ? 'answered' : inconnues.includes(x.id) ? 'unknown' : 'empty' })) }));
-  const resume = <QuestionSummary size={mobile ? 'mobile' : 'desktop'} title="Contrat auto" subtitle="Peugeot 208 · assuré chez AXA" progress={progress} progressText={`${repondues} réponse${repondues > 1 ? 's' : ''} sur ${QUESTIONS.length} · environ ${Math.max(1, Math.ceil((QUESTIONS.length - repondues) / 3))} min`} groups={groupes} activeId={fini ? undefined : q.id} onSelect={(id) => aller(QUESTIONS.findIndex((x) => x.id === id))} />;
+  const groupes: QuestionSummaryGroup[] = GROUPES.map((g) => ({ id: g, title: g, items: QUESTIONS.filter((x) => x.groupe === g).map((x) => ({ id: x.id, label: x.court, answer: lisible(x, reponses[x.id]), status: aVerifier.includes(x.id) ? 'to-check' : rempli(x, reponses[x.id]) ? 'answered' : inconnues.includes(x.id) ? 'unknown' : 'empty' })) }));
+  const resume = <QuestionSummary size={mobile ? 'mobile' : 'desktop'} title="Contrat auto" subtitle="Peugeot 208 · assuré chez AXA" progress={progress} progressText={`${repondues} réponse${repondues > 1 ? 's' : ''} sur ${QUESTIONS.length} · environ ${Math.max(1, Math.ceil((QUESTIONS.length - repondues) / 3))} min`} groups={groupes} activeId={fini ? undefined : q.id} onSelect={(id) => aller(QUESTIONS.findIndex((x) => x.id === id))} footer={depose ? undefined : <DepositCard insurer="axa" text={`Déposez votre contrat AXA, nous préremplissons jusqu\u2019à ${QUESTIONS.length - 2} réponses.`} onDeposit={deposer} />} />;
+  const contexte = <HeaderContext visual={<InsurerIcon type="axa" size={mobile ? 'var(--size-avatar-dim-xs)' : 'var(--size-avatar-dim-sm)'} />} title="Contrat auto" subtitle="Peugeot 208 · AXA" />;
+  const rail = <QuestionRail items={QUESTIONS.map((x) => ({ id: x.id, question: x.question, answer: lisible(x, reponses[x.id]) || 'Je ne sais pas', status: aVerifier.includes(x.id) ? 'to-check' : rempli(x, reponses[x.id]) || inconnues.includes(x.id) ? 'answered' : 'empty' }))} activeId={fini ? undefined : q.id} onSelect={(id) => aller(QUESTIONS.findIndex((x) => x.id === id))} />;
 
   const colonnes = !mobile && q.kind !== 'yesno' ? 'repeat(2, minmax(0, 1fr))' : q.kind === 'yesno' ? 'repeat(2, minmax(0, 1fr))' : '1fr';
   const reponse = () => {
@@ -97,7 +109,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
 
   const bloc = (
     <div ref={zone} key={q.id}>
-      <QuestionBlock as="h1" size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${q.groupe} · question ${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} help={q.aide}>{reponse()}</QuestionBlock>
+      <QuestionBlock as="h1" size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${q.groupe} · question ${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide}>{reponse()}</QuestionBlock>
     </div>
   );
   const fin = (
@@ -119,15 +131,17 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   if (mobile) {
     return (
       <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
-        <HeaderBrand size="sm" showBorder onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
+        <HeaderBrand size="sm" showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
         <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-16)', minHeight: 0, overflowY: 'auto', padding: 'var(--space-20) var(--space-20) var(--space-24)' }}>
-          {fini ? fin : (
-            <>
-              <p className="type-body-12-regular" style={{ color: 'var(--text-secondary)', margin: 0 }}>{q.groupe} · question {dansGroupe.indexOf(q) + 1} sur {dansGroupe.length}</p>
-              {bloc}
-              <Button type="tertiary" size="md" onClick={passer} style={{ alignSelf: 'flex-start' }}>Je ne sais pas, passer</Button>
-            </>
-          )}
+          <QuestionTransition id={fini ? 'fin' : q.id} direction={sens}>
+            {fini ? fin : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-16)' }}>
+                <p className="type-body-12-regular" style={{ color: 'var(--text-secondary)', margin: 0 }}>{q.groupe} · question {dansGroupe.indexOf(q) + 1} sur {dansGroupe.length}</p>
+                {bloc}
+                <Button type="tertiary" size="md" onClick={passer} style={{ alignSelf: 'flex-start' }}>Je ne sais pas, passer</Button>
+              </div>
+            )}
+          </QuestionTransition>
         </div>
         {!fini && <JourneyActionBar size="sm" progress={progress} questionsLabel={`${repondues} / ${QUESTIONS.length}`} onQuestions={() => setSommaire(true)} continueDisabled={!ok} onContinue={suivant} />}
         {sommaire && <Drawer contained size="mobile" title="Vos réponses" onClose={() => setSommaire(false)}>{resume}</Drawer>}
@@ -136,7 +150,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
   }
   return (
     <div style={{ background: 'var(--surface-app)', display: 'flex', flexDirection: 'column', height: '100vh', minHeight: 720 }}>
-      <HeaderBrand size="lg" showBorder onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
+      <HeaderBrand size="lg" showBorder showLogo={false} context={contexte} onBack={onExit} backLabel="Revenir à mes contrats" action={rappel} />
       <div style={{ display: 'flex', flex: 1, gap: 'var(--space-40)', minHeight: 0, padding: 'var(--space-40) var(--space-56)' }}>
         <div style={{ flexShrink: 0, width: 328 }}>{resume}</div>
         <main style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 'var(--space-48)', minWidth: 0, overflowY: 'auto' }}>
@@ -147,6 +161,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
                 <IconButton type="secondary" icon="arrow-left" label="Revenir à la question précédente" onClick={() => aller(index - 1)} />
               </div>
             )}
+            <QuestionTransition id={fini ? 'fin' : q.id} direction={sens}>
             {fini ? fin : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack-xl)' }}>
                 <Divider type="label" size="sm" label={q.groupe} />
@@ -157,11 +172,13 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
                 </div>
               </div>
             )}
+            </QuestionTransition>
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', maxWidth: 760 }}>
             <SaveStatus state={sauvegarde} label={sauvegarde === 'saved' ? (repondues ? 'Enregistré à l\u2019instant' : 'Vos réponses s\u2019enregistrent toutes seules') : undefined} action={<Button type="tertiary" size="xs" onClick={onExit}>Reprendre plus tard</Button>} />
           </div>
         </main>
+        <div style={{ alignSelf: 'center', flexShrink: 0 }}>{rail}</div>
       </div>
     </div>
   );

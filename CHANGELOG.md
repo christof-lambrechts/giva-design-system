@@ -1,5 +1,17 @@
 # Journal des versions
 
+## v0.16.0 · 21/12/2026
+
+Nouveaux composants (en cours)
+- Question transition : la question validée part vers le haut, la suivante arrive du bas.
+- Deposit card : l'invitation à déposer son contrat, en bas du sommaire.
+- Question rail : les traits de navigation dans la marge droite, avec loupe et aperçu au survol.
+- Header / Brand : `context` et `HeaderContext`, pour rappeler le contrat (avatar de l'assureur et type de contrat) à la place du logo.
+
+Prototypes 8 et 9
+- Bandeau sans logo Giva, avec l'avatar AXA et « Contrat auto ».
+- « Déposer mon contrat » préremplit quatre réponses, marquées « à vérifier » en orange dans le sommaire, le rail et la question, jusqu'à leur confirmation.
+
 ## v0.15.1 · 21/12/2026
 
 Ce qui change l'apparence

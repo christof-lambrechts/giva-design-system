@@ -59,9 +59,12 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.14.0] Question bubble · 16787:259
 - [En cours v0.14.0] Save status · 16837:18600
 - [En cours v0.14.0] Question block · 16857:597 (Number picker, Dropdown, Search, Upload à venir)
-- [En cours v0.14.0] Question summary · 17046:27702 (Deposit card à venir)
+- [En cours v0.14.0] Question summary · 17046:27702 (Deposit card en pied depuis v0.16.0)
 - [En cours v0.14.0] Header / Brand · 16556:418
 - [En cours v0.14.0] Journey action bar · 311:63
+- [En cours v0.16.0] Deposit card · 16837:18544
+- [En cours v0.16.0] Question rail · 17098:32027
+- [En cours v0.16.0] Question transition · pas dans Figma, comportement
 - [En cours v0.15.0] Formats de saisie (FormattedInput) · comportement ajouté sur Input 56:402, rien à dessiner
 
 ## Prototypes (Storybook, rubrique « Prototypes »)
@@ -76,6 +79,6 @@ Objectif de Christof (18/12) : tester les composants sur des maquettes réelles.
 
 ## Ensuite (ordre proposé)
 - Atomes restants : Empty illustration (style en attente de validation), Divider type Logo (hauteurs sans jeton)
-- Molécules (ordre proposé) : Number picker, Deposit card, Question rail, Callout, Card, List row, Option group, Option card, Segmented control, Recipient field, Message bubble, Thread card, Input group, puis les autres
+- Molécules (ordre proposé) : Number picker, Callout, Card, List row, Option group, Option card, Segmented control, Recipient field, Message bubble, Thread card, Input group, puis les autres
 - Organismes : Dialog, Sheet header, Action card, Journey header, Journey card
 - Gabarits : Journey screen template, Mobile screen

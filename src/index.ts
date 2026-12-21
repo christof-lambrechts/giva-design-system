@@ -59,3 +59,6 @@ export * from './components/organisms/QuestionSummary';
 export * from './components/organisms/HeaderBrand';
 export * from './components/organisms/JourneyActionBar';
 export { INPUT_FORMATS, applyFormat, isFormatFilled, isFormatValid, type InputFormat, type InputFormatName } from './lib/formats';
+export * from './components/molecules/DepositCard';
+export * from './components/molecules/QuestionRail';
+export * from './components/molecules/QuestionTransition';
