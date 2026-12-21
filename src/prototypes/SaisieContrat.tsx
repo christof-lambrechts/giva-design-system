@@ -212,8 +212,8 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
             )}
             </QuestionTransition>
           </div>
-          <div style={{ display: 'flex', maxWidth: 760, marginLeft: 'calc(-1 * var(--space-stack-md))' }}>
-            <SaveStatus state={sauvegarde} label={sauvegarde === 'saved' ? (repondues ? 'Enregistré à l\u2019instant' : 'Vos réponses s\u2019enregistrent toutes seules') : undefined} action={<Button type="tertiary" size="xs" onClick={onExit}>Reprendre plus tard</Button>} />
+          <div style={{ display: 'flex', maxWidth: 760 }}>
+            <SaveStatus actionPosition="start" state={sauvegarde} label={sauvegarde === 'saved' ? (repondues ? 'Enregistré à l\u2019instant' : 'Vos réponses s\u2019enregistrent toutes seules') : undefined} action={<Button type="tertiary" size="xs" onClick={onExit}>Reprendre plus tard</Button>} />
           </div>
         </main>
         <div style={{ alignSelf: 'center', flexShrink: 0 }}>{rail}</div>

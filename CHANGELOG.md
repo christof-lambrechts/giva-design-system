@@ -1,5 +1,12 @@
 # Journal des versions
 
+## v0.18.5 · 21/12/2026
+
+Ce qui change l'apparence
+- Save status : plus petit (texte 12, point de 6). L'enregistrement n'est plus une roue : le point bat en couleur primaire, puis passe au vert. Nouvelle propriété `actionPosition` (`start` : l'action avant l'état, sans filet).
+- Header / Brand : le bouton retour avec libellé (`backText`) passe en Ghost, sans contour.
+- Tunnel : « Reprendre plus tard » à gauche, suivi de l'état d'enregistrement.
+
 ## v0.18.4 · 21/12/2026
 
 Ce qui change l'apparence

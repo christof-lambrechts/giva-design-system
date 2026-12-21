@@ -40,7 +40,7 @@ export function HeaderBrand({ onBack, backLabel = 'Retour', backText, showLogo =
     <header className={cx('box-border flex w-full shrink-0 items-center justify-between font-[family-name:var(--font-family-body)]', surface === 'raised' && 'bg-surface-raised', showBorder && 'border-0 border-b border-solid border-border-subtle', className)} style={{ minHeight: compact ? 'var(--size-header-md)' : `var(--size-header-${size})`, padding: `0 var(--space-header-${size}-pad-x)` }}>
       <div className="flex items-center" style={{ gap: `var(--space-header-${size}-gap)` }}>
         {onBack && (backText
-          ? <Button type="secondary" size="sm" leadingIcon="arrow-left" aria-label={backLabel} onClick={onBack}>{backText}</Button>
+          ? <Button type="ghost" size="sm" leadingIcon="arrow-left" aria-label={backLabel} onClick={onBack}>{backText}</Button>
           : <IconButton type="secondary" size={size === 'sm' ? 'sm' : 'md'} icon="arrow-left" label={backLabel} onClick={onBack} />)}
         {showLogo && <Logo size={LOGO[size]} />}
         {context}

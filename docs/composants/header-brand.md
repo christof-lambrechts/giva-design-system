@@ -32,3 +32,7 @@ Bandeau de marque des parcours : logo, retour vers la liste, action d'aide.
 ## Mise à jour v0.18.4
 
 - `compact` passe à 72 de haut (`size/header/md`) : 56 était trop réduit. Sur ordinateur, Figma est à 108 en Lg.
+
+## Mise à jour v0.18.5
+
+- Le bouton retour avec libellé (`backText`) est en Ghost au lieu de Secondary.

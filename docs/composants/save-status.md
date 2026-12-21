@@ -16,3 +16,9 @@ Zone `role="status"`, annoncée poliment.
 
 ## Ce qui reste ouvert
 Rien.
+
+## Mise à jour v0.18.5
+
+- Texte en Body 12, point de 6. Pendant l'enregistrement, le point bat en `action/primary/bg` (900 ms, coupé si l'utilisateur réduit les animations), puis devient vert. Plus de roue.
+- `actionPosition` : `end` (défaut, action après un filet) ou `start` (action avant l'état, sans filet ni retrait à gauche).
+- Écart avec Figma : Figma montre une roue et un texte Caption.
