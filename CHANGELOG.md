@@ -1,5 +1,11 @@
 # Journal des versions
 
+## v0.21.0 · 21/12/2026
+
+Nouveau
+- `NumberPicker` (molécule, Figma 16275:11320, en cours) : `display` segments (1 · 2 · 3 · 4 · « 5 et + »), stepper (compteur) ou field (champ). En segments, choisir « 5 et + » ouvre un champ pré-rempli à 5 pour saisir davantage (`allowMore`, absent de Figma). `hints` donne le nom courant de chaque valeur (Studio, T2, T3), affiché sous les pastilles au survol et une fois choisi.
+- Tunnel habitation : « Combien de pièces compte le logement ? » en segments ; « Combien de ces pièces font plus de 40 m² ? » avec le compteur du design system.
+
 ## v0.20.2 · 21/12/2026
 
 Ce qui change l'apparence

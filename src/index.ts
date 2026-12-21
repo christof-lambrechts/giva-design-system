@@ -51,6 +51,7 @@ export * from './components/organisms/TabBar';
 export * from './components/organisms/TopBar';
 export * from './components/organisms/SurfaceHeader';
 export * from './components/organisms/Drawer';
+export * from './components/molecules/NumberPicker';
 export * from './components/molecules/Option';
 export * from './components/molecules/QuestionBubble';
 export * from './components/molecules/SaveStatus';

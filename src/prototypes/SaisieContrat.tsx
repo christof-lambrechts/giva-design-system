@@ -10,6 +10,7 @@ import { isFormatValid, type InputFormatName } from '../lib/formats';
 import { Textarea } from '../components/atoms/Textarea';
 import { InsurerIcon } from '../components/atoms/InsurerIcon';
 import { DepositCard } from '../components/molecules/DepositCard';
+import { NumberPicker } from '../components/molecules/NumberPicker';
 import { Option } from '../components/molecules/Option';
 import { QuestionIntro } from '../components/molecules/QuestionIntro';
 import { QuestionRail } from '../components/molecules/QuestionRail';
@@ -23,7 +24,7 @@ import { JourneyActionBar } from '../components/organisms/JourneyActionBar';
 import { QuestionBlock } from '../components/organisms/QuestionBlock';
 import { QuestionStatusDot, QuestionSummary, type QuestionSummaryGroup } from '../components/organisms/QuestionSummary';
 
-type Kind = 'text' | 'number' | 'date' | 'long' | 'yesno' | 'single' | 'multi' | 'address' | 'select' | 'stepper' | 'slider' | 'amount';
+type Kind = 'text' | 'number' | 'date' | 'long' | 'yesno' | 'single' | 'multi' | 'address' | 'select' | 'stepper' | 'segments' | 'slider' | 'amount';
 interface Choix { id: string; label: string; description?: string }
 interface Question { id: string; groupe: string; court: string; question: string; kind: Kind; format?: InputFormatName; required?: boolean; aide?: string; aideTitre?: string; placeholder?: string; suffixe?: string; choix?: Choix[]; colonnes?: number; defaut?: string; min?: number; max?: number; pas?: number; note?: string }
 type Valeur = string | string[] | undefined;
@@ -55,7 +56,7 @@ const HABITATION: Question[] = [
   { id: 'construction', groupe: LOGEMENT, court: 'Année de construction', question: 'Quand le logement a-t-il été construit ?', kind: 'single', required: true, aideTitre: 'Où trouver cette information ?', aide: 'La période de construction figure sur votre acte de vente ou votre bail.', choix: [{ id: 'a1945', label: 'Avant 1945' }, { id: 'a1980', label: 'De 1945 à 1980' }, { id: 'a2015', label: 'De 1980 à 2015' }, { id: 'p2015', label: 'Après 2015' }, { id: 'nsp', label: 'Je ne sais pas' }] },
   { id: 'monument', groupe: LOGEMENT, court: 'Monument historique', question: 'Le logement est-il un monument historique ?', kind: 'yesno', choix: OUI_NON },
   { id: 'surface', groupe: LOGEMENT, court: 'Surface totale', question: 'Quelle est la surface totale du logement ?', kind: 'number', format: 'integer', required: true, suffixe: 'm²', aideTitre: 'Où trouver cette information ?', aide: 'Elle figure sur votre bail ou votre acte de vente.' },
-  { id: 'pieces', groupe: LOGEMENT, court: 'Nombre de pièces', question: 'Combien de pièces compte le logement ?', kind: 'stepper', required: true, defaut: '1', min: 1, max: 20, suffixe: 'pièce', aideTitre: 'Où trouver cette information ?', aide: 'Comptez le séjour, les chambres et le bureau. Ne comptez pas la cuisine, la salle de bain, les toilettes ni l\u2019entrée.' },
+  { id: 'pieces', groupe: LOGEMENT, court: 'Nombre de pièces', question: 'Combien de pièces compte le logement ?', kind: 'segments', required: true, min: 1, max: 20, suffixe: 'pièce', aideTitre: 'Où trouver cette information ?', aide: 'Comptez le séjour, les chambres et le bureau. Ne comptez pas la cuisine, la salle de bain, les toilettes ni l\u2019entrée.' },
   { id: 'grandes', groupe: LOGEMENT, court: 'Pièces de plus de 40 m²', question: 'Combien de ces pièces font plus de 40 m² ?', kind: 'stepper', required: true, defaut: '0', min: 0, max: 20, suffixe: 'pièce', aideTitre: 'Où trouver cette information ?', aide: 'Un grand séjour, par exemple. Mettez 0 s\u2019il n\u2019y en a pas.' },
   { id: 'equipements', groupe: 'Ses équipements', court: 'Équipements du logement', question: 'Qu\u2019y a-t-il dans votre logement ?', kind: 'multi', required: true, colonnes: 3, choix: [{ id: 'dependance', label: 'Dépendance', description: 'garage, abri, atelier' }, { id: 'cave', label: 'Cave' }, { id: 'jardin', label: 'Jardin ou terrain' }, { id: 'veranda', label: 'Véranda ou loggia' }, { id: 'piscine', label: 'Piscine' }, { id: 'alarme', label: 'Alarme' }, { id: 'cheminee', label: 'Cheminée ou poêle' }, { id: 'pac', label: 'Pompe à chaleur' }, { id: 'solaire', label: 'Panneaux solaires' }, { id: 'eolienne', label: 'Éolienne' }, { id: 'aucun', label: 'Aucun' }] },
   { id: 'meubles', groupe: BIENS, court: 'Valeur des meubles et objets', question: 'Quelle est la valeur de vos meubles et objets ?', kind: 'slider', required: true, defaut: '5000', min: 2000, max: 100000, pas: 1000, note: 'Valeur proposée d\u2019après le nombre de pièces. Déplacez le curseur, puis continuez.', aideTitre: 'Comment l\u2019estimer ?', aide: 'Comptez ce qu\u2019il faudrait pour tout racheter à neuf : meubles, électroménager, télévision et informatique, vêtements, vaisselle, linge. Repère : environ 5 000 € par pièce pour un équipement courant. Ne comptez pas les bijoux et objets de valeur, on vous les demande juste après.' },
@@ -76,7 +77,7 @@ const lisible = (q: Question, v: Valeur): string => {
   if (q.choix) return q.choix.find((c) => c.id === v)?.label ?? '';
   if (q.kind === 'amount') { const [m, p] = (v as string).split('|'); return `${m} € par ${p === 'mois' ? 'mois' : 'an'}`; }
   if (q.kind === 'slider') return euros(v as string);
-  if (q.kind === 'stepper') return `${v} ${q.suffixe}${Number(v) > 1 ? 's' : ''}`;
+  if (q.kind === 'stepper' || q.kind === 'segments') return `${v} ${q.suffixe}${Number(v) > 1 ? 's' : ''}`;
   if (q.kind === 'date') { const [d, m, y] = (v as string).split(' / ').map(Number); return `${d} ${MOIS[m - 1]} ${y}`; }
   return q.suffixe ? `${v} ${q.suffixe}` : (v as string);
 };
@@ -173,13 +174,8 @@ export function SaisieContrat({ mobile = false, onExit, contratInitial = 'auto' 
       </div>
     );
     if (q.kind === 'select') return <Select label={q.court} showLabel={false} size={taille} placeholder={q.placeholder} value={typeof v === 'string' ? v : ''} onChange={(e) => repondre(e.target.value || undefined)}>{q.choix!.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</Select>;
-    if (q.kind === 'stepper') { const n = Number(v ?? q.defaut); const poser = (x: number) => repondre(String(Math.min(q.max!, Math.max(q.min!, x)))); return (
-      <div role="group" aria-label={q.court} className="bg-surface-subtle" style={{ alignItems: 'center', borderRadius: 'var(--radius-control)', display: 'flex', gap: 'var(--space-stack-lg)', padding: 'var(--space-8)', width: 'fit-content' }}>
-        <IconButton type="secondary" size={mobile ? 'md' : 'lg'} icon="minus" label="Une de moins" disabled={n <= q.min!} onClick={() => poser(n - 1)} />
-        <span aria-live="polite" style={{ alignItems: 'baseline', display: 'inline-flex', gap: 'var(--space-8)' }}><span className="type-h3" style={{ color: 'var(--text-heading)' }}>{n}</span><span className="type-body-16-regular" style={{ color: 'var(--text-secondary)' }}>{q.suffixe}{n > 1 ? 's' : ''}</span></span>
-        <IconButton size={mobile ? 'md' : 'lg'} icon="plus" label="Une de plus" disabled={n >= q.max!} onClick={() => poser(n + 1)} />
-      </div>
-    ); }
+    if (q.kind === 'segments') return <NumberPicker display="segments" label={q.court} unit={q.suffixe} hints={q.id === 'pieces' ? Object.fromEntries(Array.from({ length: 20 }, (_, i) => [i + 1, i ? `T${i + 1}` : 'Studio'])) : undefined} size={mobile ? 'md' : 'lg'} min={q.min} max={q.max} value={typeof v === 'string' ? Number(v) : undefined} onValueChange={(n) => repondre(String(n))} />;
+    if (q.kind === 'stepper') return <NumberPicker display="stepper" label={q.court} unit={q.suffixe} size={mobile ? 'md' : 'lg'} min={q.min} max={q.max} value={Number(v ?? q.defaut)} onValueChange={(n) => repondre(String(n))} />;
     if (q.kind === 'slider') { const n = Number(v ?? q.defaut); return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack-sm)' }}>
         <span className="type-h2" aria-hidden style={{ color: 'var(--text-heading)' }}>{euros(String(n))}</span>
