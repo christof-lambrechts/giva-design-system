@@ -135,7 +135,7 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
 
   const bloc = (
     <div ref={zone} key={q.id}>
-      <QuestionBlock as="h1" showAvatar={false} size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${q.groupe} · question ${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide}>{reponse()}</QuestionBlock>
+      <QuestionBlock as="h1" showAvatar={false} size={mobile ? 'sm' : 'lg'} question={q.question} eyebrow={mobile ? undefined : `${dansGroupe.indexOf(q) + 1} sur ${dansGroupe.length}`} required={q.required} prefilled={aVerifier.includes(q.id)} help={q.aide}>{reponse()}</QuestionBlock>
     </div>
   );
   const fin = (
@@ -218,7 +218,8 @@ export function SaisieContrat({ mobile = false, onExit }: { mobile?: boolean; on
             {fini ? fin : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack-xl)' }}>
                 {index === 0 && !depose && <QuestionIntro title={introTitre} text={introTexte} {...introAide} actionLabel="Déposer mon contrat" onAction={() => setDepot(true)} />}
-                {dansGroupe.indexOf(q) === 0 ? <Divider type="label" size="sm" label={q.groupe} /> : precedente && <Divider />}
+                {/* Le thème reste affiché sur toutes ses questions ; le badge ne porte plus que « 1 sur 5 ». */}
+                <Divider type="label" size="sm" label={<span className="text-text-secondary">{q.groupe}</span>} />
                 {bloc}
                 <div style={{ display: 'flex', gap: 'var(--space-stack-sm)' }}>
                   <div style={{ flex: 1, minWidth: 0 }}><JourneyActionBar placement="inline" secondary={<Button type="secondary" size="lg" onClick={passer}>Je ne sais pas, passer</Button>} continueDisabled={!ok} onContinue={suivant} /></div>

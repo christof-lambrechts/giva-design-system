@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.19.4 · 21/12/2026
+
+Ce qui change l'apparence
+- Tunnel (ordinateur) : le thème (« Le véhicule ») reste affiché au-dessus de chaque question, en `text/secondary` ; le badge de la question se réduit à « 1 sur 5 ».
+
 ## v0.19.3 · 21/12/2026
 
 Ce qui change l'apparence
