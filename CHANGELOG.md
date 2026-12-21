@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.10.2 · 21/12/2026
+
+Ce qui change l'apparence
+- Side menu : le compteur d'une entrée est posé sur un bloc blanc de 24, il ne flotte plus sur le fond teinté.
+
 ## v0.10.1 · 18/12/2026
 
 Ce qui change l'apparence

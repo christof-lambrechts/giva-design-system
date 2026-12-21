@@ -24,3 +24,7 @@ Le menu Mobile de Figma n'est pas repris (Bottom nav à coder). L'entrée est le
 
 - Une seule version, la neutre (Figma `Style = Ghost`) : bloc gris léger, libellé et icône de la même couleur. Le Style Filled n'est plus codé.
 - Marge identique à gauche et à droite (`space/menu/pad-left` des deux côtés), en déplié comme en réduit. Dans Figma la marge droite vaut 0 : à corriger dans Figma.
+
+## Mise à jour v0.10.2
+
+- Compteur d'une entrée : Badge Sm (24) sur un bloc blanc (`surface/raised`), pour qu'il se détache du fond teinté. Dans Figma le compteur est en `surface/subtle`, presque invisible sur le fond du menu : à corriger (Tab, Surface = Tinted).

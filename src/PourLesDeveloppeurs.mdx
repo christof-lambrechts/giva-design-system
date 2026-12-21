@@ -13,7 +13,7 @@ Adresse de ce Storybook, à garder dans vos favoris : https://giva-design-system
 Dans le paquet qui l'emploie (par exemple `packages/config` ou `apps/app-init`) :
 
 ```bash
-npm install github:christof-lambrechts/giva-design-system#v0.10.1
+npm install github:christof-lambrechts/giva-design-system#v0.10.2
 ```
 
 Le dépôt est privé : la machine et la CI qui installent doivent avoir accès en lecture au dépôt (clé de déploiement ou jeton en lecture seule, rangé dans les secrets de la CI).
@@ -64,14 +64,14 @@ Ils arrivent par lots, dès qu'ils sont validés dans Figma. Pour chacun :
 
 ## 6. Mettre à jour
 
-Chaque version a sa section dans le **Journal des versions**, ce qui change l'apparence en premier. Monter de version : changer `#v0.9.0` en `#v0.10.1`, relancer l'installation, vérifier les écrans. Une branche dédiée et une demande de fusion vers `dev`, comme pour tout changement.
+Chaque version a sa section dans le **Journal des versions**, ce qui change l'apparence en premier. Monter de version : changer `#v0.9.0` en `#v0.10.2`, relancer l'installation, vérifier les écrans. Une branche dédiée et une demande de fusion vers `dev`, comme pour tout changement.
 
 ## Texte à donner à Claude Code (giva-front)
 
 ```text
 Intègre @giva/design-system dans giva-front, sans rien changer à l'apparence.
 1. Branche depuis origin/dev, nommée selon la convention de l'équipe.
-2. Installe github:christof-lambrechts/giva-design-system#v0.10.1 dans packages/config.
+2. Installe github:christof-lambrechts/giva-design-system#v0.10.2 dans packages/config.
 3. Remplace la génération des variables de packages/config/tailwindcss/design-system/ par
    l'import de @giva/design-system/tokens.css et le preset @giva/design-system/tailwind.preset.
 4. Compare, avant et après, les variables CSS et les classes Tailwind effectivement employées
