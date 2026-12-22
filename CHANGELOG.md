@@ -1,5 +1,15 @@
 # Journal des versions
 
+## v0.27.0 · 22/12/2026 · lot E, pièces de base
+
+Nouveau (en cours)
+- `Card` (Figma 88:173), `ListRow` (86:119), `Tab` (85:83), `ButtonGroup` (16872:250), `Toast` (16816:204), `TooltipPanel` (131:178), `OptionGroup` (17377:2721), `ProgressLabelled` (84:165), `AddRow` (16551:899), `EmptyIllustration` (17618:126, tracés générés depuis Figma).
+- Histoire « Molecules / Card » : les dix composants, plus un tableau de bord en contexte.
+
+À savoir
+- Tab Ghost n'existe dans Figma que sur fond teinté ; Button group Sm est déduit du Md (hauteur 32).
+- Les tailles de texte de la description d'Add row (12, 14, 16) sont déduites, la description étant masquée dans Figma.
+
 ## v0.26.2 · 21/12/2026
 
 Prototypes

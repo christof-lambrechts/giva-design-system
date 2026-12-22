@@ -63,6 +63,16 @@ Légende : `[Attend ✅]` pas encore validé ni codé · `[En cours vX.Y.Z]` cod
 - [En cours v0.25.0] Journey card · 17509:743
 - [En cours v0.25.0] Journey screen template · 322:4791 (fonds Full et Bottom non codés)
 - [En cours v0.24.0] Dialog · 17310:3431
+- [En cours v0.27.0] Card · 88:173
+- [En cours v0.27.0] List row · 86:119
+- [En cours v0.27.0] Tab · 85:83
+- [En cours v0.27.0] Button group · 16872:250
+- [En cours v0.27.0] Toast · 16816:204
+- [En cours v0.27.0] Tooltip panel · 131:178
+- [En cours v0.27.0] Option group · 17377:2721
+- [En cours v0.27.0] Progress labelled · 84:165
+- [En cours v0.27.0] Add row · 16551:899
+- [En cours v0.27.0] Empty illustration · 17618:126
 - [En cours v0.26.0] Message bubble · 17531:446 (en sombre, bulles client et Giva proches)
 - [En cours v0.26.0] Thread card · 17531:731
 - [En cours v0.26.0] Recipient field · 17615:1326
@@ -100,6 +110,7 @@ Objectif de Christof (18/12) : tester les composants sur des maquettes réelles.
 
 ## Ensuite (ordre proposé)
 - Atomes restants : Empty illustration (style en attente de validation), Divider type Logo (hauteurs sans jeton)
-- Lot E, molécules : Card, List row, Option group, Button group, Toast, Tooltip panel, Equivalence card, Table cell, Table row, puis les autres
-- Lot E, organismes : Data table, Table, Date picker, Action card
+- Lot F (résultat et comparaison) : Equivalence card, Savings dial, Summary banner, Comparison row, Comparison chart, Comparison table
+- Lot G (saisie et contrats) : Date picker, Quantity row, Prefilled answer, Answer bubble, Question list, Capture frame, Folder tile, Mandate card, Method picker, Journey modal, Action card, Profile card
+- Lot H (tableaux de l'outil interne) : Table cell, Table row, Table, Data table, Kanban column
 - Gabarits : Mobile screen
