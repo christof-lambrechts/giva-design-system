@@ -24,7 +24,7 @@ const LEGACY_ICON_SIZE: Record<string, ButtonSize> = { brandIconSm: 'sm', brandI
 const HTML_TYPES = new Set(['button', 'submit', 'reset']);
 
 const base =
-  'group relative inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-[var(--radius-control)] font-[family-name:var(--font-family-body)] font-medium ' +
+  'group relative inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-[var(--radius-control)] font-[family-name:var(--font-family-body)] font-[450] ' +
   'transition-colors duration-[var(--motion-duration-fast)] ease-[var(--motion-easing-standard)] ' +
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--border-focus)] ' +
   'disabled:cursor-not-allowed';

@@ -4,9 +4,7 @@
 // pour Storybook et pour une app qui ne les charge pas.
 import '@fontsource/phudu/600.css';
 import '@fontsource/phudu/700.css';
-import '@fontsource/geist-sans/400.css';
-import '@fontsource/geist-sans/500.css';
-import '@fontsource/geist-sans/600.css';
-import '@fontsource/geist-sans/700.css';
+// Geist en version variable (une seule police, toutes les graisses, dont 450 pour les boutons).
+import './geist-variable.css';
 import '@fontsource/geist-mono/500.css';
 import '@fontsource/geist-mono/700.css';

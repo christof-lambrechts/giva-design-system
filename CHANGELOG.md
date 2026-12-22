@@ -1,5 +1,15 @@
 # Journal des versions
 
+## v0.27.1 · 22/12/2026 · essai de graisse des boutons
+
+Ce qui change l'apparence
+- Essai : libellé des boutons en graisse 450 (entre Regular et Medium) au lieu de 500, à la demande de Christof. Pas encore reporté dans Figma (Geist Medium), voir la page « Exploration · Graisse des boutons ».
+- Geist passe en police variable (`@fontsource-variable/geist`, un seul fichier pour toutes les graisses). Elle prend les deux noms du jeton (« Geist » et « Geist Sans ») et passe donc devant une Geist installée sur le poste.
+
+À savoir
+- La valeur 450 est posée dans le composant Button, sans jeton : à transformer en jeton si l'essai est retenu.
+- giva-front charge ses propres polices : il faudra la version variable de Geist côté application pour obtenir le même rendu.
+
 ## v0.27.0 · 22/12/2026 · lot E, pièces de base
 
 Nouveau (en cours)
