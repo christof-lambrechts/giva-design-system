@@ -23,6 +23,7 @@ const fmt = (v, type, name = '') => {
   if (typeof v === 'string' && v.startsWith('@')) return `var(${cssName(v.slice(1))})`;
   if (type === 'F') {
     if (name.startsWith('motion/duration')) return `${num(v)}ms`;
+    if (name.startsWith('font/weight')) return `${num(v)}`;
     return `${num(v)}px`;
   }
   if (type === 'S') return name.startsWith('motion/easing') ? v : `'${v}'`;

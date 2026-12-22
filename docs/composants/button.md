@@ -61,3 +61,6 @@ Focus clavier : contour 2 en border/focus, décalé de 2. Contraste flèche / pa
 
 ## Ce qui reste ouvert
 Pastille en pleine largeur : libellé centré sur la place restante, pas sur le bouton entier. Mode sombre de la pastille Disabled non vérifié dans Figma.
+
+## Mise à jour v0.27.2
+Graisse du libellé : `font/weight/button` (450, entre Regular et Medium), liée dans Figma sur les 192 variantes et reprise en code par `--font-weight-button`. Nécessite Geist en police variable.

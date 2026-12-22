@@ -1,6 +1,6 @@
 /* Fichier généré par scripts/build-tokens.mjs depuis l'export Figma (figma/*). Ne pas modifier à la main. */
 /* Source : Figma « Design Syteme Giva » (gOrPOysyDyVDvPoKQkBiox). */
-/* 325 primitives · 51 typographie · 14 forme · 16 marque · 1164 sémantiques · 5 ombres · 6 dégradés · 26 styles de texte */
+/* 325 primitives · 52 typographie · 14 forme · 16 marque · 1164 sémantiques · 5 ombres · 6 dégradés · 26 styles de texte */
 
 /* Valeurs brutes, communes à tous les modes. */
 :root {
@@ -354,6 +354,7 @@
   --font-line-height-body-2xs: 14px;
   --font-size-body-3xs: 10px;
   --font-line-height-body-3xs: 12px;
+  --font-weight-button: 450;
   --shape-none: 0px;
   --shape-xs: 6px;
   --shape-sm: 10px;

@@ -1,5 +1,10 @@
 # Journal des versions
 
+## v0.27.2 · 22/12/2026 · graisse des boutons à 450, validée
+
+- Figma : nouvelle variable `font/weight/button` (450) dans « 3. Typography » ; le libellé des 192 variantes de Button y est lié (Geist variable, `wght` 450). Le set Button reste ❌ jusqu'à validation.
+- Code : jeton `--font-weight-button` (généré), utilisé par Button à la place de la valeur posée en dur dans la v0.27.1.
+
 ## v0.27.1 · 22/12/2026 · essai de graisse des boutons
 
 Ce qui change l'apparence
